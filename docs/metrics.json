@@ -1,0 +1,105 @@
+{
+  "cost_usd": 0,
+  "llm_calls": 0,
+  "mutants": 3,
+  "mutants_killed": 3,
+  "mutations_detail": [
+    {
+      "created_at": "2026-12-05T15:09:33.403846+00:00",
+      "id": "199dc1d1-200a-499c-9a51-2383dee13ec7",
+      "killed": 1,
+      "name": "mutant-1-return",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-1-return/solution/patch.diff",
+      "patch_sha256": "09304064aefdc42f8f358ec8b1b7894ed09210b44612a41b0613d2c762711e0a",
+      "task_id": "0be15128-7a17-489c-bdaa-9a03926358ae",
+      "validation_attempt_id": "6c47c9fa-422e-4f1a-8d5c-8122e6238cf3"
+    },
+    {
+      "created_at": "2026-12-05T15:10:02.850013+00:00",
+      "id": "68b3d26c-2585-4800-ba69-3e1900762fbe",
+      "killed": 1,
+      "name": "mutant-2-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-2-branch/solution/patch.diff",
+      "patch_sha256": "be462b4b225066d12999f95d191e9cc353e18b6a4db57eacd774e8530b8c12c6",
+      "task_id": "0be15128-7a17-489c-bdaa-9a03926358ae",
+      "validation_attempt_id": "9e0f95e5-5bf0-48da-9b0f-4f6a90f8b58f"
+    },
+    {
+      "created_at": "2026-12-05T15:10:32.820105+00:00",
+      "id": "531e03a1-3467-453b-ab52-d46403b0a137",
+      "killed": 1,
+      "name": "mutant-3-return",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-3-return/solution/patch.diff",
+      "patch_sha256": "5c9359224d4561eb7202cbf180c21653eb89cc8e8e9bc18f350fdacd1e8c7c34",
+      "task_id": "0be15128-7a17-489c-bdaa-9a03926358ae",
+      "validation_attempt_id": "308da8d2-551d-4e2a-b8e6-07ec66f4a5e1"
+    }
+  ],
+  "runs": 2,
+  "runs_detail": [
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "baseline_log_path": ".logs/baseline-pytest.log",
+      "baseline_status": "passed",
+      "config_json": "{\"mode\": \"offline-reference\", \"slot\": \"param_types\"}",
+      "error": null,
+      "finished_at": "2026-12-05T15:03:27.700910+00:00",
+      "harbor_version": "0.25.0",
+      "id": "31e3dd0d-5c57-46fc-8ab5-21e9957e7254",
+      "repo": "https://github.com/pallets/click.git",
+      "started_at": "2026-12-05T14:56:12.331435+00:00",
+      "status": "failed",
+      "target_count": 1
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "baseline_log_path": ".logs/baseline-pytest.log",
+      "baseline_status": "passed",
+      "config_json": "{\"model\": null, \"offline\": true, \"slots\": [\"param_types\"]}",
+      "error": null,
+      "finished_at": "2026-12-05T15:10:32.826478+00:00",
+      "harbor_version": "0.25.0",
+      "id": "81d09a58-a65c-44ea-92ab-7839f0f67022",
+      "repo": "https://github.com/pallets/click.git",
+      "started_at": "2026-12-05T15:07:54.112749+00:00",
+      "status": "succeeded",
+      "target_count": 1
+    }
+  ],
+  "tasks": 2,
+  "tasks_detail": [
+    {
+      "created_at": "2026-12-05T14:56:12.340191+00:00",
+      "difficulty": "medium",
+      "id": "0f13d79b-28f8-4919-b20e-80ebca3dec64",
+      "package_sha256": "f020def50166a596cd552316ff63443c15f49a73e718af6a385f049b8bb85903",
+      "run_id": "31e3dd0d-5c57-46fc-8ab5-21e9957e7254",
+      "slug": "duration-parameter-type",
+      "spec_json": "{\"slot\": \"param_types\", \"slug\": \"duration-parameter-type\"}",
+      "status": "rejected",
+      "subsystem": "param_types",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+      "updated_at": "2026-12-05T15:03:27.699429+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:07:54.931557+00:00",
+      "difficulty": "medium",
+      "id": "0be15128-7a17-489c-bdaa-9a03926358ae",
+      "package_sha256": "e67c08c0cfc5bf1315177664faddd232ec5f151ab6e47965ea4108ecdcd5a388",
+      "run_id": "81d09a58-a65c-44ea-92ab-7839f0f67022",
+      "slug": "duration-parameter-type",
+      "spec_json": "{\"acceptance_criteria\": [\"DurationType and DURATION are importable from click and click.types\", \"Compound, fractional, signed, case-insensitive, and whitespace-separated durations parse to timedelta\", \"timedelta values pass through and None remains None\", \"Malformed, unitless, unknown-unit, non-finite, and overflowing values raise BadParameter\", \"DURATION works with options, arguments, and help metavar rendering\"], \"slug\": \"duration-parameter-type\", \"target_files\": [\"src/click/types.py\", \"src/click/__init__.py\"], \"title\": \"Add a reusable duration parameter type\"}",
+      "status": "validated",
+      "subsystem": "param_types",
+      "task_dir": "output_tasks/duration-parameter-type",
+      "updated_at": "2026-12-05T15:10:32.824772+00:00"
+    }
+  ],
+  "tokens": {
+    "completion": 0,
+    "prompt": 0,
+    "total": 0
+  },
+  "validated_tasks": 1,
+  "validation_attempts": 7
+}
