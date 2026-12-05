@@ -127,14 +127,35 @@ def _candidates_for(relative: str, source: str, added: set[int]) -> list[Mutatio
                     "value",
                 )
             )
+        elif isinstance(node, ast.Constant) and isinstance(node.value, (str, int, float)) and not isinstance(node.value, bool):
+            if (isinstance(node.value, str) and node.value) or not isinstance(node.value, str):
+                candidates.append(
+                    MutationCandidate(
+                        relative,
+                        node.lineno,
+                        node.col_offset,
+                        "constant",
+                        type(node.value).__name__,
+                    )
+                )
     return candidates
 
 
 def _select(candidates: list[MutationCandidate], count: int) -> list[MutationCandidate]:
+    priority = {"compare": 0, "boolop": 1, "branch": 2, "return": 3, "constant": 4}
     selected: list[MutationCandidate] = []
     seen: set[tuple[str, int]] = set()
-    for candidate in sorted(candidates, key=lambda value: (value.relative, value.lineno, value.col, value.kind)):
-        key = (candidate.relative, candidate.lineno)
+    for candidate in sorted(
+        candidates,
+        key=lambda value: (
+            priority[value.kind],
+            value.relative,
+            value.lineno,
+            value.col,
+            value.kind,
+        ),
+    ):
+        key = (candidate.relative, candidate.lineno, candidate.col, candidate.kind)
         if key in seen:
             continue
         selected.append(candidate)
@@ -183,6 +204,17 @@ class _Mutator(ast.NodeTransformer):
     def visit_Return(self, node: ast.Return) -> ast.AST:
         if self.target.kind == "return" and self._matches(node):
             node.value = ast.Constant(value=None)
+            self.applied = True
+        return node
+
+    def visit_Constant(self, node: ast.Constant) -> ast.AST:
+        if self.target.kind == "constant" and self._matches(node):
+            if isinstance(node.value, str):
+                node.value = node.value + "_mutated"
+            elif isinstance(node.value, int):
+                node.value = node.value + 1
+            elif isinstance(node.value, float):
+                node.value = node.value + 1.0
             self.applied = True
         return node
 

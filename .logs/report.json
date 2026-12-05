@@ -1,0 +1,47 @@
+{
+  "cost_usd": 0,
+  "llm_calls": 0,
+  "mutants": 0,
+  "mutants_killed": 0,
+  "mutations_detail": [],
+  "runs": 1,
+  "runs_detail": [
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "baseline_log_path": ".logs/baseline-pytest.log",
+      "baseline_status": "passed",
+      "config_json": "{\"mode\": \"offline-reference\", \"slot\": \"param_types\"}",
+      "error": null,
+      "finished_at": null,
+      "harbor_version": "0.25.0",
+      "id": "31e3dd0d-5c57-46fc-8ab5-21e9957e7254",
+      "repo": "https://github.com/pallets/click.git",
+      "started_at": "2026-12-05T14:56:12.331435+00:00",
+      "status": "running",
+      "target_count": 1
+    }
+  ],
+  "tasks": 1,
+  "tasks_detail": [
+    {
+      "created_at": "2026-12-05T14:56:12.340191+00:00",
+      "difficulty": "medium",
+      "id": "0f13d79b-28f8-4919-b20e-80ebca3dec64",
+      "package_sha256": "f020def50166a596cd552316ff63443c15f49a73e718af6a385f049b8bb85903",
+      "run_id": "31e3dd0d-5c57-46fc-8ab5-21e9957e7254",
+      "slug": "duration-parameter-type",
+      "spec_json": "{\"slot\": \"param_types\", \"slug\": \"duration-parameter-type\"}",
+      "status": "generated",
+      "subsystem": "param_types",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+      "updated_at": "2026-12-05T14:56:12.340191+00:00"
+    }
+  ],
+  "tokens": {
+    "completion": 0,
+    "prompt": 0,
+    "total": 0
+  },
+  "validated_tasks": 0,
+  "validation_attempts": 0
+}

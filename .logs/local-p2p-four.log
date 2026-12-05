@@ -1,0 +1,4 @@
+case-insensitive-command-routing 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.99s
+mutually-exclusive-option-groups 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.91s
+plain-text-table-formatting 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.92s
+ranked-shell-completions 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.90s

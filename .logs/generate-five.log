@@ -1,0 +1,436 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": false,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop/2026-12-05__21-01-54",
+          "kind": "nop",
+          "log_path": ".logs/harbor-duration-parameter-type-nop-6583d02d.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle/2026-12-05__21-02-23",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-duration-parameter-type-oracle-e7566f1a.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-9b163f70.log",
+          "name": "mutant-1-compare",
+          "reward": 0.5556
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-8e10c4e3.log",
+          "name": "mutant-2-compare",
+          "reward": 0.9444
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-compare-mutant-3-compare-70ba7bfc.log",
+          "name": "mutant-3-compare",
+          "reward": 0.5
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "param_types",
+      "task": "output_tasks/duration-parameter-type",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type"
+    },
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/case-insensitive-command-routing",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/repair-0/nop/2026-12-05__21-04-22",
+          "kind": "nop",
+          "log_path": ".logs/harbor-case-insensitive-command-routing-nop-78188c2c.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/case-insensitive-command-routing",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/repair-0/oracle/2026-12-05__21-04-51",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-case-insensitive-command-routing-oracle-d32d52ae.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-4e3d6861.log",
+          "name": "mutant-1-compare",
+          "reward": 0.2222
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-a90dc978.log",
+          "name": "mutant-2-compare",
+          "reward": 0.3333
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-compare-mutant-3-compare-327e998c.log",
+          "name": "mutant-3-compare",
+          "reward": 0.3333
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "command_routing",
+      "task": "output_tasks/case-insensitive-command-routing",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/case-insensitive-command-routing"
+    },
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/mutually-exclusive-option-groups",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/repair-0/nop/2026-12-05__21-06-51",
+          "kind": "nop",
+          "log_path": ".logs/harbor-mutually-exclusive-option-groups-nop-a69d4dde.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/mutually-exclusive-option-groups",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/repair-0/oracle/2026-12-05__21-07-21",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-mutually-exclusive-option-groups-oracle-6ba84db3.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-bbcb3a01.log",
+          "name": "mutant-1-compare",
+          "reward": 0.5556
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-c9da42fc.log",
+          "name": "mutant-2-compare",
+          "reward": 0.3333
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-boolop-mutant-3-boolop-32763b46.log",
+          "name": "mutant-3-boolop",
+          "reward": 0.6667
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "option_parsing",
+      "task": "output_tasks/mutually-exclusive-option-groups",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/mutually-exclusive-option-groups"
+    },
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/plain-text-table-formatting",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair-0/nop/2026-12-05__21-09-24",
+          "kind": "nop",
+          "log_path": ".logs/harbor-plain-text-table-formatting-nop-d9f20604.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/plain-text-table-formatting",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair-0/oracle/2026-12-05__21-09-53",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-plain-text-table-formatting-oracle-fb332876.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-67c0c8aa.log",
+          "name": "mutant-1-compare",
+          "reward": 0.0
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-632a5004.log",
+          "name": "mutant-2-compare",
+          "reward": 0.1
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-compare-mutant-3-compare-f151813b.log",
+          "name": "mutant-3-compare",
+          "reward": 0.8
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "help_formatting",
+      "task": "output_tasks/plain-text-table-formatting",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/plain-text-table-formatting"
+    },
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/ranked-shell-completions",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/nop/2026-12-05__21-12-03",
+          "kind": "nop",
+          "log_path": ".logs/harbor-ranked-shell-completions-nop-4afee01f.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/ranked-shell-completions",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/oracle/2026-12-05__21-12-33",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-ranked-shell-completions-oracle-011835c2.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-7b1b8902.log",
+          "name": "mutant-1-compare",
+          "reward": 0.8
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-22520bef.log",
+          "name": "mutant-2-compare",
+          "reward": 0.2
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-compare-mutant-3-compare-5ed2dc7d.log",
+          "name": "mutant-3-compare",
+          "reward": 0.9
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "shell_completion",
+      "task": "output_tasks/ranked-shell-completions",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/ranked-shell-completions"
+    }
+  ],
+  "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d"
+}

@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "structural_ok": true,
+  "task_count": 5,
+  "tasks": [
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/core.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 9,
+      "feature_tests": 9,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "command_routing",
+      "task": "case-insensitive-command-routing",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 18,
+      "feature_tests": 14,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "param_types",
+      "task": "duration-parameter-type",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/__init__.py",
+        "src/click/decorators.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 9,
+      "feature_tests": 9,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "option_parsing",
+      "task": "mutually-exclusive-option-groups",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/__init__.py",
+        "src/click/formatting.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 10,
+      "feature_tests": 10,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "help_formatting",
+      "task": "plain-text-table-formatting",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/__init__.py",
+        "src/click/shell_completion.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 10,
+      "feature_tests": 10,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "shell_completion",
+      "task": "ranked-shell-completions",
+      "upstream_collisions": []
+    }
+  ],
+  "unique_subsystems": [
+    "command_routing",
+    "help_formatting",
+    "option_parsing",
+    "param_types",
+    "shell_completion"
+  ],
+  "validation": {
+    "historical_failures": [
+      {
+        "run_id": "31e3dd0d-5c57-46fc-8ab5-21e9957e7254",
+        "slug": "duration-parameter-type",
+        "status": "rejected"
+      },
+      {
+        "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+        "slug": "case-insensitive-command-routing",
+        "status": "rejected"
+      },
+      {
+        "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+        "slug": "ranked-shell-completions",
+        "status": "generated"
+      }
+    ],
+    "ok": true,
+    "tasks": [
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "command_routing",
+        "task": "case-insensitive-command-routing"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "help_formatting",
+        "task": "plain-text-table-formatting"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "option_parsing",
+        "task": "mutually-exclusive-option-groups"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "param_types",
+        "task": "duration-parameter-type"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "shell_completion",
+        "task": "ranked-shell-completions"
+      }
+    ]
+  }
+}

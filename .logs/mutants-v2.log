@@ -1,0 +1,15 @@
+case-insensitive-command-routing mutant-1-constant feature_rc 1 p2p_rc 1 p2p_last 1 failed, 2442 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.24s
+case-insensitive-command-routing mutant-2-constant feature_rc 0 p2p_rc 0 p2p_last 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.14s
+case-insensitive-command-routing mutant-3-constant feature_rc 0 p2p_rc 0 p2p_last 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.99s
+duration-parameter-type mutant-1-constant feature_rc 0 p2p_rc 0 p2p_last 2452 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.15s
+duration-parameter-type mutant-2-constant feature_rc 1 p2p_rc 1 p2p_last 1 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.97s
+duration-parameter-type mutant-3-constant feature_rc 1 p2p_rc 1 p2p_last 1 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.03s
+mutually-exclusive-option-groups mutant-1-constant feature_rc 0 p2p_rc 0 p2p_last 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s
+mutually-exclusive-option-groups mutant-2-constant feature_rc 0 p2p_rc 0 p2p_last 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.91s
+mutually-exclusive-option-groups mutant-3-constant feature_rc 0 p2p_rc 0 p2p_last 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.11s
+plain-text-table-formatting mutant-1-constant feature_rc 1 p2p_rc 1 p2p_last 4 failed, 2440 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.25s
+plain-text-table-formatting mutant-2-constant feature_rc 0 p2p_rc 0 p2p_last 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.15s
+plain-text-table-formatting mutant-3-constant feature_rc 0 p2p_rc 0 p2p_last 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.11s
+ranked-shell-completions mutant-1-constant feature_rc 1 p2p_rc 1 p2p_last 56 failed, 2388 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.67s
+ranked-shell-completions mutant-2-constant feature_rc 0 p2p_rc 0 p2p_last 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.12s
+ranked-shell-completions mutant-3-constant feature_rc 0 p2p_rc 0 p2p_last 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.14s

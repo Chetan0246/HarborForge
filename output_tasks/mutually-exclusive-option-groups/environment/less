@@ -1,0 +1,3 @@
+#!/bin/sh
+# Minimal pager shim for the python:slim test image.
+exec cat

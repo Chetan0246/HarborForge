@@ -1,0 +1,15 @@
+case-insensitive-command-routing mutant-1-compare feature_rc 1 p2p_rc 1 p2p_last 7 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.20s
+case-insensitive-command-routing mutant-2-compare feature_rc 1 p2p_rc 1 p2p_last 6 failed, 2437 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.09s
+case-insensitive-command-routing mutant-3-compare feature_rc 1 p2p_rc 1 p2p_last 6 failed, 2437 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.16s
+duration-parameter-type mutant-1-compare feature_rc 1 p2p_rc 1 p2p_last 8 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.28s
+duration-parameter-type mutant-2-compare feature_rc 1 p2p_rc 1 p2p_last 1 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.11s
+duration-parameter-type mutant-3-compare feature_rc 1 p2p_rc 1 p2p_last 9 failed, 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.17s
+mutually-exclusive-option-groups mutant-1-compare feature_rc 1 p2p_rc 1 p2p_last 4 failed, 2439 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.01s
+mutually-exclusive-option-groups mutant-2-compare feature_rc 1 p2p_rc 1 p2p_last 6 failed, 2437 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s
+mutually-exclusive-option-groups mutant-3-boolop feature_rc 1 p2p_rc 1 p2p_last 3 failed, 2440 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.74s
+plain-text-table-formatting mutant-1-compare feature_rc 1 p2p_rc 1 p2p_last 10 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.34s
+plain-text-table-formatting mutant-2-compare feature_rc 1 p2p_rc 1 p2p_last 9 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.08s
+plain-text-table-formatting mutant-3-compare feature_rc 1 p2p_rc 1 p2p_last 2 failed, 2442 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.03s
+ranked-shell-completions mutant-1-compare feature_rc 1 p2p_rc 1 p2p_last 2 failed, 2442 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s
+ranked-shell-completions mutant-2-compare feature_rc 1 p2p_rc 1 p2p_last 8 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.94s
+ranked-shell-completions mutant-3-branch feature_rc 1 p2p_rc 1 p2p_last 57 failed, 2387 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.09s

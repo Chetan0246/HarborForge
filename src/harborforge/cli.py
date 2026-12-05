@@ -71,10 +71,6 @@ def _generate(args: argparse.Namespace) -> int:
     try:
         for slot in slots:
             offline = args.offline or client is None
-            if offline and slot != "param_types":
-                results.append({"slot": slot, "ok": False, "error": "offline builder only supports param_types"})
-                overall = False
-                continue
             candidate_root = Path("artifacts/candidates")
             try:
                 generated = generator.generate_task(

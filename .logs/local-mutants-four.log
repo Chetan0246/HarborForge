@@ -1,0 +1,12 @@
+case-insensitive-command-routing mutant-1-branch 1 8 failed, 1 passed in 0.06s
+case-insensitive-command-routing mutant-2-return 1 2 failed, 7 passed in 0.04s
+case-insensitive-command-routing mutant-3-compare 1 6 failed, 3 passed in 0.05s
+mutually-exclusive-option-groups mutant-1-branch 1 9 failed in 0.10s
+mutually-exclusive-option-groups mutant-2-branch 1 8 failed, 1 passed in 0.09s
+mutually-exclusive-option-groups mutant-3-branch 1 7 failed, 2 passed in 0.08s
+plain-text-table-formatting mutant-1-branch 1 10 failed in 0.09s
+plain-text-table-formatting mutant-2-compare 1 9 failed, 1 passed in 0.07s
+plain-text-table-formatting mutant-3-branch 1 9 failed, 1 passed in 0.05s
+ranked-shell-completions mutant-1-branch 1 9 failed, 1 passed in 0.09s
+ranked-shell-completions mutant-2-branch 1 8 failed, 2 passed in 0.04s
+ranked-shell-completions mutant-3-branch 1 2 failed, 8 passed in 0.03s

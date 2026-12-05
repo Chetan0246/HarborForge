@@ -1,0 +1,4 @@
+command_routing OK artifacts/candidates/case-insensitive-command-routing 9
+option_parsing OK artifacts/candidates/mutually-exclusive-option-groups 9
+help_formatting OK artifacts/candidates/plain-text-table-formatting 10
+shell_completion OK artifacts/candidates/ranked-shell-completions 10

@@ -1,0 +1,26 @@
+  1/1 Mean: 0.667 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:24 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.667 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.6667 │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 24s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/r
+epair-0/mutant-3-boolop/2026-12-05__21-08-53/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/r
+epair-0/mutant-3-boolop`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/r
+epair-0/mutant-3-boolop/2026-12-05__21-08-53`
+

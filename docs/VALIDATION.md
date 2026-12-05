@@ -1,12 +1,35 @@
 # HarborForge validation
 
-- Runs: 2
-- Tasks: 2
-- Validated tasks: 1
+- Runs: 4
+- Unique tasks: 5
+- Validated tasks: 5
+- Latest mutants killed: 15/15
 - LLM tokens: 0
 - Estimated LLM cost (USD): 0
 
+## Latest task matrix
+
 | Task | Subsystem | Status | Nop | Oracle | Mutants killed |
 |---|---|---|---|---|---|
-| duration-parameter-type | param_types | rejected | None | None | 0/0 |
+| case-insensitive-command-routing | command_routing | validated | 0.0 | 1.0 | 3/3 |
+| plain-text-table-formatting | help_formatting | validated | 0.0 | 1.0 | 3/3 |
+| mutually-exclusive-option-groups | option_parsing | validated | 0.0 | 1.0 | 3/3 |
 | duration-parameter-type | param_types | validated | 0.0 | 1.0 | 3/3 |
+| ranked-shell-completions | shell_completion | validated | 0.0 | 1.0 | 3/3 |
+
+## Validation history
+
+| Created | Task | Run | Status | Attempts / failure log |
+|---|---|---|---|---|
+| 2026-12-05T14:56:12.340191+00:00 | duration-parameter-type | 31e3dd0d-5c57-46fc-8ab5-21e9957e7254 | rejected | nop: error reward=None exit=130 log=.logs/harbor-duration-parameter-type-nop-e9690386.log<br>oracle: error reward=None exit=0 log=.logs/harbor-duration-parameter-type-oracle-adc02785.log |
+| 2026-12-05T15:07:54.931557+00:00 | duration-parameter-type | 81d09a58-a65c-44ea-92ab-7839f0f67022 | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-duration-parameter-type-nop-d73de9ae.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-duration-parameter-type-oracle-bd48b53b.log<br>mutant: completed reward=0.9444 exit=0 log=.logs/harbor-mutant-1-return-mutant-1-return-a2daecbe.log<br>mutant: completed reward=0.0556 exit=0 log=.logs/harbor-mutant-2-branch-mutant-2-branch-a16ba2a2.log<br>mutant: completed reward=0.9444 exit=0 log=.logs/harbor-mutant-3-return-mutant-3-return-b90c21ef.log |
+| 2026-12-05T15:22:51.964216+00:00 | duration-parameter-type | e834e1e8-5c56-47da-b774-1cdfa4c4926c | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-duration-parameter-type-nop-21f13594.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-duration-parameter-type-oracle-fb272d4f.log<br>mutant: completed reward=0.9444 exit=0 log=.logs/harbor-mutant-1-return-mutant-1-return-ad2aceff.log<br>mutant: completed reward=0.0556 exit=0 log=.logs/harbor-mutant-2-branch-mutant-2-branch-c3667f38.log<br>mutant: completed reward=0.9444 exit=0 log=.logs/harbor-mutant-3-return-mutant-3-return-c8815fe6.log |
+| 2026-12-05T15:25:30.831649+00:00 | case-insensitive-command-routing | e834e1e8-5c56-47da-b774-1cdfa4c4926c | rejected | nop: completed reward=0.0 exit=0 log=.logs/harbor-case-insensitive-command-routing-nop-5baa69d6.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-case-insensitive-command-routing-oracle-67054329.log<br>mutant: completed reward=0.1111 exit=0 log=.logs/harbor-mutant-1-branch-mutant-1-branch-e88d5b82.log<br>mutant: completed reward=0.0 exit=0 log=.logs/harbor-mutant-2-return-mutant-2-return-8efe0377.log<br>mutant: completed reward=0.3333 exit=0 log=.logs/harbor-mutant-3-compare-mutant-3-compare-9ae97e51.log |
+| 2026-12-05T15:28:04.466669+00:00 | mutually-exclusive-option-groups | e834e1e8-5c56-47da-b774-1cdfa4c4926c | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-mutually-exclusive-option-groups-nop-8d99a1eb.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-mutually-exclusive-option-groups-oracle-c8298186.log<br>mutant: completed reward=0.0 exit=0 log=.logs/harbor-mutant-1-branch-mutant-1-branch-9060162f.log<br>mutant: completed reward=0.1111 exit=0 log=.logs/harbor-mutant-2-branch-mutant-2-branch-2a00413c.log<br>mutant: completed reward=0.2222 exit=0 log=.logs/harbor-mutant-3-branch-mutant-3-branch-e721203c.log |
+| 2026-12-05T15:30:37.332301+00:00 | plain-text-table-formatting | e834e1e8-5c56-47da-b774-1cdfa4c4926c | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-plain-text-table-formatting-nop-db8f098e.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-plain-text-table-formatting-oracle-c49058be.log<br>mutant: completed reward=0.0 exit=0 log=.logs/harbor-mutant-1-branch-mutant-1-branch-28d3ca03.log<br>mutant: completed reward=0.1 exit=0 log=.logs/harbor-mutant-2-compare-mutant-2-compare-5718ee69.log<br>mutant: completed reward=0.1 exit=0 log=.logs/harbor-mutant-3-branch-mutant-3-branch-3b76f394.log |
+| 2026-12-05T15:31:52.683818+00:00 | duration-parameter-type | 7caffc74-8fd3-46b5-8786-4a28a33af58d | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-duration-parameter-type-nop-6583d02d.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-duration-parameter-type-oracle-e7566f1a.log<br>mutant: completed reward=0.5556 exit=0 log=.logs/harbor-mutant-1-compare-mutant-1-compare-9b163f70.log<br>mutant: completed reward=0.9444 exit=0 log=.logs/harbor-mutant-2-compare-mutant-2-compare-8e10c4e3.log<br>mutant: completed reward=0.5 exit=0 log=.logs/harbor-mutant-3-compare-mutant-3-compare-70ba7bfc.log |
+| 2026-12-05T15:33:12.851740+00:00 | ranked-shell-completions | e834e1e8-5c56-47da-b774-1cdfa4c4926c | generated | no Harbor attempts |
+| 2026-12-05T15:34:21.166334+00:00 | case-insensitive-command-routing | 7caffc74-8fd3-46b5-8786-4a28a33af58d | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-case-insensitive-command-routing-nop-78188c2c.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-case-insensitive-command-routing-oracle-d32d52ae.log<br>mutant: completed reward=0.2222 exit=0 log=.logs/harbor-mutant-1-compare-mutant-1-compare-4e3d6861.log<br>mutant: completed reward=0.3333 exit=0 log=.logs/harbor-mutant-2-compare-mutant-2-compare-a90dc978.log<br>mutant: completed reward=0.3333 exit=0 log=.logs/harbor-mutant-3-compare-mutant-3-compare-327e998c.log |
+| 2026-12-05T15:36:50.397714+00:00 | mutually-exclusive-option-groups | 7caffc74-8fd3-46b5-8786-4a28a33af58d | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-mutually-exclusive-option-groups-nop-a69d4dde.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-mutually-exclusive-option-groups-oracle-6ba84db3.log<br>mutant: completed reward=0.5556 exit=0 log=.logs/harbor-mutant-1-compare-mutant-1-compare-bbcb3a01.log<br>mutant: completed reward=0.3333 exit=0 log=.logs/harbor-mutant-2-compare-mutant-2-compare-c9da42fc.log<br>mutant: completed reward=0.6667 exit=0 log=.logs/harbor-mutant-3-boolop-mutant-3-boolop-32763b46.log |
+| 2026-12-05T15:39:22.822063+00:00 | plain-text-table-formatting | 7caffc74-8fd3-46b5-8786-4a28a33af58d | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-plain-text-table-formatting-nop-d9f20604.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-plain-text-table-formatting-oracle-fb332876.log<br>mutant: completed reward=0.0 exit=0 log=.logs/harbor-mutant-1-compare-mutant-1-compare-67c0c8aa.log<br>mutant: completed reward=0.1 exit=0 log=.logs/harbor-mutant-2-compare-mutant-2-compare-632a5004.log<br>mutant: completed reward=0.8 exit=0 log=.logs/harbor-mutant-3-compare-mutant-3-compare-f151813b.log |
+| 2026-12-05T15:42:02.424874+00:00 | ranked-shell-completions | 7caffc74-8fd3-46b5-8786-4a28a33af58d | validated | nop: completed reward=0.0 exit=0 log=.logs/harbor-ranked-shell-completions-nop-4afee01f.log<br>oracle: completed reward=1.0 exit=0 log=.logs/harbor-ranked-shell-completions-oracle-011835c2.log<br>mutant: completed reward=0.8 exit=0 log=.logs/harbor-mutant-1-compare-mutant-1-compare-7b1b8902.log<br>mutant: completed reward=0.2 exit=0 log=.logs/harbor-mutant-2-compare-mutant-2-compare-22520bef.log<br>mutant: completed reward=0.9 exit=0 log=.logs/harbor-mutant-3-compare-mutant-3-compare-5ed2dc7d.log |

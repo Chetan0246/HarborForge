@@ -1,0 +1,92 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0c3c21f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -38,6 +38,7 @@ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import format_table as format_table
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..d116ba2 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -107,6 +108,67 @@ def wrap_text(
+     return "\n\n".join(rv)
+ 
+ 
++def format_table(
++    rows: cabc.Sequence[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    *,
++    align: str | cabc.Sequence[str] = "left",
++    max_col_width: int = 30,
++) -> str:
++    """Render rows as a deterministic plain-text table."""
++    if max_col_width < 1:
++        raise ValueError("max_col_width must be positive")
++
++    data = [[str(value) for value in row] for row in rows]
++    header = [str(value) for value in headers] if headers is not None else None
++
++    if not data and header is None:
++        return ""
++
++    col_count = len(header) if header is not None else len(data[0])
++    if col_count == 0:
++        return ""
++
++    all_rows = ([header] if header is not None else []) + data
++    for row in all_rows:
++        if len(row) != col_count:
++            raise ValueError("every row and header must have the same number of columns")
++
++    if isinstance(align, str):
++        alignments = [align] * col_count
++    else:
++        alignments = list(align)
++    if len(alignments) != col_count:
++        raise ValueError("alignment count must match the column count")
++    if any(value not in {"left", "right"} for value in alignments):
++        raise ValueError("alignment must be left or right")
++
++    widths = [
++        min(max(term_len(row[index]) for row in all_rows), max_col_width)
++        for index in range(col_count)
++    ]
++    rendered: list[str] = []
++    for row in all_rows:
++        cells = [wrap_text(cell, width=widths[index]).splitlines() or [""] for index, cell in enumerate(row)]
++        height = max(len(cell) for cell in cells)
++        for line_index in range(height):
++            parts = []
++            for index, cell in enumerate(cells):
++                value = cell[line_index] if line_index < len(cell) else ""
++                if alignments[index] == "right":
++                    value = value.rjust(widths[index])
++                else:
++                    value = value.ljust(widths[index])
++                parts.append(value)
++            rendered.append(" | ".join(parts).rstrip())
++
++    if header is not None:
++        separator = "-+-".join("-" * width for width in widths)
++        rendered.insert(1, separator)
++
++    return "\n".join(rendered)
++
++
+ class HelpFormatter:
+     """This class helps with formatting text-based help pages.  It's
+     usually just needed for very special internal cases, but it's also

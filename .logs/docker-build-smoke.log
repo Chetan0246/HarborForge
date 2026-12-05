@@ -1,0 +1,76 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 780B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [ 1/10] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 510.42kB done
+#4 DONE 0.0s
+
+#6 [ 2/10] COPY wheelhouse /tmp/wheels
+#6 CACHED
+
+#7 [ 3/10] RUN python -m pip install --no-index --find-links=/tmp/wheels --no-cache-dir         setuptools wheel flit_core pytest     && rm -rf /tmp/wheels
+#7 CACHED
+
+#8 [ 4/10] COPY git /usr/local/bin/git
+#8 CACHED
+
+#9 [ 5/10] COPY less /usr/local/bin/less
+#9 DONE 0.1s
+
+#10 [ 6/10] RUN chmod +x /usr/local/bin/git /usr/local/bin/less
+#10 DONE 0.1s
+
+#11 [ 7/10] COPY click-8.5.1.tar.gz /tmp/click-8.5.1.tar.gz
+#11 DONE 0.1s
+
+#12 [ 8/10] RUN mkdir -p /app     && tar -xzf /tmp/click-8.5.1.tar.gz -C /app     && rm /tmp/click-8.5.1.tar.gz
+#12 DONE 0.2s
+
+#13 [ 9/10] WORKDIR /app
+#13 DONE 0.1s
+
+#14 [10/10] RUN python -m pip install --no-index --no-deps --no-build-isolation --no-cache-dir -e .
+#14 0.425 Obtaining file:///app
+#14 0.427   Checking if build backend supports build_editable: started
+#14 0.536   Checking if build backend supports build_editable: finished with status 'done'
+#14 0.538   Preparing editable metadata (pyproject.toml): started
+#14 0.624   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#14 0.628 Building wheels for collected packages: click
+#14 0.629   Building editable for click (pyproject.toml): started
+#14 0.720   Building editable for click (pyproject.toml): finished with status 'done'
+#14 0.721   Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3068 sha256=ae60788d67f7a7e33ee02e13f3119b3d0ee395e5c6c9d338728b190ba8ffdbc4
+#14 0.721   Stored in directory: /tmp/pip-ephem-wheel-cache-hcatxxjs/wheels/54/1b/b7/aa63e25c8f14f4f2ae7b04e6097bdecb770e455c5c1ee0a600
+#14 0.723 Successfully built click
+#14 0.724 Installing collected packages: click
+#14 0.740 Successfully installed click-8.5.1
+#14 0.740 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 DONE 0.8s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.4s done
+#15 exporting manifest sha256:f69c44ba119057e5c74d575608fd7088405facf12470eab2fd93e00251eb3024 0.0s done
+#15 exporting config sha256:6fc0ce08dba09f19bf14c4a57686de42d5cf365b70d23c1bda0ad0e06d0aafd1 0.0s done
+#15 exporting attestation manifest sha256:f73862167447b5341213b4e1603aa9e624532c1b35b28ee6aa0f0ed745939659 0.0s done
+#15 exporting manifest list sha256:515f20d232edf09f9357c3e63290650dd89cd77a732617dfd474f5f84779f307 0.0s done
+#15 naming to docker.io/library/harborforge-click-smoke:latest done
+#15 unpacking to docker.io/library/harborforge-click-smoke:latest
+#15 unpacking to docker.io/library/harborforge-click-smoke:latest 0.2s done
+#15 DONE 0.7s

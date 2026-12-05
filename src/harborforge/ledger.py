@@ -380,7 +380,8 @@ class Ledger:
         metrics = {
             "runs": len(runs),
             "tasks": len(task_rows),
-            "validated_tasks": sum(row["status"] == "validated" for row in task_rows),
+            "unique_tasks": len({row["slug"] for row in task_rows}),
+            "validated_tasks": 0,
             "validation_attempts": len(attempts),
             "mutants": len(mutations),
             "mutants_killed": sum(row["killed"] for row in mutations),
@@ -395,21 +396,38 @@ class Ledger:
             "tasks_detail": task_rows,
             "mutations_detail": mutations,
         }
+
+        latest_by_slug: dict[str, dict[str, Any]] = {}
+        for task in task_rows:
+            previous = latest_by_slug.get(task["slug"])
+            if previous is None or task["created_at"] > previous["created_at"]:
+                latest_by_slug[task["slug"]] = task
+        latest_tasks = sorted(latest_by_slug.values(), key=lambda row: row["subsystem"])
+        metrics["validated_tasks"] = sum(row["status"] == "validated" for row in latest_tasks)
+        metrics["latest_tasks_detail"] = latest_tasks
+        latest_task_ids = {row["id"] for row in latest_tasks}
+        latest_mutations = [row for row in mutations if row["task_id"] in latest_task_ids]
+        metrics["latest_mutants"] = len(latest_mutations)
+        metrics["latest_mutants_killed"] = sum(row["killed"] for row in latest_mutations)
+
         (docs_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n")
 
         lines = [
             "# HarborForge validation",
             "",
             f"- Runs: {metrics['runs']}",
-            f"- Tasks: {metrics['tasks']}",
+            f"- Unique tasks: {metrics['unique_tasks']}",
             f"- Validated tasks: {metrics['validated_tasks']}",
+            f"- Latest mutants killed: {metrics['latest_mutants_killed']}/{metrics['latest_mutants']}",
             f"- LLM tokens: {metrics['tokens']['total']}",
             f"- Estimated LLM cost (USD): {metrics['cost_usd']}",
+            "",
+            "## Latest task matrix",
             "",
             "| Task | Subsystem | Status | Nop | Oracle | Mutants killed |",
             "|---|---|---|---|---|---|",
         ]
-        for task in task_rows:
+        for task in latest_tasks:
             task_attempts = [row for row in attempts if row["task_id"] == task["id"]]
             nop = next((row["reward"] for row in task_attempts if row["kind"] == "nop" and row["status"] == "completed"), None)
             oracle = next((row["reward"] for row in task_attempts if row["kind"] == "oracle" and row["status"] == "completed"), None)
@@ -418,6 +436,30 @@ class Ledger:
             lines.append(
                 f"| {task['slug']} | {task['subsystem']} | {task['status']} | "
                 f"{nop} | {oracle} | {killed}/{len(task_mutants)} |"
+            )
+
+        lines.extend(
+            [
+                "",
+                "## Validation history",
+                "",
+                "| Created | Task | Run | Status | Attempts / failure log |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for task in task_rows:
+            task_attempts = [row for row in attempts if row["task_id"] == task["id"]]
+            if task_attempts:
+                summary = "<br>".join(
+                    f"{row['kind']}: {row['status']} reward={row['reward']} "
+                    f"exit={row['exit_code']} log={row['log_path']}"
+                    for row in task_attempts
+                )
+            else:
+                summary = "no Harbor attempts"
+            lines.append(
+                f"| {task['created_at']} | {task['slug']} | {task['run_id']} | "
+                f"{task['status']} | {summary} |"
             )
         (docs_dir / "VALIDATION.md").write_text("\n".join(lines) + "\n")
         return metrics

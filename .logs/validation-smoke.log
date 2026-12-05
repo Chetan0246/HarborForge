@@ -1,0 +1,32 @@
+{
+  "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+  "slot": "param_types",
+  "ok": false,
+  "repairs": 0,
+  "attempts": [
+    {
+      "kind": "nop",
+      "ok": false,
+      "reward": null,
+      "exit_code": 130,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop/2026-12-05__20-26-13",
+      "log_path": ".logs/harbor-duration-parameter-type-nop-e9690386.log",
+      "p2p_ok": false,
+      "f2p_collection_ok": false,
+      "error": "trial result has no numeric reward"
+    },
+    {
+      "kind": "oracle",
+      "ok": false,
+      "reward": null,
+      "exit_code": 0,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle/2026-12-05__20-29-40",
+      "log_path": ".logs/harbor-duration-parameter-type-oracle-adc02785.log",
+      "p2p_ok": false,
+      "f2p_collection_ok": false,
+      "error": "trial result has no numeric reward"
+    }
+  ],
+  "mutants": [],
+  "failure_summary": "nop: ok=False reward=None exit=130 p2p=False f2p_collection=False error=trial result has no numeric reward; log=.logs/harbor-duration-parameter-type-nop-e9690386.log | oracle: ok=False reward=None exit=0 p2p=False f2p_collection=False error=trial result has no numeric reward; log=.logs/harbor-duration-parameter-type-oracle-adc02785.log"
+}

@@ -1,0 +1,12 @@
+mutant-1-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.30s
+mutant-2-return 1 73 failed, 2361 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.88s
+mutant-3-compare 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.07s
+mutant-1-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.97s
+mutant-2-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.91s
+mutant-3-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.93s
+mutant-1-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.89s
+mutant-2-compare 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.05s
+mutant-3-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.97s
+mutant-1-branch 1 48 failed, 2386 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.69s
+mutant-2-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.96s
+mutant-3-branch 0 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.90s

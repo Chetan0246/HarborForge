@@ -1,0 +1,12 @@
+[
+  "tests/test_feature_ranked_shell_completions.py::test_exact_match_ranks_before_prefixes",
+  "tests/test_feature_ranked_shell_completions.py::test_priority_breaks_ties_within_match_tier",
+  "tests/test_feature_ranked_shell_completions.py::test_case_sensitive_prefix_beats_case_insensitive",
+  "tests/test_feature_ranked_shell_completions.py::test_duplicate_values_keep_highest_priority_item",
+  "tests/test_feature_ranked_shell_completions.py::test_non_matches_are_filtered",
+  "tests/test_feature_ranked_shell_completions.py::test_empty_incomplete_keeps_all_items",
+  "tests/test_feature_ranked_shell_completions.py::test_empty_input_returns_empty_list",
+  "tests/test_feature_ranked_shell_completions.py::test_metadata_is_preserved",
+  "tests/test_feature_ranked_shell_completions.py::test_equal_scores_keep_insertion_order",
+  "tests/test_feature_ranked_shell_completions.py::test_priority_must_be_an_integer"
+]

@@ -1,0 +1,26 @@
+  1/1 Mean: 0.222 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:25 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.222 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.2222 │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 25s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/r
+epair-0/mutant-1-compare/2026-12-05__21-05-21/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/r
+epair-0/mutant-1-compare`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/r
+epair-0/mutant-1-compare/2026-12-05__21-05-21`
+

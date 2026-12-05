@@ -1,0 +1,72 @@
+[
+  {
+    "rule": "unpinned-python-dependency",
+    "path": "/home/chetan/harborforge/output_tasks/case-insensitive-command-routing/environment/Dockerfile",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file.",
+    "line": 7,
+    "column": null
+  },
+  {
+    "rule": "shared-verifier",
+    "path": "/home/chetan/harborforge/output_tasks/case-insensitive-command-routing/task.toml",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "line": null,
+    "column": null
+  },
+  {
+    "rule": "unpinned-python-dependency",
+    "path": "/home/chetan/harborforge/output_tasks/duration-parameter-type/environment/Dockerfile",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file.",
+    "line": 7,
+    "column": null
+  },
+  {
+    "rule": "shared-verifier",
+    "path": "/home/chetan/harborforge/output_tasks/duration-parameter-type/task.toml",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "line": null,
+    "column": null
+  },
+  {
+    "rule": "unpinned-python-dependency",
+    "path": "/home/chetan/harborforge/output_tasks/mutually-exclusive-option-groups/environment/Dockerfile",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file.",
+    "line": 7,
+    "column": null
+  },
+  {
+    "rule": "shared-verifier",
+    "path": "/home/chetan/harborforge/output_tasks/mutually-exclusive-option-groups/task.toml",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "line": null,
+    "column": null
+  },
+  {
+    "rule": "unpinned-python-dependency",
+    "path": "/home/chetan/harborforge/output_tasks/plain-text-table-formatting/environment/Dockerfile",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file.",
+    "line": 7,
+    "column": null
+  },
+  {
+    "rule": "shared-verifier",
+    "path": "/home/chetan/harborforge/output_tasks/plain-text-table-formatting/task.toml",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "line": null,
+    "column": null
+  },
+  {
+    "rule": "unpinned-python-dependency",
+    "path": "/home/chetan/harborforge/output_tasks/ranked-shell-completions/environment/Dockerfile",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file.",
+    "line": 7,
+    "column": null
+  },
+  {
+    "rule": "shared-verifier",
+    "path": "/home/chetan/harborforge/output_tasks/ranked-shell-completions/task.toml",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "line": null,
+    "column": null
+  }
+]

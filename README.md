@@ -1,31 +1,127 @@
 # HarborForge
 
-Repeatable feature-task factory for `pallets/click`, pinned to Click `8.5.1`
-(`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and Harbor `0.25.*`.
+HarborForge is a reproducible feature-task factory for
+[`pallets/click`](https://github.com/pallets/click), targeting Harbor `0.25.*`
+and the Innodata AI Hackathon Track 1 rubric. Every task starts from one pinned,
+tested commit and ships a standalone offline environment.
 
-## Commands
+## Pinned inputs
+
+- Click `8.5.1` — `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
+- Harbor `0.25.0`
+- Python `3.12` in generated environments
+- Baseline: `2434 passed, 24 skipped, 1 xfailed`
+
+## Declared models and tools
+
+| Role | Declared tool/model |
+|---|---|
+| Factory authoring / orchestration | **OpenCode** with **DeepSeek V4.1 Flash 1017** |
+| Harbor-compatible agent interface | **Pi** (Harbor agent; validation runs use Harbor `nop` and `oracle`) |
+| Task execution contract | **Harbor v0.25.x**, local Docker |
+| Live LLM generation | OpenAI-compatible provider through `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `HARBORFORGE_MODEL` |
+| Reproducible fallback | HarborForge deterministic reference builders for all five subsystems |
+
+The local model proxy was unavailable during the checked-in validation run, so
+the five packages were produced by the deterministic reference builders. The
+live LLM path is implemented and tested with mocked structured JSON responses;
+it was not represented as executed.
+
+## Setup
 
 ```bash
+git clone <this-repository> harborforge
+cd harborforge
+python3.12 -m venv .venv
+. .venv/bin/activate
 pip install -e .
-harborforge generate --count 1 --slot param_types
-harborforge validate output_tasks/<task>
-harborforge mutate output_tasks/<task>
-harborforge report
-```
-
-`generate` requires `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and
-`HARBORFORGE_MODEL` for live LLM generation. Without a model, it uses the
-explicit offline `param_types` reference builder for reproducible smoke checks.
-
-Generated environments are offline: each task contains a deterministic Click
-source archive, Python wheels, and minimal `git apply`/pager shims. Prepare the
-wheelhouse once with:
-
-```bash
-python -m pip download --only-binary=:all: --dest .cache/wheelhouse \
+# Needed once by the deterministic offline Docker environment:
+pip download --only-binary=:all: --dest .cache/wheelhouse \
   pytest setuptools wheel flit_core
 ```
 
-Validation runs the real Harbor nop and oracle commands, then kills three AST
-mutants. Results are stored in `factory_ledger.db`; `harborforge report` exports
-`docs/VALIDATION.md` and `docs/metrics.json`.
+The bootstrap also needs the pinned Click checkout and the baseline node pool.
+`scripts/reproduce.sh` creates both automatically with
+`.cache/click_venv312` and writes `.cache/pass_to_pass.json` and
+`.cache/cartography.json`.
+
+## One-command reproduction
+
+```bash
+BASE_PYTHON=python3.12 ./scripts/reproduce.sh
+```
+
+The script performs the complete pipeline:
+
+1. Downloads the pinned wheelhouse when missing.
+2. Checks out Click at the exact 40-character commit.
+3. Runs the clean baseline suite and records all regression node IDs.
+4. Builds the AST cartography for the five orthogonal subsystems.
+5. Runs `harborforge generate --count 5 --output output_tasks/`.
+6. Runs real Harbor `nop`, `oracle`, and three AST-mutant checks per task.
+7. Exports `docs/VALIDATION.md`, `docs/metrics.json`, and `docs/AUDIT.md`.
+
+Useful individual commands:
+
+```bash
+harborforge generate --count 5 --output output_tasks/
+harborforge validate output_tasks/<task>
+harborforge mutate output_tasks/<task>
+harborforge report
+python scripts/audit_tasks.py
+```
+
+## Current validated set
+
+| Subsystem | Task |
+|---|---|
+| `param_types` | `duration-parameter-type` |
+| `command_routing` | `case-insensitive-command-routing` |
+| `option_parsing` | `mutually-exclusive-option-groups` |
+| `help_formatting` | `plain-text-table-formatting` |
+| `shell_completion` | `ranked-shell-completions` |
+
+All five have `nop = 0.0`, `oracle = 1.0`, and `3/3` AST mutants killed in real
+Harbor/Docker validation. See [`docs/VALIDATION.md`](docs/VALIDATION.md) and
+[`docs/AUDIT.md`](docs/AUDIT.md).
+
+## Task layout
+
+```text
+output_tasks/<slug>/
+├── task.toml
+├── instruction.md
+├── environment/
+│   ├── Dockerfile
+│   ├── click-8.5.1.tar.gz
+│   ├── wheelhouse/
+│   ├── git                 # offline `git apply` shim used by solve.sh
+│   └── less                # pager shim for Click's pager tests
+├── solution/
+│   ├── patch.diff
+│   └── solve.sh
+└── tests/
+    ├── test_feature_<slug>.py
+    ├── fail_to_pass.json
+    ├── pass_to_pass.json
+    ├── grade.py
+    └── test.sh
+```
+
+## Reward contract
+
+`tests/test.sh` always writes an initial `0.0000` reward, runs the regression
+and feature JUnit suites, then invokes `tests/grade.py`. Rewards are:
+
+```text
+ANY P2P failure              -> 0.0
+all F2P and P2P pass         -> 1.0
+otherwise                    -> passed_f2p / total_f2p
+```
+
+The verifier is offline (`network_mode = "no-network"`), the test scripts use no
+credentials, and the solution patch is restricted to `src/click/`.
+
+See [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md) for the
+architecture and mutation design, and [`docs/VALIDATION.md`](docs/VALIDATION.md)
+for the observed matrix.

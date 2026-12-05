@@ -1,0 +1,16 @@
+[
+  {
+    "rule": "unpinned-python-dependency",
+    "path": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type/environment/Dockerfile",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file.",
+    "line": 14,
+    "column": null
+  },
+  {
+    "rule": "shared-verifier",
+    "path": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type/task.toml",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "line": null,
+    "column": null
+  }
+]

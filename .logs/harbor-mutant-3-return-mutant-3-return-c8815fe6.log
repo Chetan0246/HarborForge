@@ -1,0 +1,27 @@
+  1/1 Mean: 0.944 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:24 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.944 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.9444 │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 24s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/m
+utant-3-return/2026-12-05__20-54-56/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/m
+utant-3-return`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/m
+utant-3-return/2026-12-05__20-54-56`
+
+20:55:27 - LiteLLM:WARNING: get_model_cost_map.py:448 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: upstream request timed out: deadline has elapsed. Falling back to local backup.

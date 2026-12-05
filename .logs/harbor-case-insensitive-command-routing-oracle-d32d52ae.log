@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:25 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 25s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/r
+epair-0/oracle/2026-12-05__21-04-51/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/r
+epair-0/oracle`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/r
+epair-0/oracle/2026-12-05__21-04-51`
+

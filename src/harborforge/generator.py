@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import cartographer, packager
+from . import cartographer, packager, reference_features
 from .llm_client import LLMClient
 from .packager import package_task
 
@@ -230,7 +230,7 @@ def _diff(worktree: Path) -> str:
 
 def _offline_spec(slot: str) -> ArchitectSpec:
     if slot != "param_types":
-        raise RuntimeError("offline reference builder currently supports only param_types")
+        return reference_features.spec_for(slot)
     instruction = """# Add a reusable duration parameter type
 
 Click should provide a built-in parameter type for command-line durations.
@@ -471,6 +471,13 @@ def test_public_exports_and_info_dict() -> None:
 
 def _offline_builder(worktree: Path, spec: ArchitectSpec) -> BuilderResult:
     if spec.slug != "duration-parameter-type":
+        for slot in cartographer.SLOTS:
+            if slot == "param_types":
+                continue
+            candidate = reference_features.spec_for(slot)
+            if candidate.slug == spec.slug:
+                tests_code, _slug = reference_features.build(slot, worktree)
+                return BuilderResult(patch_diff="", tests_code=tests_code)
         raise RuntimeError("unknown offline task")
     types_path = worktree / "src" / "click" / "types.py"
     text = types_path.read_text()

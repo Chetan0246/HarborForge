@@ -42,3 +42,15 @@ def test_offline_builder_contract_has_supported_targets() -> None:
         {"patch_diff": "diff --git a/src/click/types.py b/src/click/types.py\n+x\n", "tests_code": generator.DURATION_TESTS}
     )
     assert result.tests_code == generator.DURATION_TESTS
+
+
+def test_all_slots_have_distinct_offline_specs() -> None:
+    specs = [generator._offline_spec(slot) for slot in (
+        "param_types",
+        "command_routing",
+        "option_parsing",
+        "help_formatting",
+        "shell_completion",
+    )]
+    assert len({spec.slug for spec in specs}) == 5
+    assert all(spec.target_files for spec in specs)

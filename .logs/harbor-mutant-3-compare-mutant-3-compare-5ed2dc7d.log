@@ -1,0 +1,26 @@
+  1/1 Mean: 0.900 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:25 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.900 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.9    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 25s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/
+mutant-3-compare/2026-12-05__21-14-07/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/
+mutant-3-compare`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/repair-0/
+mutant-3-compare/2026-12-05__21-14-07`
+

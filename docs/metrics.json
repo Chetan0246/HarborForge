@@ -1,8 +1,77 @@
 {
   "cost_usd": 0,
+  "latest_mutants": 15,
+  "latest_mutants_killed": 15,
+  "latest_tasks_detail": [
+    {
+      "created_at": "2026-12-05T15:34:21.166334+00:00",
+      "difficulty": "medium",
+      "id": "270371b5-9fd1-4dff-8e79-6e9a8e5c227f",
+      "package_sha256": "b1f62467039a0290a40f1bff194dada280784bd0c7211bad57c8a7caff6675e5",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "case-insensitive-command-routing",
+      "spec_json": "{\"acceptance_criteria\": [\"Default command routing remains case-sensitive\", \"case_sensitive=False routes unique case-insensitive matches\", \"Exact spelling wins and ambiguous matches raise UsageError\", \"Dynamically added and nested commands are supported\"], \"slug\": \"case-insensitive-command-routing\", \"target_files\": [\"src/click/core.py\"], \"title\": \"Add case-insensitive command routing groups\"}",
+      "status": "validated",
+      "subsystem": "command_routing",
+      "task_dir": "output_tasks/case-insensitive-command-routing",
+      "updated_at": "2026-12-05T15:36:49.733610+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:39:22.822063+00:00",
+      "difficulty": "medium",
+      "id": "7fd3b995-4092-42e1-89a8-b2a795978ab2",
+      "package_sha256": "d9fa1dcb059b3dedc21a08ec07f0385e311a659a45d0a4ebfdfd147ed33d6350",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "plain-text-table-formatting",
+      "spec_json": "{\"acceptance_criteria\": [\"format_table is importable from click\", \"Headers, alignment, wrapping, and width limits render deterministically\", \"Invalid shapes and alignment fail with ValueError\", \"Empty and header-only inputs have defined behavior\"], \"slug\": \"plain-text-table-formatting\", \"target_files\": [\"src/click/formatting.py\", \"src/click/__init__.py\"], \"title\": \"Add reusable plain-text table formatting\"}",
+      "status": "validated",
+      "subsystem": "help_formatting",
+      "task_dir": "output_tasks/plain-text-table-formatting",
+      "updated_at": "2026-12-05T15:42:01.764337+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:36:50.397714+00:00",
+      "difficulty": "medium",
+      "id": "95ffdc35-033c-4a92-8cef-d72ec82e093f",
+      "package_sha256": "ee04e9cb5967f7c68d30d0e0e43e2d47bab2dcef840fcbeeb5924153685c3b92",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "mutually-exclusive-option-groups",
+      "spec_json": "{\"acceptance_criteria\": [\"option_group is importable from click\", \"Mutual exclusion covers command line, environment, and prompts\", \"Required and optional group behavior is enforced\", \"Defaults do not count as explicit and independent groups coexist\"], \"slug\": \"mutually-exclusive-option-groups\", \"target_files\": [\"src/click/decorators.py\", \"src/click/__init__.py\"], \"title\": \"Add mutually exclusive option groups\"}",
+      "status": "validated",
+      "subsystem": "option_parsing",
+      "task_dir": "output_tasks/mutually-exclusive-option-groups",
+      "updated_at": "2026-12-05T15:39:22.166557+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:31:52.683818+00:00",
+      "difficulty": "medium",
+      "id": "9161f450-1f2a-4586-a4fb-0a789bf9cbb0",
+      "package_sha256": "e67c08c0cfc5bf1315177664faddd232ec5f151ab6e47965ea4108ecdcd5a388",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "duration-parameter-type",
+      "spec_json": "{\"acceptance_criteria\": [\"DurationType and DURATION are importable from click and click.types\", \"Compound, fractional, signed, case-insensitive, and whitespace-separated durations parse to timedelta\", \"timedelta values pass through and None remains None\", \"Malformed, unitless, unknown-unit, non-finite, and overflowing values raise BadParameter\", \"DURATION works with options, arguments, and help metavar rendering\"], \"slug\": \"duration-parameter-type\", \"target_files\": [\"src/click/types.py\", \"src/click/__init__.py\"], \"title\": \"Add a reusable duration parameter type\"}",
+      "status": "validated",
+      "subsystem": "param_types",
+      "task_dir": "output_tasks/duration-parameter-type",
+      "updated_at": "2026-12-05T15:34:20.521302+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:42:02.424874+00:00",
+      "difficulty": "medium",
+      "id": "d2df26b9-f076-46af-a905-18ff7d73b0a1",
+      "package_sha256": "cd0e839916a6bfeffdd203ad93efa3e88077d702999a58f99d670604c81ff02d",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "ranked-shell-completions",
+      "spec_json": "{\"acceptance_criteria\": [\"CompletionItem priority and top-level exports are available\", \"Exact, case-sensitive, and case-insensitive tiers rank correctly\", \"Priority, length, insertion order, and metadata are deterministic\", \"Duplicates are removed and invalid priorities fail\"], \"slug\": \"ranked-shell-completions\", \"target_files\": [\"src/click/shell_completion.py\", \"src/click/__init__.py\"], \"title\": \"Add ranked shell completion results\"}",
+      "status": "validated",
+      "subsystem": "shell_completion",
+      "task_dir": "output_tasks/ranked-shell-completions",
+      "updated_at": "2026-12-05T15:44:36.755863+00:00"
+    }
+  ],
   "llm_calls": 0,
-  "mutants": 3,
-  "mutants_killed": 3,
+  "mutants": 30,
+  "mutants_killed": 29,
   "mutations_detail": [
     {
       "created_at": "2026-12-05T15:09:33.403846+00:00",
@@ -33,9 +102,279 @@
       "patch_sha256": "5c9359224d4561eb7202cbf180c21653eb89cc8e8e9bc18f350fdacd1e8c7c34",
       "task_id": "0be15128-7a17-489c-bdaa-9a03926358ae",
       "validation_attempt_id": "308da8d2-551d-4e2a-b8e6-07ec66f4a5e1"
+    },
+    {
+      "created_at": "2026-12-05T15:24:26.942001+00:00",
+      "id": "e11f6161-67a0-45e0-8a24-ed87cb42de6b",
+      "killed": 1,
+      "name": "mutant-1-return",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-1-return/solution/patch.diff",
+      "patch_sha256": "09304064aefdc42f8f358ec8b1b7894ed09210b44612a41b0613d2c762711e0a",
+      "task_id": "5b77685b-6388-4239-a2d3-bb8c3fc8051f",
+      "validation_attempt_id": "588d8d04-209e-4802-8898-30399f9053dc"
+    },
+    {
+      "created_at": "2026-12-05T15:24:56.201557+00:00",
+      "id": "5363fd45-9559-4163-9dcf-6457632452d7",
+      "killed": 1,
+      "name": "mutant-2-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-2-branch/solution/patch.diff",
+      "patch_sha256": "be462b4b225066d12999f95d191e9cc353e18b6a4db57eacd774e8530b8c12c6",
+      "task_id": "5b77685b-6388-4239-a2d3-bb8c3fc8051f",
+      "validation_attempt_id": "04ef9895-8ed4-47fe-9ef7-3b072d69bd87"
+    },
+    {
+      "created_at": "2026-12-05T15:25:30.156828+00:00",
+      "id": "cb8b6a89-ca2d-4e24-b9a8-ab0747d73a35",
+      "killed": 1,
+      "name": "mutant-3-return",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-3-return/solution/patch.diff",
+      "patch_sha256": "5c9359224d4561eb7202cbf180c21653eb89cc8e8e9bc18f350fdacd1e8c7c34",
+      "task_id": "5b77685b-6388-4239-a2d3-bb8c3fc8051f",
+      "validation_attempt_id": "0c83184d-62e4-418a-91f3-687d86769fc8"
+    },
+    {
+      "created_at": "2026-12-05T15:27:01.804734+00:00",
+      "id": "9b1c2ae7-188c-4a86-bcef-48dabc6370f2",
+      "killed": 1,
+      "name": "mutant-1-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/mutants/case-insensitive-command-routing/mutant-1-branch/solution/patch.diff",
+      "patch_sha256": "4beba97291c37294f1772d6e732b349ab959a60a5fdb67519d4d867c131d8762",
+      "task_id": "1c9d6ca7-28d6-429d-ba96-91f8e959f1fe",
+      "validation_attempt_id": "67eb9f4e-5971-4865-aa2f-bcc260a8b62d"
+    },
+    {
+      "created_at": "2026-12-05T15:27:32.457805+00:00",
+      "id": "ee4ccba1-924d-4c4b-8dac-a7ae346302aa",
+      "killed": 0,
+      "name": "mutant-2-return",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/mutants/case-insensitive-command-routing/mutant-2-return/solution/patch.diff",
+      "patch_sha256": "4ffa4ce2f42a4375e5b8b053886895711b2271464e0f25e64b3284a0ff564930",
+      "task_id": "1c9d6ca7-28d6-429d-ba96-91f8e959f1fe",
+      "validation_attempt_id": "c4461f1d-7eaf-4a12-93d5-4d8cf7691d46"
+    },
+    {
+      "created_at": "2026-12-05T15:28:03.691902+00:00",
+      "id": "5e9579d7-13f7-4d05-a9cf-a2eeaf2b0869",
+      "killed": 1,
+      "name": "mutant-3-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/mutants/case-insensitive-command-routing/mutant-3-compare/solution/patch.diff",
+      "patch_sha256": "200212933976b770f7d49fb1a0b130ecae0f55d6be5da5612cc619555c9db98a",
+      "task_id": "1c9d6ca7-28d6-429d-ba96-91f8e959f1fe",
+      "validation_attempt_id": "d38b863d-eedc-4df6-be8b-7ba8a3638ff2"
+    },
+    {
+      "created_at": "2026-12-05T15:29:36.151239+00:00",
+      "id": "b7b46ad8-7d5b-4829-b0a0-b3799113cfd4",
+      "killed": 1,
+      "name": "mutant-1-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/mutants/mutually-exclusive-option-groups/mutant-1-branch/solution/patch.diff",
+      "patch_sha256": "4957844c565c858e46f049a0abfcc9c7a1e6d77fe09ff62512fcb729041d5277",
+      "task_id": "448d4c73-e8e2-4b54-bd17-0018ee46076e",
+      "validation_attempt_id": "b63fc41f-9f10-4fff-9d37-6ad74dbdfc92"
+    },
+    {
+      "created_at": "2026-12-05T15:30:06.703095+00:00",
+      "id": "2fea75ac-9e1f-43a4-ab82-058066707065",
+      "killed": 1,
+      "name": "mutant-2-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/mutants/mutually-exclusive-option-groups/mutant-2-branch/solution/patch.diff",
+      "patch_sha256": "ccc224e7e5bc75a2c0816a0cd46a8d21ca52992d97cd787935b13084e3529132",
+      "task_id": "448d4c73-e8e2-4b54-bd17-0018ee46076e",
+      "validation_attempt_id": "e3e6eb39-6f3c-4ff3-9337-256fcc23e127"
+    },
+    {
+      "created_at": "2026-12-05T15:30:36.645907+00:00",
+      "id": "3b05a799-78b9-4335-bf37-4f7045fa911c",
+      "killed": 1,
+      "name": "mutant-3-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/mutants/mutually-exclusive-option-groups/mutant-3-branch/solution/patch.diff",
+      "patch_sha256": "306cf4536eb6e39ee09bae6cee3d9b4441dd9cf953eb025b82d41ed68ac4ea21",
+      "task_id": "448d4c73-e8e2-4b54-bd17-0018ee46076e",
+      "validation_attempt_id": "e04a3ade-ba12-4995-847e-47ed1ac9bba0"
+    },
+    {
+      "created_at": "2026-12-05T15:32:08.127491+00:00",
+      "id": "0e001140-57e5-497d-92b9-63a952d95e88",
+      "killed": 1,
+      "name": "mutant-1-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/mutants/plain-text-table-formatting/mutant-1-branch/solution/patch.diff",
+      "patch_sha256": "e57ccd8e247409d135c9a05b8be2cfca2308856ba8e470108f3b47e5be7201ac",
+      "task_id": "abbe3b82-e9d4-44b0-937c-b26fc1f3814d",
+      "validation_attempt_id": "48114d7b-fe1b-4e08-a276-3d8cb90caada"
+    },
+    {
+      "created_at": "2026-12-05T15:32:37.656912+00:00",
+      "id": "5dde5b9c-1aa7-4d08-b166-5a217cdd5e05",
+      "killed": 1,
+      "name": "mutant-2-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/mutants/plain-text-table-formatting/mutant-2-compare/solution/patch.diff",
+      "patch_sha256": "4efa8cccc0b58b4275341502e6114ce8ae212cf1ce7ce9e2f872cda8df33df47",
+      "task_id": "abbe3b82-e9d4-44b0-937c-b26fc1f3814d",
+      "validation_attempt_id": "4be65f0b-acae-46eb-963f-a0b582d03697"
+    },
+    {
+      "created_at": "2026-12-05T15:33:12.195178+00:00",
+      "id": "66f70135-d03b-4e14-80d5-10b49a858dc3",
+      "killed": 1,
+      "name": "mutant-3-branch",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/mutants/plain-text-table-formatting/mutant-3-branch/solution/patch.diff",
+      "patch_sha256": "db4fbd5ca54198bd37402e117e0fa71d651edb6487e14e0a56914360b1dbf542",
+      "task_id": "abbe3b82-e9d4-44b0-937c-b26fc1f3814d",
+      "validation_attempt_id": "d8b372cf-aacc-4488-96ba-d5021355a024"
+    },
+    {
+      "created_at": "2026-12-05T15:33:22.252706+00:00",
+      "id": "2759a286-4b97-48ba-9851-82a456dbed39",
+      "killed": 1,
+      "name": "mutant-1-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-1-compare/solution/patch.diff",
+      "patch_sha256": "c98332cc3b310f8fc3b95a796ab557807f657f6feeaa5ef4be1f49f467291ffb",
+      "task_id": "9161f450-1f2a-4586-a4fb-0a789bf9cbb0",
+      "validation_attempt_id": "3389ddb9-fd77-46d5-9cb1-ebb7e4f0a575"
+    },
+    {
+      "created_at": "2026-12-05T15:33:51.194752+00:00",
+      "id": "f39d189b-a5bf-45fd-b509-78473efbc412",
+      "killed": 1,
+      "name": "mutant-2-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-2-compare/solution/patch.diff",
+      "patch_sha256": "f751d44dc52504ea7a5807f1ba44cf346702bdae2b69673910b7205047fa4edd",
+      "task_id": "9161f450-1f2a-4586-a4fb-0a789bf9cbb0",
+      "validation_attempt_id": "7feb6df1-bdc5-4da0-9c17-bd8f45e74991"
+    },
+    {
+      "created_at": "2026-12-05T15:34:20.515010+00:00",
+      "id": "7c466ff9-edcf-4c24-ac8d-133d202a438d",
+      "killed": 1,
+      "name": "mutant-3-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/mutants/duration-parameter-type/mutant-3-compare/solution/patch.diff",
+      "patch_sha256": "892020204aa6c73b9548be06cd053f941ca04cf172e8bb71a9d635ec946395f9",
+      "task_id": "9161f450-1f2a-4586-a4fb-0a789bf9cbb0",
+      "validation_attempt_id": "290c384b-aa9d-400f-986c-17f7eb687df7"
+    },
+    {
+      "created_at": "2026-12-05T15:35:50.693628+00:00",
+      "id": "040b60e9-3106-445f-9ab9-1ec133badc6a",
+      "killed": 1,
+      "name": "mutant-1-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/mutants/case-insensitive-command-routing/mutant-1-compare/solution/patch.diff",
+      "patch_sha256": "c18b7cffc810264f8325ee3c93977e74698760aab28dd63cc74611a92ae84a0b",
+      "task_id": "270371b5-9fd1-4dff-8e79-6e9a8e5c227f",
+      "validation_attempt_id": "231f1469-5bc5-4c49-acfd-e91b0244f18c"
+    },
+    {
+      "created_at": "2026-12-05T15:36:20.182677+00:00",
+      "id": "28675a81-598e-4e89-80e7-7dbf52928f93",
+      "killed": 1,
+      "name": "mutant-2-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/mutants/case-insensitive-command-routing/mutant-2-compare/solution/patch.diff",
+      "patch_sha256": "200212933976b770f7d49fb1a0b130ecae0f55d6be5da5612cc619555c9db98a",
+      "task_id": "270371b5-9fd1-4dff-8e79-6e9a8e5c227f",
+      "validation_attempt_id": "9501abab-04db-4602-b3cf-414216c2ba9d"
+    },
+    {
+      "created_at": "2026-12-05T15:36:49.729050+00:00",
+      "id": "42191d94-5320-4029-a644-a805751ed3bc",
+      "killed": 1,
+      "name": "mutant-3-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/case-insensitive-command-routing/mutants/case-insensitive-command-routing/mutant-3-compare/solution/patch.diff",
+      "patch_sha256": "eb49eb4ab4f5b8df8d3de0c8b727d094e737f66d482d29b92a7625cb6d5c9d53",
+      "task_id": "270371b5-9fd1-4dff-8e79-6e9a8e5c227f",
+      "validation_attempt_id": "e85d6d54-625a-4456-80ca-f18e6e4e1596"
+    },
+    {
+      "created_at": "2026-12-05T15:38:19.310717+00:00",
+      "id": "76ee1569-dc7c-42d7-b8b9-d805e8f82d25",
+      "killed": 1,
+      "name": "mutant-1-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/mutants/mutually-exclusive-option-groups/mutant-1-compare/solution/patch.diff",
+      "patch_sha256": "6318863f063467bf715ff9197d0e7508b8df2b53df7bc41700b0eff1b3745d67",
+      "task_id": "95ffdc35-033c-4a92-8cef-d72ec82e093f",
+      "validation_attempt_id": "461c9f5d-2e34-4c7d-9a5a-9115ab63e6a8"
+    },
+    {
+      "created_at": "2026-12-05T15:38:52.832984+00:00",
+      "id": "1d3dc387-d760-41e1-897b-277a8c8b2b92",
+      "killed": 1,
+      "name": "mutant-2-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/mutants/mutually-exclusive-option-groups/mutant-2-compare/solution/patch.diff",
+      "patch_sha256": "de1ebb40628fa9f5d4bd06348fa9f42a6575fd74a8834833abadb694a9789831",
+      "task_id": "95ffdc35-033c-4a92-8cef-d72ec82e093f",
+      "validation_attempt_id": "defdb18f-d3ba-4206-ae65-bd4b56474b86"
+    },
+    {
+      "created_at": "2026-12-05T15:39:22.159402+00:00",
+      "id": "ad088ab3-dc74-42fd-9e3d-efc85c202cc5",
+      "killed": 1,
+      "name": "mutant-3-boolop",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/mutually-exclusive-option-groups/mutants/mutually-exclusive-option-groups/mutant-3-boolop/solution/patch.diff",
+      "patch_sha256": "dfb716d6e5a78e3819f426af3eda20968a8eca05c1bcab1d28cfa9a9a490fac4",
+      "task_id": "95ffdc35-033c-4a92-8cef-d72ec82e093f",
+      "validation_attempt_id": "804b7c94-e667-4a0d-a518-d72bee7d9106"
+    },
+    {
+      "created_at": "2026-12-05T15:40:53.292618+00:00",
+      "id": "d2f11909-6d81-4460-ad09-530481a82004",
+      "killed": 1,
+      "name": "mutant-1-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/mutants/plain-text-table-formatting/mutant-1-compare/solution/patch.diff",
+      "patch_sha256": "9cba8a4a5517507bde09178f555cee694820fbc21feb8b33b4d9048216bc971b",
+      "task_id": "7fd3b995-4092-42e1-89a8-b2a795978ab2",
+      "validation_attempt_id": "0c25de23-ed5a-4c29-94d3-7a072f6562cd"
+    },
+    {
+      "created_at": "2026-12-05T15:41:27.658714+00:00",
+      "id": "989df639-674a-457a-9fcc-7d3aa903a8bc",
+      "killed": 1,
+      "name": "mutant-2-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/mutants/plain-text-table-formatting/mutant-2-compare/solution/patch.diff",
+      "patch_sha256": "4efa8cccc0b58b4275341502e6114ce8ae212cf1ce7ce9e2f872cda8df33df47",
+      "task_id": "7fd3b995-4092-42e1-89a8-b2a795978ab2",
+      "validation_attempt_id": "e339070b-e4c0-40bc-8727-771adc669aa5"
+    },
+    {
+      "created_at": "2026-12-05T15:42:01.758345+00:00",
+      "id": "08a3ada6-57db-4fcf-a6c2-a3853c4d0286",
+      "killed": 1,
+      "name": "mutant-3-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/mutants/plain-text-table-formatting/mutant-3-compare/solution/patch.diff",
+      "patch_sha256": "547b6c2a8307fb7e1c4310082104d8ad155f02e7b5790f278995654c7c3d0dc4",
+      "task_id": "7fd3b995-4092-42e1-89a8-b2a795978ab2",
+      "validation_attempt_id": "db9dd5d7-a339-4b38-b00e-b6c2839155a8"
+    },
+    {
+      "created_at": "2026-12-05T15:43:32.592742+00:00",
+      "id": "091c9783-565e-4aa3-8969-359bd1e786d0",
+      "killed": 1,
+      "name": "mutant-1-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/mutants/ranked-shell-completions/mutant-1-compare/solution/patch.diff",
+      "patch_sha256": "77fdd9def51a41ffddd47de12190f68ec2e2819f6026bc069185be70f0d49a6a",
+      "task_id": "d2df26b9-f076-46af-a905-18ff7d73b0a1",
+      "validation_attempt_id": "2f31c2fe-1fd4-489d-8cd9-3f1bfc422029"
+    },
+    {
+      "created_at": "2026-12-05T15:44:06.933787+00:00",
+      "id": "b7c974ae-88ae-46bb-866d-c8f35088bb5f",
+      "killed": 1,
+      "name": "mutant-2-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/mutants/ranked-shell-completions/mutant-2-compare/solution/patch.diff",
+      "patch_sha256": "737d96a5802d2e87f8a8ada1432a26d1227374bec599183fcee25caf3680e067",
+      "task_id": "d2df26b9-f076-46af-a905-18ff7d73b0a1",
+      "validation_attempt_id": "976f67c0-adcc-4015-a932-6e7d39a5ed4a"
+    },
+    {
+      "created_at": "2026-12-05T15:44:36.749986+00:00",
+      "id": "ef01ad3c-ed06-4e98-887f-7407f1b1b185",
+      "killed": 1,
+      "name": "mutant-3-compare",
+      "patch_path": "/home/chetan/harborforge/artifacts/validation/ranked-shell-completions/mutants/ranked-shell-completions/mutant-3-compare/solution/patch.diff",
+      "patch_sha256": "7e5935062e1bed156344ab2205b726a1a424f473c5f1a980cab3f40aa1cd3537",
+      "task_id": "d2df26b9-f076-46af-a905-18ff7d73b0a1",
+      "validation_attempt_id": "19c67df5-0665-448b-a31c-6668724eb5fa"
     }
   ],
-  "runs": 2,
+  "runs": 4,
   "runs_detail": [
     {
       "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
@@ -64,9 +403,37 @@
       "started_at": "2026-12-05T15:07:54.112749+00:00",
       "status": "succeeded",
       "target_count": 1
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "baseline_log_path": ".logs/baseline-pytest.log",
+      "baseline_status": "passed",
+      "config_json": "{\"model\": null, \"offline\": true, \"slots\": [\"param_types\", \"command_routing\", \"option_parsing\", \"help_formatting\", \"shell_completion\"]}",
+      "error": "interrupted run superseded by final five-task validation",
+      "finished_at": "2026-12-05T15:45:14.321574+00:00",
+      "harbor_version": "0.25.0",
+      "id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+      "repo": "https://github.com/pallets/click.git",
+      "started_at": "2026-12-05T15:22:51.173053+00:00",
+      "status": "failed",
+      "target_count": 5
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "baseline_log_path": ".logs/baseline-pytest.log",
+      "baseline_status": "passed",
+      "config_json": "{\"model\": null, \"offline\": true, \"slots\": [\"param_types\", \"command_routing\", \"option_parsing\", \"help_formatting\", \"shell_completion\"]}",
+      "error": null,
+      "finished_at": "2026-12-05T15:44:36.757522+00:00",
+      "harbor_version": "0.25.0",
+      "id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "repo": "https://github.com/pallets/click.git",
+      "started_at": "2026-12-05T15:31:51.901740+00:00",
+      "status": "succeeded",
+      "target_count": 5
     }
   ],
-  "tasks": 2,
+  "tasks": 12,
   "tasks_detail": [
     {
       "created_at": "2026-12-05T14:56:12.340191+00:00",
@@ -93,6 +460,136 @@
       "subsystem": "param_types",
       "task_dir": "output_tasks/duration-parameter-type",
       "updated_at": "2026-12-05T15:10:32.824772+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:22:51.964216+00:00",
+      "difficulty": "medium",
+      "id": "5b77685b-6388-4239-a2d3-bb8c3fc8051f",
+      "package_sha256": "e67c08c0cfc5bf1315177664faddd232ec5f151ab6e47965ea4108ecdcd5a388",
+      "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+      "slug": "duration-parameter-type",
+      "spec_json": "{\"acceptance_criteria\": [\"DurationType and DURATION are importable from click and click.types\", \"Compound, fractional, signed, case-insensitive, and whitespace-separated durations parse to timedelta\", \"timedelta values pass through and None remains None\", \"Malformed, unitless, unknown-unit, non-finite, and overflowing values raise BadParameter\", \"DURATION works with options, arguments, and help metavar rendering\"], \"slug\": \"duration-parameter-type\", \"target_files\": [\"src/click/types.py\", \"src/click/__init__.py\"], \"title\": \"Add a reusable duration parameter type\"}",
+      "status": "validated",
+      "subsystem": "param_types",
+      "task_dir": "output_tasks/duration-parameter-type",
+      "updated_at": "2026-12-05T15:25:30.163642+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:25:30.831649+00:00",
+      "difficulty": "medium",
+      "id": "1c9d6ca7-28d6-429d-ba96-91f8e959f1fe",
+      "package_sha256": "b1f62467039a0290a40f1bff194dada280784bd0c7211bad57c8a7caff6675e5",
+      "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+      "slug": "case-insensitive-command-routing",
+      "spec_json": "{\"acceptance_criteria\": [\"Default command routing remains case-sensitive\", \"case_sensitive=False routes unique case-insensitive matches\", \"Exact spelling wins and ambiguous matches raise UsageError\", \"Dynamically added and nested commands are supported\"], \"slug\": \"case-insensitive-command-routing\", \"target_files\": [\"src/click/core.py\"], \"title\": \"Add case-insensitive command routing groups\"}",
+      "status": "rejected",
+      "subsystem": "command_routing",
+      "task_dir": "artifacts/candidates/case-insensitive-command-routing",
+      "updated_at": "2026-12-05T15:28:03.693749+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:28:04.466669+00:00",
+      "difficulty": "medium",
+      "id": "448d4c73-e8e2-4b54-bd17-0018ee46076e",
+      "package_sha256": "ee04e9cb5967f7c68d30d0e0e43e2d47bab2dcef840fcbeeb5924153685c3b92",
+      "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+      "slug": "mutually-exclusive-option-groups",
+      "spec_json": "{\"acceptance_criteria\": [\"option_group is importable from click\", \"Mutual exclusion covers command line, environment, and prompts\", \"Required and optional group behavior is enforced\", \"Defaults do not count as explicit and independent groups coexist\"], \"slug\": \"mutually-exclusive-option-groups\", \"target_files\": [\"src/click/decorators.py\", \"src/click/__init__.py\"], \"title\": \"Add mutually exclusive option groups\"}",
+      "status": "validated",
+      "subsystem": "option_parsing",
+      "task_dir": "output_tasks/mutually-exclusive-option-groups",
+      "updated_at": "2026-12-05T15:30:36.650976+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:30:37.332301+00:00",
+      "difficulty": "medium",
+      "id": "abbe3b82-e9d4-44b0-937c-b26fc1f3814d",
+      "package_sha256": "d9fa1dcb059b3dedc21a08ec07f0385e311a659a45d0a4ebfdfd147ed33d6350",
+      "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+      "slug": "plain-text-table-formatting",
+      "spec_json": "{\"acceptance_criteria\": [\"format_table is importable from click\", \"Headers, alignment, wrapping, and width limits render deterministically\", \"Invalid shapes and alignment fail with ValueError\", \"Empty and header-only inputs have defined behavior\"], \"slug\": \"plain-text-table-formatting\", \"target_files\": [\"src/click/formatting.py\", \"src/click/__init__.py\"], \"title\": \"Add reusable plain-text table formatting\"}",
+      "status": "validated",
+      "subsystem": "help_formatting",
+      "task_dir": "output_tasks/plain-text-table-formatting",
+      "updated_at": "2026-12-05T15:33:12.206128+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:31:52.683818+00:00",
+      "difficulty": "medium",
+      "id": "9161f450-1f2a-4586-a4fb-0a789bf9cbb0",
+      "package_sha256": "e67c08c0cfc5bf1315177664faddd232ec5f151ab6e47965ea4108ecdcd5a388",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "duration-parameter-type",
+      "spec_json": "{\"acceptance_criteria\": [\"DurationType and DURATION are importable from click and click.types\", \"Compound, fractional, signed, case-insensitive, and whitespace-separated durations parse to timedelta\", \"timedelta values pass through and None remains None\", \"Malformed, unitless, unknown-unit, non-finite, and overflowing values raise BadParameter\", \"DURATION works with options, arguments, and help metavar rendering\"], \"slug\": \"duration-parameter-type\", \"target_files\": [\"src/click/types.py\", \"src/click/__init__.py\"], \"title\": \"Add a reusable duration parameter type\"}",
+      "status": "validated",
+      "subsystem": "param_types",
+      "task_dir": "output_tasks/duration-parameter-type",
+      "updated_at": "2026-12-05T15:34:20.521302+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:33:12.851740+00:00",
+      "difficulty": "medium",
+      "id": "af9fad44-0376-4279-83ed-db5bec2703a9",
+      "package_sha256": "cd0e839916a6bfeffdd203ad93efa3e88077d702999a58f99d670604c81ff02d",
+      "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+      "slug": "ranked-shell-completions",
+      "spec_json": "{\"acceptance_criteria\": [\"CompletionItem priority and top-level exports are available\", \"Exact, case-sensitive, and case-insensitive tiers rank correctly\", \"Priority, length, insertion order, and metadata are deterministic\", \"Duplicates are removed and invalid priorities fail\"], \"slug\": \"ranked-shell-completions\", \"target_files\": [\"src/click/shell_completion.py\", \"src/click/__init__.py\"], \"title\": \"Add ranked shell completion results\"}",
+      "status": "generated",
+      "subsystem": "shell_completion",
+      "task_dir": "artifacts/candidates/ranked-shell-completions",
+      "updated_at": "2026-12-05T15:33:12.851740+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:34:21.166334+00:00",
+      "difficulty": "medium",
+      "id": "270371b5-9fd1-4dff-8e79-6e9a8e5c227f",
+      "package_sha256": "b1f62467039a0290a40f1bff194dada280784bd0c7211bad57c8a7caff6675e5",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "case-insensitive-command-routing",
+      "spec_json": "{\"acceptance_criteria\": [\"Default command routing remains case-sensitive\", \"case_sensitive=False routes unique case-insensitive matches\", \"Exact spelling wins and ambiguous matches raise UsageError\", \"Dynamically added and nested commands are supported\"], \"slug\": \"case-insensitive-command-routing\", \"target_files\": [\"src/click/core.py\"], \"title\": \"Add case-insensitive command routing groups\"}",
+      "status": "validated",
+      "subsystem": "command_routing",
+      "task_dir": "output_tasks/case-insensitive-command-routing",
+      "updated_at": "2026-12-05T15:36:49.733610+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:36:50.397714+00:00",
+      "difficulty": "medium",
+      "id": "95ffdc35-033c-4a92-8cef-d72ec82e093f",
+      "package_sha256": "ee04e9cb5967f7c68d30d0e0e43e2d47bab2dcef840fcbeeb5924153685c3b92",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "mutually-exclusive-option-groups",
+      "spec_json": "{\"acceptance_criteria\": [\"option_group is importable from click\", \"Mutual exclusion covers command line, environment, and prompts\", \"Required and optional group behavior is enforced\", \"Defaults do not count as explicit and independent groups coexist\"], \"slug\": \"mutually-exclusive-option-groups\", \"target_files\": [\"src/click/decorators.py\", \"src/click/__init__.py\"], \"title\": \"Add mutually exclusive option groups\"}",
+      "status": "validated",
+      "subsystem": "option_parsing",
+      "task_dir": "output_tasks/mutually-exclusive-option-groups",
+      "updated_at": "2026-12-05T15:39:22.166557+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:39:22.822063+00:00",
+      "difficulty": "medium",
+      "id": "7fd3b995-4092-42e1-89a8-b2a795978ab2",
+      "package_sha256": "d9fa1dcb059b3dedc21a08ec07f0385e311a659a45d0a4ebfdfd147ed33d6350",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "plain-text-table-formatting",
+      "spec_json": "{\"acceptance_criteria\": [\"format_table is importable from click\", \"Headers, alignment, wrapping, and width limits render deterministically\", \"Invalid shapes and alignment fail with ValueError\", \"Empty and header-only inputs have defined behavior\"], \"slug\": \"plain-text-table-formatting\", \"target_files\": [\"src/click/formatting.py\", \"src/click/__init__.py\"], \"title\": \"Add reusable plain-text table formatting\"}",
+      "status": "validated",
+      "subsystem": "help_formatting",
+      "task_dir": "output_tasks/plain-text-table-formatting",
+      "updated_at": "2026-12-05T15:42:01.764337+00:00"
+    },
+    {
+      "created_at": "2026-12-05T15:42:02.424874+00:00",
+      "difficulty": "medium",
+      "id": "d2df26b9-f076-46af-a905-18ff7d73b0a1",
+      "package_sha256": "cd0e839916a6bfeffdd203ad93efa3e88077d702999a58f99d670604c81ff02d",
+      "run_id": "7caffc74-8fd3-46b5-8786-4a28a33af58d",
+      "slug": "ranked-shell-completions",
+      "spec_json": "{\"acceptance_criteria\": [\"CompletionItem priority and top-level exports are available\", \"Exact, case-sensitive, and case-insensitive tiers rank correctly\", \"Priority, length, insertion order, and metadata are deterministic\", \"Duplicates are removed and invalid priorities fail\"], \"slug\": \"ranked-shell-completions\", \"target_files\": [\"src/click/shell_completion.py\", \"src/click/__init__.py\"], \"title\": \"Add ranked shell completion results\"}",
+      "status": "validated",
+      "subsystem": "shell_completion",
+      "task_dir": "output_tasks/ranked-shell-completions",
+      "updated_at": "2026-12-05T15:44:36.755863+00:00"
     }
   ],
   "tokens": {
@@ -100,6 +597,7 @@
     "prompt": 0,
     "total": 0
   },
-  "validated_tasks": 1,
-  "validation_attempts": 7
+  "unique_tasks": 5,
+  "validated_tasks": 5,
+  "validation_attempts": 52
 }

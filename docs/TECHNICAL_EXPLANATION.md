@@ -1,0 +1,134 @@
+# HarborForge technical explanation
+
+## 1. What the factory produces
+
+HarborForge converts a pinned Click checkout into standalone Harbor task
+packages. Every package contains the behavioral instruction visible to an
+agent, a self-contained Docker environment, a reference patch and solve script,
+independent feature tests, a regression manifest, and deterministic grading.
+
+The implementation is split into:
+
+| Module | Responsibility |
+|---|---|
+| `cartographer.py` | Pin/clean Click, collect baseline node IDs, analyze public symbols, signatures, docstrings, tests, and recent history for five slots. |
+| `llm_client.py` | OpenAI-compatible JSON calls with retry-on-parse-error and token/cost telemetry. Static role prompts remain byte-identical across calls. |
+| `generator.py` | Two-stage feature design and reference building inside detached git worktrees; feature-test execution and source-only diff extraction. |
+| `reference_features.py` | Deterministic offline reference implementations used when a live model endpoint is unavailable. |
+| `packager.py` | Emit the exact Harbor layout, validate the installed `TaskConfig`, pin a deterministic source archive, wheelhouse, and offline shims. |
+| `validator.py` | Static contract checks, real Harbor nop/oracle runs, mutant orchestration, and bounded repair feedback. |
+| `mutator.py` | Parse changed Python hunks, select AST mutation sites in newly added code, synthesize three patch variants, and evaluate kill status. |
+| `ledger.py` | SQLite run/task/attempt/mutation/LLM telemetry plus Markdown/JSON report export. |
+| `cli.py` | `generate`, `validate`, `mutate`, `report`, and `survey`. |
+
+## 2. Pinned checkout and subsystem variation
+
+The cartographer pins Click `8.5.1` at
+`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. It runs the unmodified suite in a
+dedicated Python 3.12 environment and records every collected node ID as the
+`pass_to_pass` pool. The five orthogonal slots are:
+
+| Slot | Primary source | Feature family |
+|---|---|---|
+| `param_types` | `src/click/types.py` | A built-in duration parameter type. |
+| `command_routing` | `src/click/core.py` | Opt-in case-insensitive group routing. |
+| `option_parsing` | `src/click/decorators.py` | Mutually exclusive option groups. |
+| `help_formatting` | `src/click/formatting.py` | Deterministic plain-text table rendering. |
+| `shell_completion` | `src/click/shell_completion.py` | Priority-ranked, deduplicated completion results. |
+
+Each feature is additive, public where appropriate, offline, and absent from the
+pinned upstream source. The instruction files describe behavior and edge cases,
+not implementation mechanics. No instruction mentions patches, solve scripts,
+hidden tests, or line numbers.
+
+## 3. Generation and packaging
+
+The live path uses two static system prompts:
+
+1. **Feature Architect** chooses one feature and returns a strict JSON object
+   containing the slug, instruction, target files, and acceptance criteria.
+2. **Reference Builder** returns a unified source patch and one complete pytest
+   module. The builder writes only inside an isolated `git worktree`; the final
+   source diff is extracted with `git diff`.
+
+Offline mode uses the same worktree/diff/package pipeline with deterministic
+reference implementations. This keeps the checked-in artifacts reproducible
+without network credentials while leaving the live provider path available.
+
+The generated Docker environment does not depend on the factory checkout:
+
+- `click-8.5.1.tar.gz` is a deterministic archive of the pinned commit.
+- `wheelhouse/` contains the exact pytest/build wheels installed with
+  `--no-index`.
+- `git` is a small offline subset implementing the `git apply PATCH` command
+  used by the mandated `solve.sh`.
+- `less` is a pager shim required by Click's existing pager tests in a slim
+  image.
+
+The Docker build succeeds with `--network=none`; all tasks share identical
+environment layers and therefore reuse Docker cache safely.
+
+## 4. Deterministic grading
+
+`tests/test.sh` starts by writing `0.0000` to `/logs/verifier/reward.txt`, so a
+syntax error, import error, missing API, or helper crash cannot produce a null
+reward. It then runs two explicit pytest selections:
+
+```text
+pass_to_pass.json -> /tmp/p2p.xml
+fail_to_pass.json -> /tmp/f2p.xml
+```
+
+`grade.py` checks testcase counts, failures, errors, skips, and collection
+success. P2P failure forces `0.0`; complete success forces `1.0`; otherwise the
+exact fraction of passed feature tests is written. The verifier runs with no
+network access.
+
+## 5. Mutation testing design
+
+The mutator parses the unified diff to identify newly added Python line ranges,
+then parses the patched AST. It prioritizes semantic sites in added code:
+
+- comparison operators (`==`, `is`, `in`, `<`, ...),
+- boolean operators (`and` and `or`),
+- branch tests and returns as fallbacks,
+- constant mutations as last resort.
+
+Each mutant is a complete task copy with its `solution/patch.diff` replaced.
+Harbor runs the oracle on that copy. A mutant is recorded as killed only when
+the verifier completed, P2P stayed healthy, F2P collected, and reward was below
+`1.0`. Mutation selection favors distinct AST node coordinates so three mutants
+exercise independent decisions in the new feature rather than three copies of
+one change.
+
+## 6. Observed failure modes and repairs
+
+| Failure | Evidence | Resolution |
+|---|---|---|
+| Docker build stalled with network isolation | Harbor and manual builds stuck while pip needed an index | Bundled a deterministic wheelhouse and installed with `--no-index`. |
+| Full baseline failed 24 pager tests | `less` missing in `python:3.12-slim` | Added a minimal pager shim; baseline returned to 2434 passed. |
+| Added `math` import broke Click's light-import test | `test_light_imports` failed after the first duration implementation | Removed the import and relied on `timedelta` overflow handling. |
+| Early mutants regressed existing behavior | Mutations in shared routing/default paths broke P2P | Prioritized compare/boolop sites in newly added logic and distinct columns. |
+| Live model proxy unavailable | `127.0.0.1:8080` connection refused; model variable unset | Used deterministic offline references and documented that the live path was not exercised. |
+
+## 7. Ledger and reports
+
+`factory_ledger.db` stores runs, task status, every Harbor attempt, mutation
+results, and LLM usage. `harborforge report` writes the latest validated task
+matrix and the full attempt history, including rejected or aborted smoke runs.
+The JSON report includes token and cost fields; cost remains zero/null when the
+provider supplies no reliable pricing.
+
+## 8. Harbor lint advisories
+
+Harbor's full lint reports two expected advisories per task:
+
+- `unpinned-python-dependency` sees the pip command rather than the exact
+  bundled wheel filenames.
+- `shared-verifier` is intentional: the verifier must inspect the source tree
+  modified by the oracle or evaluated agent. A separate fresh container would
+  grade the unmodified base and make the oracle reward meaningless.
+
+The factory's required static lint selection (`invalid-task-config`,
+`unknown-config-field`, `invalid-task-files`) passes for all five packages.
+

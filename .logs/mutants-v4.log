@@ -1,0 +1,15 @@
+case-insensitive-command-routing mutant-1-compare feature_rc 1 p2p_rc 0
+case-insensitive-command-routing mutant-2-compare feature_rc 1 p2p_rc 0
+case-insensitive-command-routing mutant-3-compare feature_rc 1 p2p_rc 0
+duration-parameter-type mutant-1-compare feature_rc 1 p2p_rc 0
+duration-parameter-type mutant-2-compare feature_rc 1 p2p_rc 0
+duration-parameter-type mutant-3-compare feature_rc 1 p2p_rc 0
+mutually-exclusive-option-groups mutant-1-compare feature_rc 1 p2p_rc 0
+mutually-exclusive-option-groups mutant-2-compare feature_rc 1 p2p_rc 0
+mutually-exclusive-option-groups mutant-3-boolop feature_rc 1 p2p_rc 0
+plain-text-table-formatting mutant-1-compare feature_rc 1 p2p_rc 0
+plain-text-table-formatting mutant-2-compare feature_rc 1 p2p_rc 0
+plain-text-table-formatting mutant-3-compare feature_rc 1 p2p_rc 0
+ranked-shell-completions mutant-1-compare feature_rc 1 p2p_rc 0
+ranked-shell-completions mutant-2-compare feature_rc 1 p2p_rc 0
+ranked-shell-completions mutant-3-compare feature_rc 1 p2p_rc 0

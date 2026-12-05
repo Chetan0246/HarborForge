@@ -1,9 +1,6 @@
 .venv/
 .cache/
-.logs/
 artifacts/
-factory_ledger.db
-factory_ledger.db-*
 __pycache__/
 *.pyc
 .pytest_cache/

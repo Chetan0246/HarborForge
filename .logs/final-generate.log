@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": false,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop/2026-12-05__20-37-56",
+          "kind": "nop",
+          "log_path": ".logs/harbor-duration-parameter-type-nop-d73de9ae.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle/2026-12-05__20-38-33",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-duration-parameter-type-oracle-bd48b53b.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-return-mutant-1-return-a2daecbe.log",
+          "name": "mutant-1-return",
+          "reward": 0.9444
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-branch-mutant-2-branch-a16ba2a2.log",
+          "name": "mutant-2-branch",
+          "reward": 0.0556
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-return-mutant-3-return-b90c21ef.log",
+          "name": "mutant-3-return",
+          "reward": 0.9444
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "param_types",
+      "task": "output_tasks/duration-parameter-type",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type"
+    }
+  ],
+  "run_id": "81d09a58-a65c-44ea-92ab-7839f0f67022"
+}

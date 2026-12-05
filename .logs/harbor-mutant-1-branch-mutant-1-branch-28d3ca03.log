@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:25 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 25s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair
+-0/mutant-1-branch/2026-12-05__21-01-39/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair
+-0/mutant-1-branch`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/plain-text-table-formatting/repair
+-0/mutant-1-branch/2026-12-05__21-01-39`
+
