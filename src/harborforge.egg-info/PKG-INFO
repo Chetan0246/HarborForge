@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: harborforge
+Version: 0.1.0
+Summary: Repeatable Harbor task factory for pallets/click
+Requires-Python: >=3.12
+Requires-Dist: harbor==0.25.*

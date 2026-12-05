@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harborforge"
+version = "0.1.0"
+description = "Repeatable Harbor task factory for pallets/click"
+requires-python = ">=3.12"
+dependencies = ["harbor==0.25.*"]
+
+[project.scripts]
+harborforge = "harborforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+harborforge = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
