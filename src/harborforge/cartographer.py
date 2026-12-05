@@ -87,13 +87,18 @@ def ensure_checkout(
     return repo_dir
 
 
-def ensure_baseline_venv(repo_dir: Path, venv_dir: Path = BASELINE_VENV) -> Path:
+def ensure_baseline_venv(
+    repo_dir: Path,
+    venv_dir: Path = BASELINE_VENV,
+    *,
+    base_python: str = sys.executable,
+) -> Path:
     """Create a dedicated editable Click test environment once."""
     venv_dir = venv_dir.resolve()
     python = venv_dir / "bin" / "python"
     if not python.exists():
         venv_dir.parent.mkdir(parents=True, exist_ok=True)
-        _run([sys.executable, "-m", "venv", str(venv_dir)])
+        _run([base_python, "-m", "venv", str(venv_dir)])
     _run([str(python), "-m", "pip", "install", "--disable-pip-version-check", "-e", str(repo_dir), "pytest"])
     return python
 

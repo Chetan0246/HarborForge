@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import cartographer
+from . import cartographer, packager
 from .llm_client import LLMClient
 from .packager import package_task
 
@@ -359,7 +359,7 @@ DURATION_CLASS = '''class DurationType(ParamType[timedelta]):
             position = match.end()
             segments += 1
 
-        if segments == 0 or not math.isfinite(total):
+        if segments == 0:
             self.fail(f"{value!r} is not a valid duration.", param, ctx)
         try:
             return timedelta(seconds=sign * total)
@@ -474,7 +474,7 @@ def _offline_builder(worktree: Path, spec: ArchitectSpec) -> BuilderResult:
         raise RuntimeError("unknown offline task")
     types_path = worktree / "src" / "click" / "types.py"
     text = types_path.read_text()
-    text = text.replace("import enum\nimport os\n", "import enum\nimport math\nimport os\nimport re\n", 1)
+    text = text.replace("import enum\nimport os\n", "import enum\nimport os\nimport re\n", 1)
     text = text.replace("from datetime import datetime\n", "from datetime import datetime\nfrom datetime import timedelta\n", 1)
     marker = "class _NumberParamTypeBase(\n"
     if marker not in text or "class DurationType" in text:
@@ -550,6 +550,7 @@ def generate_task(
         patch = _diff(worktree)
 
     task_dir = output_root / spec.slug
+    source_archive = packager.create_source_archive(repo)
     package_task(
         task_dir,
         slug=spec.slug,
@@ -562,6 +563,7 @@ def generate_task(
         pass_to_pass=pass_to_pass,
         tags=["click", slot, "feature-development"],
         overwrite=overwrite,
+        source_archive=source_archive,
     )
     return GeneratedTask(
         task_dir=task_dir,
@@ -617,4 +619,5 @@ def repair_task(
         pass_to_pass=survey["pass_to_pass"],
         tags=["click", slot, "feature-development"],
         overwrite=True,
+        source_archive=packager.create_source_archive(repo),
     )

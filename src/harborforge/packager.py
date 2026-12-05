@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -14,6 +16,23 @@ from typing import Any
 BASE_COMMIT = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 TEMPLATES = Path(__file__).with_name("templates")
 EXPECTED_ROOT_KEYS = {"version", "metadata", "verifier", "agent", "environment"}
+SOURCE_ARCHIVE = Path(".cache/click-8.5.1.tar.gz")
+WHEELHOUSE = Path(".cache/wheelhouse")
+
+
+def create_source_archive(repo: Path, destination: Path = SOURCE_ARCHIVE) -> Path:
+    """Create a deterministic source archive from the pinned commit."""
+    result = subprocess.run(
+        ["git", "-C", str(repo), "archive", "--format=tar", BASE_COMMIT],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"git archive failed: {result.stderr.decode(errors='replace')}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(gzip.compress(result.stdout, mtime=0))
+    return destination
 
 
 def _toml_string(value: str) -> str:
@@ -61,12 +80,15 @@ def package_task(
     pass_to_pass: list[str],
     tags: list[str],
     overwrite: bool = False,
+    source_archive: Path | None = None,
+    wheelhouse: Path | None = None,
 ) -> Path:
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError(f"invalid task slug: {slug!r}")
     patch_diff = patch_diff.rstrip() + "\n"
-    if "tests/" in patch_diff or not patch_diff.strip():
-        raise ValueError("solution patch must be non-empty and must not modify tests")
+    changed_paths = re.findall(r"^\+\+\+ b/(.+)$", patch_diff, re.MULTILINE)
+    if not changed_paths or any(not path.startswith("src/click/") for path in changed_paths):
+        raise ValueError("solution patch must be non-empty and only modify src/click")
 
     task_dir = task_dir.resolve()
     task_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -80,6 +102,20 @@ def package_task(
     (temp / "task.toml").write_text(_task_toml(slot, difficulty, tags))
     (temp / "instruction.md").write_text(instruction_md.rstrip() + "\n")
     (temp / "environment" / "Dockerfile").write_text((TEMPLATES / "environment.Dockerfile").read_text())
+    archive = source_archive or SOURCE_ARCHIVE
+    if not archive.exists():
+        raise FileNotFoundError(f"source archive is missing: {archive}")
+    shutil.copyfile(archive, temp / "environment" / "click-8.5.1.tar.gz")
+    wheels = wheelhouse or WHEELHOUSE
+    if not wheels.is_dir() or not any(wheels.iterdir()):
+        raise FileNotFoundError(f"wheelhouse is missing or empty: {wheels}")
+    shutil.copytree(wheels, temp / "environment" / "wheelhouse")
+    git_wrapper = temp / "environment" / "git"
+    git_wrapper.write_text((TEMPLATES / "git_apply.py").read_text())
+    git_wrapper.chmod(0o755)
+    less_shim = temp / "environment" / "less"
+    less_shim.write_text((TEMPLATES / "less").read_text())
+    less_shim.chmod(0o755)
     (temp / "solution" / "patch.diff").write_text(patch_diff)
     (temp / "solution" / "solve.sh").write_text((TEMPLATES / "solve.sh").read_text())
     feature_name = f"test_feature_{slug.replace('-', '_')}.py"
@@ -107,6 +143,9 @@ def validate_task_dir(task_dir: Path) -> dict[str, Any]:
         "task.toml",
         "instruction.md",
         "environment/Dockerfile",
+        "environment/click-8.5.1.tar.gz",
+        "environment/git",
+        "environment/less",
         "solution/solve.sh",
         "solution/patch.diff",
         "tests/test.sh",
@@ -120,6 +159,9 @@ def validate_task_dir(task_dir: Path) -> dict[str, Any]:
         raise ValueError(f"expected one feature test file, found {len(features)}")
     if missing:
         raise ValueError(f"missing task files: {missing}")
+    wheelhouse = task_dir / "environment" / "wheelhouse"
+    if not wheelhouse.is_dir() or not any(wheelhouse.iterdir()):
+        raise ValueError("environment/wheelhouse is missing or empty")
 
     raw = tomllib.loads((task_dir / "task.toml").read_text())
     unknown = set(raw) - EXPECTED_ROOT_KEYS

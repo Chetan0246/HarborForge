@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import time
 import urllib.error
@@ -78,6 +79,9 @@ class LLMClient:
             "response_format": {"type": "json_object"},
             "temperature": 0.2,
         }
+        request_sha256 = hashlib.sha256(
+            json.dumps(payload, sort_keys=True).encode()
+        ).hexdigest()
         last_error: Exception | None = None
         for attempt in range(1, self.max_retries + 1):
             started = time.monotonic()
@@ -92,13 +96,13 @@ class LLMClient:
                     response_id=raw.get("id"),
                     model=raw.get("model") or self.model,
                 )
-                self._record(stage, result, attempt, int((time.monotonic() - started) * 1000))
+                self._record(stage, result, attempt, int((time.monotonic() - started) * 1000), request_sha256)
                 return result
             except (KeyError, IndexError, TypeError, ValueError, LLMError, urllib.error.URLError) as exc:
                 last_error = exc
                 if attempt < self.max_retries:
                     time.sleep(min(2 ** (attempt - 1), 4))
-        self._record_error(stage, last_error)
+        self._record_error(stage, last_error, request_sha256)
         raise LLMError(f"structured generation failed after {self.max_retries} attempts: {last_error}") from last_error
 
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -118,7 +122,7 @@ class LLMClient:
             body = exc.read().decode("utf-8", "replace")[:1000]
             raise LLMError(f"HTTP {exc.code}: {body}") from exc
 
-    def _record(self, stage: str, result: LLMResult, attempts: int, latency_ms: int) -> None:
+    def _record(self, stage: str, result: LLMResult, attempts: int, latency_ms: int, request_sha256: str) -> None:
         if self.telemetry is None:
             return
         usage = result.usage
@@ -129,6 +133,7 @@ class LLMClient:
                 "model": result.model,
                 "response_id": result.response_id,
                 "status": "succeeded",
+                "request_sha256": request_sha256,
                 "prompt_tokens": usage.prompt_tokens,
                 "completion_tokens": usage.completion_tokens,
                 "cached_tokens": usage.cached_tokens,
@@ -140,7 +145,7 @@ class LLMClient:
             }
         )
 
-    def _record_error(self, stage: str, error: Exception | None) -> None:
+    def _record_error(self, stage: str, error: Exception | None, request_sha256: str) -> None:
         if self.telemetry is None:
             return
         self.telemetry(
@@ -150,6 +155,7 @@ class LLMClient:
                 "model": self.model,
                 "response_id": None,
                 "status": "error",
+                "request_sha256": request_sha256,
                 "prompt_tokens": None,
                 "completion_tokens": None,
                 "cached_tokens": None,
