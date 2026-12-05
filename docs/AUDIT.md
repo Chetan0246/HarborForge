@@ -8,11 +8,11 @@
 
 | Task | Subsystem | Result | Tests | F2P | P2P | Issues |
 |---|---|---|---|---|---|---|
-| case-insensitive-command-routing | command_routing | PASS | 9 | 9 | 2459 | none |
-| duration-parameter-type | param_types | PASS | 14 | 18 | 2459 | none |
-| mutually-exclusive-option-groups | option_parsing | PASS | 9 | 9 | 2459 | none |
-| plain-text-table-formatting | help_formatting | PASS | 10 | 10 | 2459 | none |
-| ranked-shell-completions | shell_completion | PASS | 10 | 10 | 2459 | none |
+| case-insensitive-command-routing | command_routing | PASS | 9 | 9 | 159 | none |
+| duration-parameter-type | param_types | PASS | 14 | 18 | 860 | none |
+| mutually-exclusive-option-groups | option_parsing | PASS | 9 | 9 | 845 | none |
+| plain-text-table-formatting | help_formatting | PASS | 10 | 10 | 357 | none |
+| ranked-shell-completions | shell_completion | PASS | 10 | 10 | 58 | none |
 
 ## Validation matrix
 

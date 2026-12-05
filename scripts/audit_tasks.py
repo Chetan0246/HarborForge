@@ -163,7 +163,7 @@ def audit_task(task_dir: Path, click_source: str) -> dict[str, object]:
     }
 
 
-def audit_ledger() -> dict[str, object]:
+def audit_ledger(expected_slugs: set[str] | None = None) -> dict[str, object]:
     path = Path("factory_ledger.db")
     if not path.exists():
         return {"ok": False, "error": "factory_ledger.db missing", "tasks": []}
@@ -171,9 +171,10 @@ def audit_ledger() -> dict[str, object]:
     conn.row_factory = sqlite3.Row
     latest: dict[str, sqlite3.Row] = {}
     for row in conn.execute("SELECT * FROM tasks ORDER BY created_at"):
-        latest[row["slug"]] = row
+        if expected_slugs is None or row["slug"] in expected_slugs:
+            latest[row["slug"]] = row
     output = []
-    ok = len(latest) == 5
+    ok = len(latest) == (len(expected_slugs) if expected_slugs is not None else 5)
     for slug, task in sorted(latest.items(), key=lambda pair: pair[1]["subsystem"]):
         attempts = list(conn.execute("SELECT * FROM validation_attempts WHERE task_id = ?", (task["id"],)))
         mutations = list(conn.execute("SELECT * FROM mutation_results WHERE task_id = ?", (task["id"],)))
@@ -222,7 +223,7 @@ def main() -> int:
         and set(subsystems) == EXPECTED_SUBSYSTEMS
         and all(report["ok"] for report in task_reports)
     )
-    ledger = audit_ledger()
+    ledger = audit_ledger({path.name for path in task_dirs})
 
     result = {
         "ok": bool(structural_ok and ledger["ok"]),

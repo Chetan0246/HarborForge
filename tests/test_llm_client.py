@@ -4,6 +4,8 @@ import io
 import json
 
 from harborforge.llm_client import LLMClient
+from harborforge.llm_client import _parse_json_object
+from harborforge.llm_client import _parse_opencode_events
 
 
 class _Response:
@@ -58,3 +60,23 @@ def test_parse_error_retries_and_then_succeeds(monkeypatch) -> None:
     monkeypatch.setattr("time.sleep", lambda _seconds: None)
     client = LLMClient(base_url="http://model/v1", api_key="test", model="test-model", max_retries=2)
     assert client.complete_json(system="static", user="same", stage="generate").data == {"ok": True}
+
+
+def test_json_extraction_accepts_surrounding_prose() -> None:
+    assert _parse_json_object('Result follows: {"ok": true} trailing') == {"ok": True}
+
+
+def test_opencode_event_parser_collects_text_and_usage() -> None:
+    stdout = "\n".join(
+        [
+            '{"type":"text","sessionID":"ses_1","part":{"text":"{\\"ok\\":"}}',
+            '{"type":"text","sessionID":"ses_1","part":{"text":"true}"}}',
+            '{"type":"step_finish","sessionID":"ses_1","part":{"model":{"id":"m"},"cost":0.1,"tokens":{"input":10,"output":2,"reasoning":0,"cache":{"read":4}}}}',
+        ]
+    )
+    text, usage, response_id, model = _parse_opencode_events(stdout)
+    assert text == '{"ok":true}'
+    assert usage["input"] == 10
+    assert usage["cost"] == 0.1
+    assert response_id == "ses_1"
+    assert model == "m"

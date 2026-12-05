@@ -261,17 +261,20 @@ def build_mutants(
         candidates: list[MutationCandidate] = []
         for relative, lines in sorted(added.items()):
             candidates.extend(_candidates_for(relative, originals[relative], lines))
-        selected = _select(candidates, count)
+        selected = _select(candidates, len(candidates))
         if len(selected) < count:
             raise RuntimeError(f"only found {len(selected)} AST mutation candidates, need {count}")
 
-        for index, candidate in enumerate(selected, 1):
+        for candidate in selected:
             for relative, source in originals.items():
                 (worktree / relative).write_text(source)
-            mutated = _mutate_source(originals[candidate.relative], candidate)
+            try:
+                mutated = _mutate_source(originals[candidate.relative], candidate)
+            except RuntimeError:
+                continue
             (worktree / candidate.relative).write_text(mutated)
             mutant_patch = _source_patch(worktree)
-            name = f"mutant-{index}-{candidate.kind}"
+            name = f"mutant-{len(mutants) + 1}-{candidate.kind}"
             mutant_dir = output_root / task_dir.name / name
             if mutant_dir.exists():
                 shutil.rmtree(mutant_dir)
@@ -286,6 +289,8 @@ def build_mutants(
                     patch_sha256=hashlib.sha256(mutant_patch.encode()).hexdigest(),
                 )
             )
+            if len(mutants) >= count:
+                break
         for relative, source in originals.items():
             (worktree / relative).write_text(source)
     return mutants

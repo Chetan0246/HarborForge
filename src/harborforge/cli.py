@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import __version__, cartographer, generator, packager
 from .ledger import Ledger
-from .llm_client import LLMClient
+from .llm_client import LLMClient, OpenCodeLLMClient
 from .mutator import build_mutants
 from .validator import run_harbor, start_validation_run, validate_task
 
@@ -23,8 +23,9 @@ def _json(data: object) -> None:
     print(json.dumps(data, indent=2, sort_keys=True))
 
 
-def _client(ledger: Ledger, run_id: str, task_holder: dict[str, str | None]) -> LLMClient | None:
-    if not os.environ.get("HARBORFORGE_MODEL"):
+def _client(ledger: Ledger, run_id: str, task_holder: dict[str, str | None]) -> LLMClient | OpenCodeLLMClient | None:
+    model = os.environ.get("HARBORFORGE_MODEL")
+    if not model:
         return None
 
     def telemetry(data: dict[str, object]) -> None:
@@ -35,6 +36,8 @@ def _client(ledger: Ledger, run_id: str, task_holder: dict[str, str | None]) -> 
             data=data,
         )
 
+    if model.startswith("opencode-go/") or os.environ.get("HARBORFORGE_PROVIDER") == "opencode":
+        return OpenCodeLLMClient(model=model, telemetry=telemetry)
     return LLMClient(telemetry=telemetry)
 
 

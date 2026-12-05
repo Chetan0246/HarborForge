@@ -12,7 +12,7 @@ The implementation is split into:
 | Module | Responsibility |
 |---|---|
 | `cartographer.py` | Pin/clean Click, collect baseline node IDs, analyze public symbols, signatures, docstrings, tests, and recent history for five slots. |
-| `llm_client.py` | OpenAI-compatible JSON calls with retry-on-parse-error and token/cost telemetry. Static role prompts remain byte-identical across calls. |
+| `llm_client.py` | OpenCode Go/OpenAI-compatible JSON calls with retry-on-parse-error and token/cost telemetry. Static role prompts remain byte-identical across calls. |
 | `generator.py` | Two-stage feature design and reference building inside detached git worktrees; feature-test execution and source-only diff extraction. |
 | `reference_features.py` | Deterministic offline reference implementations used when a live model endpoint is unavailable. |
 | `packager.py` | Emit the exact Harbor layout, validate the installed `TaskConfig`, pin a deterministic source archive, wheelhouse, and offline shims. |
@@ -26,7 +26,10 @@ The implementation is split into:
 The cartographer pins Click `8.5.1` at
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. It runs the unmodified suite in a
 dedicated Python 3.12 environment and records every collected node ID as the
-`pass_to_pass` pool. The five orthogonal slots are:
+full baseline pool. Each generated task carries a compact `pass_to_pass` subset
+covering the affected subsystem and neighboring parsing/formatting tests; the
+full baseline result remains the gate for the pinned source. The five
+orthogonal slots are:
 
 | Slot | Primary source | Feature family |
 |---|---|---|
@@ -51,9 +54,16 @@ The live path uses two static system prompts:
    module. The builder writes only inside an isolated `git worktree`; the final
    source diff is extracted with `git diff`.
 
+When `HARBORFORGE_MODEL` selects `opencode-go/*`, generation uses the system's
+authenticated OpenCode v2 API through `opencode run --format json`. Streamed text
+parts are merged, step-finish usage is recorded, and malformed JSON is retried.
+If generated tests fail in the reference worktree, the failure is fed back to
+the model for up to two in-worktree repairs before packaging. Any
+OpenAI-compatible HTTP endpoint remains supported through the alternate client.
+
 Offline mode uses the same worktree/diff/package pipeline with deterministic
 reference implementations. This keeps the checked-in artifacts reproducible
-without network credentials while leaving the live provider path available.
+without network credentials while leaving both live provider paths available.
 
 The generated Docker environment does not depend on the factory checkout:
 
@@ -99,7 +109,12 @@ Harbor runs the oracle on that copy. A mutant is recorded as killed only when
 the verifier completed, P2P stayed healthy, F2P collected, and reward was below
 `1.0`. Mutation selection favors distinct AST node coordinates so three mutants
 exercise independent decisions in the new feature rather than three copies of
-one change.
+one change. Application failures are skipped so a valid candidate cannot abort
+the set.
+
+For compact execution, nop, oracle, and all three mutants run in one
+five-worker wave. Combined with subsystem-focused P2P manifests, the five-task
+suite completes in about 171 seconds on the local Docker host.
 
 ## 6. Observed failure modes and repairs
 
@@ -109,7 +124,8 @@ one change.
 | Full baseline failed 24 pager tests | `less` missing in `python:3.12-slim` | Added a minimal pager shim; baseline returned to 2434 passed. |
 | Added `math` import broke Click's light-import test | `test_light_imports` failed after the first duration implementation | Removed the import and relied on `timedelta` overflow handling. |
 | Early mutants regressed existing behavior | Mutations in shared routing/default paths broke P2P | Prioritized compare/boolop sites in newly added logic and distinct columns. |
-| Live model proxy unavailable | `127.0.0.1:8080` connection refused; model variable unset | Used deterministic offline references and documented that the live path was not exercised. |
+| OpenCode live builder first attempt had test failures and malformed diff headers | Live smoke failed in `ByteSize` tests and a later patch omitted hunk headers | Added up to two builder-level repairs for both test failures and patch-application errors. |
+| Local direct model proxy unavailable | `127.0.0.1:8080` connection refused | Added the authenticated OpenCode v2/CLI transport while retaining deterministic offline references. |
 
 ## 7. Ledger and reports
 

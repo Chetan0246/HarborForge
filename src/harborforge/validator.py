@@ -7,6 +7,7 @@ import json
 import shutil
 import subprocess
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -229,6 +230,30 @@ def _record_attempt(
     )
 
 
+def _run_gate_set(
+    task_dir: Path,
+    mutants: list[Mutant],
+    round_root: Path,
+) -> tuple[AttemptReport, AttemptReport, list[AttemptReport]]:
+    def run_one(mutant: Mutant) -> AttemptReport:
+        return run_harbor(
+            mutant.task_dir,
+            mode="mutant",
+            out_root=round_root,
+            agent="oracle",
+            label=mutant.name,
+        )
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        nop_future = pool.submit(run_harbor, task_dir, mode="nop", out_root=round_root)
+        oracle_future = pool.submit(run_harbor, task_dir, mode="oracle", out_root=round_root)
+        mutant_futures = [pool.submit(run_one, mutant) for mutant in mutants]
+        nop = nop_future.result()
+        oracle = oracle_future.result()
+        mutant_results = [future.result() for future in mutant_futures]
+    return nop, oracle, mutant_results
+
+
 def _failure_summary(report: AttemptReport) -> str:
     return (
         f"{report.kind}: ok={report.ok} reward={report.reward} "
@@ -236,6 +261,21 @@ def _failure_summary(report: AttemptReport) -> str:
         f"f2p_collection={report.f2p_collection_ok} error={report.error}; "
         f"log={report.log_path}"
     )
+
+
+def _invoke_repair(
+    callback: Callable[[str], None] | None,
+    summary: str,
+    report: ValidationReport,
+) -> bool:
+    if callback is None:
+        return False
+    try:
+        callback(summary)
+        return True
+    except Exception as exc:  # noqa: BLE001 - failed repairs stay in the ledger
+        report.failure_summary = f"{summary} | repair failed: {exc}"
+        return False
 
 
 def validate_task(
@@ -261,13 +301,27 @@ def validate_task(
             report.failure_summary = "static validation: " + " | ".join(static_errors)
             if repair_callback is None or repair_round >= max_repairs:
                 return report
-            repair_callback(report.failure_summary)
+            if not _invoke_repair(repair_callback, report.failure_summary, report):
+                return report
             report.repairs += 1
             continue
 
         round_root = out_root / task_dir.name / f"repair-{repair_round}"
-        nop = run_harbor(task_dir, mode="nop", out_root=round_root)
-        report.attempts.append(nop)
+        mutants: list[Mutant] = []
+        if mutate:
+            try:
+                mutants = build_mutants(task_dir, out_root / task_dir.name / "mutants", repo=repo, count=3)
+            except Exception as exc:  # noqa: BLE001
+                report.failure_summary = f"mutator: {exc}"
+                if repair_callback is None or repair_round >= max_repairs:
+                    return report
+                if not _invoke_repair(repair_callback, report.failure_summary, report):
+                    return report
+                report.repairs += 1
+                continue
+
+        nop, oracle, mutant_results = _run_gate_set(task_dir, mutants, round_root)
+        report.attempts.extend([nop, oracle])
         attempt_numbers["nop"] += 1
         _record_attempt(
             ledger,
@@ -277,8 +331,6 @@ def validate_task(
             attempt_no=attempt_numbers["nop"],
         )
 
-        oracle = run_harbor(task_dir, mode="oracle", out_root=round_root)
-        report.attempts.append(oracle)
         attempt_numbers["oracle"] += 1
         _record_attempt(
             ledger,
@@ -303,7 +355,8 @@ def validate_task(
             )
             if repair_callback is None or repair_round >= max_repairs:
                 return report
-            repair_callback(report.failure_summary)
+            if not _invoke_repair(repair_callback, report.failure_summary, report):
+                return report
             report.repairs += 1
             continue
 
@@ -314,18 +367,8 @@ def validate_task(
 
         mutant_records: list[dict[str, object]] = []
         mutant_ok = True
-        try:
-            mutants = build_mutants(task_dir, out_root / task_dir.name / "mutants", repo=repo, count=3)
-        except Exception as exc:  # noqa: BLE001
-            report.failure_summary = f"mutator: {exc}"
-            if repair_callback is None or repair_round >= max_repairs:
-                return report
-            repair_callback(report.failure_summary)
-            report.repairs += 1
-            continue
 
-        for mutant in mutants:
-            result = run_harbor(mutant.task_dir, mode="mutant", out_root=round_root, agent="oracle", label=mutant.name)
+        for mutant, result in zip(mutants, mutant_results):
             attempt_numbers["mutant"] += 1
             attempt_id: str | None = None
             if ledger is not None and run_id is not None and task_id is not None:
@@ -381,7 +424,8 @@ def validate_task(
         report.failure_summary = "mutation kill rate below 100%: " + json.dumps(mutant_records, sort_keys=True)
         if repair_callback is None or repair_round >= max_repairs:
             return report
-        repair_callback(report.failure_summary)
+        if not _invoke_repair(repair_callback, report.failure_summary, report):
+            return report
         report.repairs += 1
 
     return report

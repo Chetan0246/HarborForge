@@ -1,0 +1,3 @@
+{'ok': True}
+Usage(prompt_tokens=7598, completion_tokens=7, cached_tokens=256, total_tokens=7605, cost_usd=0, raw={'input': 7598, 'output': 7, 'reasoning': 0, 'cache': {'read': 256, 'write': 0}, 'cost': 0})
+succeeded opencode 7598

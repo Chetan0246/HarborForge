@@ -13,13 +13,14 @@ from pathlib import Path
 from typing import Any
 
 from . import cartographer, packager, reference_features
-from .llm_client import LLMClient
+from .llm_client import LLMClient, OpenCodeLLMClient
 from .packager import package_task
 
-ARCHITECT_SYSTEM = """You design non-trivial feature-development tasks for Click.
-Return exactly one JSON object. The task must add a new public behavior or API,
-never repair an existing bug. It must be self-contained, deterministic, offline,
-and must not require credentials. Avoid ideas visible in the supplied recent
+ARCHITECT_SYSTEM = """You design feature-development tasks for Click.
+Return exactly one JSON object. The task must add one simple, self-contained
+public behavior or API, never repair an existing bug. Prefer one small class or
+function rather than a large framework. It must be deterministic, offline, and
+must not require credentials. Avoid ideas visible in the supplied recent
 upstream history. instruction_md is the only file seen by the evaluated agent:
 describe behavior, constraints, errors, and examples without revealing patches,
 hidden tests, or an implementation recipe.
@@ -31,19 +32,59 @@ BUILDER_SYSTEM = """You implement a Click feature and its independent tests.
 Return exactly one JSON object with keys patch_diff and tests_code.
 patch_diff must be a valid git unified diff against the supplied clean checkout.
 Only modify src/click files. Do not modify tests, task files, or dependencies.
-tests_code is a complete pytest module with 8-15 focused tests. Use public Click
-APIs and CliRunner where useful. Include happy paths, edge cases, validation
-errors, and interaction with existing APIs. Tests must be offline and must not
-read credentials. Return no prose outside JSON."""
+Keep the implementation focused: normally under 120 added source lines and 10-12
+non-parametrized test functions. Avoid huge parameter matrices. tests_code is a
+complete pytest module with 8-15 focused tests. Use public Click APIs and
+CliRunner where useful. Include happy paths, edge cases, validation errors, and
+interaction with existing APIs. Tests must be offline and must not read
+credentials. Return no prose outside JSON."""
 
 REPAIR_SYSTEM = """You repair a Click Harbor task after evidence shows the nop,
-oracle, or mutation gate is wrong. Return one JSON object with any of these keys:
-patch_diff, tests_code, instruction_md. Change only the failing artifact.
-patch_diff remains a git unified diff against the same clean base commit and may
-only modify src/click files. tests_code must remain a complete pytest module
-with 8-15 tests. Preserve behavior that already passed. Return no prose."""
+oracle, mutation, test, or patch-application gate is wrong. Return one JSON
+object with any of these keys: patch_diff, tests_code, instruction_md. Change
+only the failing artifact. patch_diff remains a git unified diff against the
+same clean base commit and may only modify src/click files. Every modified file
+must include diff --git, ---, and +++ headers, and every hunk must include a
+valid @@ header. tests_code must remain a complete pytest module with 8-15
+tests. Preserve behavior that already passed. Return no prose."""
+
+PATCH_REPAIR_MESSAGE = (
+    "The patch failed to apply. Return a complete, syntactically valid unified "
+    "diff with diff --git, ---, +++, and @@ headers for every file and hunk."
+)
 
 ALLOWED_EXTRA_SOURCES = {"src/click/__init__.py"}
+
+P2P_PREFIXES = {
+    "param_types": ("tests/test_types/", "tests/test_arguments.py", "tests/test_options.py"),
+    "command_routing": (
+        "tests/test_commands.py",
+        "tests/test_context.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+    ),
+    "option_parsing": (
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_defaults.py",
+        "tests/test_arguments.py",
+    ),
+    "help_formatting": (
+        "tests/test_formatting.py",
+        "tests/test_termui.py",
+        "tests/test_info_dict.py",
+    ),
+    "shell_completion": ("tests/test_shell_completion.py",),
+}
+
+
+def compact_p2p(slot: str, nodes: list[str]) -> list[str]:
+    """Keep existing Click tests that exercise the affected subsystem."""
+    prefixes = P2P_PREFIXES[slot]
+    selected = [node for node in nodes if node.startswith(prefixes)]
+    if len(selected) < 50:
+        raise RuntimeError(f"compact P2P pool for {slot} is too small: {len(selected)}")
+    return selected
 
 
 @dataclass(frozen=True)
@@ -503,6 +544,46 @@ def _offline_builder(worktree: Path, spec: ArchitectSpec) -> BuilderResult:
     return BuilderResult(patch_diff="", tests_code=DURATION_TESTS)
 
 
+def _reset_source(worktree: Path) -> None:
+    _run(["git", "reset", "--hard", "HEAD"], cwd=worktree)
+    _run(["git", "clean", "-fd", "--", "src/click"], cwd=worktree)
+
+
+def _repair_builder(
+    worktree: Path,
+    spec: ArchitectSpec,
+    current: BuilderResult,
+    failure: str,
+    client: LLMClient | OpenCodeLLMClient,
+) -> BuilderResult:
+    payload = {
+        "feature": {
+            "slug": spec.slug,
+            "title": spec.title,
+            "instruction_md": spec.instruction_md,
+            "target_files": spec.target_files,
+        },
+        "patch_diff": current.patch_diff,
+        "tests_code": current.tests_code,
+        "failure": failure[-20_000:],
+    }
+    repaired = client.complete_json(
+        system=REPAIR_SYSTEM,
+        user=json.dumps(payload, indent=2),
+        stage="repair",
+    ).data
+    merged = {
+        "patch_diff": repaired.get("patch_diff", current.patch_diff),
+        "tests_code": repaired.get("tests_code", current.tests_code),
+    }
+    return _builder_result(merged)
+
+
+def _install_builder(worktree: Path, builder: BuilderResult) -> None:
+    _reset_source(worktree)
+    _apply_patch(worktree, builder.patch_diff)
+
+
 def generate_task(
     *,
     slot: str,
@@ -516,7 +597,7 @@ def generate_task(
     if slot not in cartographer.SLOTS:
         raise ValueError(f"unknown slot: {slot}")
     survey = json.loads(survey_path.read_text())
-    pass_to_pass = survey["pass_to_pass"]
+    pass_to_pass = compact_p2p(slot, survey["pass_to_pass"])
     if not pass_to_pass:
         raise RuntimeError("cartography has no pass_to_pass regression pool")
 
@@ -545,15 +626,36 @@ def generate_task(
             )
             built = client.complete_json(system=BUILDER_SYSTEM, user=builder_prompt, stage="generate")
             result = _builder_result(built.data)
-            try:
-                _apply_patch(worktree, result.patch_diff)
-            except RuntimeError as exc:
-                raise RuntimeError(f"builder patch did not apply: {exc}") from exc
             builder = BuilderResult(patch_diff=result.patch_diff, tests_code=result.tests_code)
+            for patch_attempt in range(3):
+                try:
+                    _install_builder(worktree, builder)
+                    break
+                except RuntimeError as exc:
+                    if patch_attempt == 2:
+                        raise RuntimeError(f"builder patch did not apply: {exc}") from exc
+                    builder = _repair_builder(
+                        worktree,
+                        spec,
+                        builder,
+                        f"{PATCH_REPAIR_MESSAGE}\n\nApply error:\n{exc}",
+                        client,
+                    )
 
-        ok, output, nodes = _run_feature_tests(worktree, spec.slug, builder.tests_code)
-        if not ok:
-            raise RuntimeError(f"generated feature tests failed in the reference worktree:\n{output[-8000:]}")
+        for repair_attempt in range(3):
+            ok, output, nodes = _run_feature_tests(worktree, spec.slug, builder.tests_code)
+            if ok:
+                break
+            if offline or client is None or repair_attempt == 2:
+                raise RuntimeError(
+                    "generated feature tests failed in the reference worktree:\n"
+                    f"{output[-8000:]}"
+                )
+            builder = _repair_builder(worktree, spec, builder, output, client)
+            try:
+                _install_builder(worktree, builder)
+            except RuntimeError as exc:
+                raise RuntimeError(f"repaired builder patch did not apply: {exc}") from exc
         patch = _diff(worktree)
 
     task_dir = output_root / spec.slug
@@ -623,7 +725,7 @@ def repair_task(
         patch_diff=final_patch,
         tests_code=result.tests_code,
         fail_to_pass=nodes,
-        pass_to_pass=survey["pass_to_pass"],
+        pass_to_pass=compact_p2p(slot, survey["pass_to_pass"]),
         tags=["click", slot, "feature-development"],
         overwrite=True,
         source_archive=packager.create_source_archive(repo),

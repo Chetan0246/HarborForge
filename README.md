@@ -17,15 +17,25 @@ tested commit and ships a standalone offline environment.
 | Role | Declared tool/model |
 |---|---|
 | Factory authoring / orchestration | **OpenCode** with **DeepSeek V4.1 Flash 1017** |
+| Generation provider | **OpenCode Go API**, model `opencode-go/deepseek-v4.1-flash` |
 | Harbor-compatible agent interface | **Pi** (Harbor agent; validation runs use Harbor `nop` and `oracle`) |
 | Task execution contract | **Harbor v0.25.x**, local Docker |
-| Live LLM generation | OpenAI-compatible provider through `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `HARBORFORGE_MODEL` |
+| Alternate live LLM provider | Any OpenAI-compatible endpoint through `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `HARBORFORGE_MODEL` |
 | Reproducible fallback | HarborForge deterministic reference builders for all five subsystems |
 
-The local model proxy was unavailable during the checked-in validation run, so
-the five packages were produced by the deterministic reference builders. The
-live LLM path is implemented and tested with mocked structured JSON responses;
-it was not represented as executed.
+HarborForge selects the authenticated OpenCode API when
+`HARBORFORGE_MODEL` starts with `opencode-go/`, or when
+`HARBORFORGE_PROVIDER=opencode` is set. The OpenCode transport invokes the
+system’s authenticated v2 API through `opencode run --format json`, parses the
+streamed events, and applies builder-level repair when generated tests or
+patches fail. The OpenAI-compatible HTTP transport remains available for other
+providers.
+
+The checked-in five-task matrix uses the deterministic reference builders so it
+can be reproduced in minutes without a model. A live OpenCode API smoke task was
+generated and tested successfully with `opencode-go/deepseek-v4.1-flash`; the
+full five-task live run was stopped after its first task because model latency
+made the requested compact runtime impossible.
 
 ## Setup
 
@@ -82,8 +92,9 @@ python scripts/audit_tasks.py
 | `shell_completion` | `ranked-shell-completions` |
 
 All five have `nop = 0.0`, `oracle = 1.0`, and `3/3` AST mutants killed in real
-Harbor/Docker validation. See [`docs/VALIDATION.md`](docs/VALIDATION.md) and
-[`docs/AUDIT.md`](docs/AUDIT.md).
+Harbor/Docker validation. The compact suite generates, packages, and validates
+all five in **171 seconds** (about 34 seconds per task). See
+[`docs/VALIDATION.md`](docs/VALIDATION.md) and [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ## Task layout
 
