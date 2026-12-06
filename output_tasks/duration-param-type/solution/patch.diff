@@ -1,0 +1,85 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..db1a484 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,12 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+-from datetime import datetime
++from datetime import datetime, timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +591,54 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class Duration(ParamType[timedelta]):
++    """Convert a human-readable duration string into a
++    :class:`datetime.timedelta`.
++
++    A value may be a :class:`datetime.timedelta`, a string of components
++    such as ``1d 2h 3m 4s`` using the units ``d``, ``h``, ``m`` and ``s``
++    in descending order, or a plain integer number of seconds.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "duration"
++
++    _duration_re = re.compile(r"(?:\d+\s*[dhms]\s*)+", re.IGNORECASE)
++    _component_re = re.compile(r"(\d+)\s*([dhms])", re.IGNORECASE)
++    _unit_names = {"d": "days", "h": "hours", "m": "minutes", "s": "seconds"}
++    _unit_order = {"d": 3, "h": 2, "m": 1, "s": 0}
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        text = value.strip() if isinstance(value, str) else ""
++
++        if text.isdigit():
++            return timedelta(seconds=int(text))
++
++        if text and self._duration_re.fullmatch(text):
++            parts: dict[str, int] = {}
++            last = 4
++
++            for number, unit in self._component_re.findall(text):
++                unit = unit.lower()
++                order = self._unit_order[unit]
++
++                if order >= last:
++                    break
++
++                last = order
++                parts[self._unit_names[unit]] = int(number)
++            else:
++                return timedelta(**parts)
++
++        self.fail(_("Invalid duration {value!r}").format(value=value), param, ctx)
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

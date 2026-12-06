@@ -13,11 +13,12 @@ The implementation is split into:
 |---|---|
 | `cartographer.py` | Pin/clean Click, collect baseline node IDs, analyze public symbols, signatures, docstrings, tests, and recent history for five slots. |
 | `llm_client.py` | OpenCode Go/OpenAI-compatible JSON calls with retry-on-parse-error and token/cost telemetry. Static role prompts remain byte-identical across calls. |
-| `generator.py` | Two-stage feature design and reference building inside detached git worktrees; feature-test execution and source-only diff extraction. |
-| `reference_features.py` | Deterministic offline reference implementations used when a live model endpoint is unavailable. |
+| `generator.py` | Two-stage live feature design and reference building inside detached git worktrees; feature-test execution and source-only diff extraction. |
+| `tests/fixtures/reference_features.py` | Deterministic fixtures used only by unit tests and `--offline-fixture` CI runs. |
 | `packager.py` | Emit the exact Harbor layout, validate the installed `TaskConfig`, pin a deterministic source archive, wheelhouse, and offline shims. |
 | `validator.py` | Static contract checks, real Harbor nop/oracle runs, mutant orchestration, and bounded repair feedback. |
 | `mutator.py` | Parse changed Python hunks, select AST mutation sites in newly added code, synthesize three patch variants, and evaluate kill status. |
+| `sandbox.py` | Run untrusted generated tests with bubblewrap: no network, temporary HOME, read-only host. |
 | `ledger.py` | SQLite run/task/attempt/mutation/LLM telemetry plus Markdown/JSON report export. |
 | `cli.py` | `generate`, `validate`, `mutate`, `report`, and `survey`. |
 
@@ -26,18 +27,17 @@ The implementation is split into:
 The cartographer pins Click `8.5.1` at
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. It runs the unmodified suite in a
 dedicated Python 3.12 environment and records every collected node ID as the
-full baseline pool. Each generated task carries a compact `pass_to_pass` subset
-covering the affected subsystem and neighboring parsing/formatting tests; the
-full baseline result remains the gate for the pinned source. The five
-orthogonal slots are:
+full regression pool. Every task carries all **2,459** baseline nodes in
+`pass_to_pass`, and every oracle patch also runs the full 2,434-test upstream
+suite. The five orthogonal slots are:
 
 | Slot | Primary source | Feature family |
 |---|---|---|
-| `param_types` | `src/click/types.py` | A built-in duration parameter type. |
-| `command_routing` | `src/click/core.py` | Opt-in case-insensitive group routing. |
-| `option_parsing` | `src/click/decorators.py` | Mutually exclusive option groups. |
-| `help_formatting` | `src/click/formatting.py` | Deterministic plain-text table rendering. |
-| `shell_completion` | `src/click/shell_completion.py` | Priority-ranked, deduplicated completion results. |
+| `param_types` | `src/click/types.py` | A public duration parameter type. |
+| `command_routing` | `src/click/core.py` | Group subcommand aliases. |
+| `option_parsing` | `src/click/decorators.py` | Repeatable `KEY=VALUE` options. |
+| `help_formatting` | `src/click/formatting.py` | Bullet-list rendering for `HelpFormatter`. |
+| `shell_completion` | `src/click/shell_completion.py` | Completion-class registry snapshots. |
 
 Each feature is additive, public where appropriate, offline, and absent from the
 pinned upstream source. The instruction files describe behavior and edge cases,
@@ -57,13 +57,15 @@ The live path uses two static system prompts:
 When `HARBORFORGE_MODEL` selects `opencode-go/*`, generation uses the system's
 authenticated OpenCode v2 API through `opencode run --format json`. Streamed text
 parts are merged, step-finish usage is recorded, and malformed JSON is retried.
-If generated tests fail in the reference worktree, the failure is fed back to
-the model for up to two in-worktree repairs before packaging. Any
+If generated tests fail in the reference worktree, the failure is fed back to the
+model for up to three in-worktree repairs before packaging. Any
 OpenAI-compatible HTTP endpoint remains supported through the alternate client.
+Generated tests and patches are executed inside a bubblewrap sandbox with no
+network, a temporary HOME, and read-only access to the host outside the
+worktree.
 
-Offline mode uses the same worktree/diff/package pipeline with deterministic
-reference implementations. This keeps the checked-in artifacts reproducible
-without network credentials while leaving both live provider paths available.
+Offline fixtures use the same worktree/diff/package pipeline but are enabled
+only by `--offline-fixture`; they are never the default.
 
 The generated Docker environment does not depend on the factory checkout:
 
@@ -113,8 +115,9 @@ one change. Application failures are skipped so a valid candidate cannot abort
 the set.
 
 For compact execution, nop, oracle, and all three mutants run in one
-five-worker wave. Combined with subsystem-focused P2P manifests, the five-task
-suite completes in about 171 seconds on the local Docker host.
+five-worker wave. The full 2,459-node regression suite is still used in every
+task. All five final live tasks were generated through the OpenCode API; the
+recorded table below is sourced from `factory_ledger.db`.
 
 ## 6. Observed failure modes and repairs
 
@@ -124,16 +127,27 @@ suite completes in about 171 seconds on the local Docker host.
 | Full baseline failed 24 pager tests | `less` missing in `python:3.12-slim` | Added a minimal pager shim; baseline returned to 2434 passed. |
 | Added `math` import broke Click's light-import test | `test_light_imports` failed after the first duration implementation | Removed the import and relied on `timedelta` overflow handling. |
 | Early mutants regressed existing behavior | Mutations in shared routing/default paths broke P2P | Prioritized compare/boolop sites in newly added logic and distinct columns. |
-| OpenCode live builder first attempt had test failures and malformed diff headers | Live smoke failed in `ByteSize` tests and a later patch omitted hunk headers | Added up to two builder-level repairs for both test failures and patch-application errors. |
-| Local direct model proxy unavailable | `127.0.0.1:8080` connection refused | Added the authenticated OpenCode v2/CLI transport while retaining deterministic offline references. |
+| OpenCode live builder first attempt had test failures and malformed diff headers | Live smoke failed in `ByteSize` tests and a later patch omitted hunk headers | Added up to three builder-level repairs for both test failures and patch-application errors. |
+| Local direct model proxy unavailable | `127.0.0.1:8080` connection refused | Added the authenticated OpenCode v2/CLI transport; deterministic fixtures remain CI-only. |
 
 ## 7. Ledger and reports
 
 `factory_ledger.db` stores runs, task status, every Harbor attempt, mutation
-results, and LLM usage. `harborforge report` writes the latest validated task
-matrix and the full attempt history, including rejected or aborted smoke runs.
-The JSON report includes token and cost fields; cost remains zero/null when the
-provider supplies no reliable pricing.
+results, baseline checks, and exact LLM usage. Across the recorded OpenCode
+runs:
+
+| Metric | Value |
+|---|---:|
+| LLM calls | 39 |
+| Prompt tokens | 606,001 |
+| Completion tokens | 42,831 |
+| Total tokens | 1,257,942 |
+| Recorded cost | $0.00 |
+| Total latency | 6,096,999 ms |
+
+DeepSeek V4.1 Flash made 32 calls; GLM-5.3 made 7 calls. `harborforge report`
+writes the latest validated task matrix and the full attempt history, including
+rejected or aborted runs.
 
 ## 8. Harbor lint advisories
 

@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:35 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 35s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/o
+racle/2026-12-06__09-51-08/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/o
+racle`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/o
+racle/2026-12-06__09-51-08`
+

@@ -1,0 +1,26 @@
+  1/1 Mean: 0.167 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:23 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.167 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.1667 │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 23s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0
+/mutant-2-compare/2026-12-06__00-35-31/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0
+/mutant-2-compare`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0
+/mutant-2-compare/2026-12-06__00-35-31`
+

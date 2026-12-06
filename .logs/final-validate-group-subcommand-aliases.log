@@ -1,0 +1,98 @@
+{
+  "attempts": [
+    {
+      "argv": [
+        "harbor",
+        "run",
+        "-p",
+        "/home/chetan/harborforge/output_tasks/group-subcommand-aliases",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "/home/chetan/harborforge/artifacts/validation/group-subcommand-aliases/repair-0/nop",
+        "--no-delete",
+        "-y"
+      ],
+      "error": null,
+      "exit_code": 0,
+      "f2p_collection_ok": true,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/group-subcommand-aliases/repair-0/nop/2026-12-06__10-14-14",
+      "kind": "nop",
+      "log_path": ".logs/harbor-group-subcommand-aliases-nop-6f5e515f.log",
+      "ok": true,
+      "p2p_ok": true,
+      "reward": 0.0
+    },
+    {
+      "argv": [
+        "harbor",
+        "run",
+        "-p",
+        "/home/chetan/harborforge/output_tasks/group-subcommand-aliases",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/chetan/harborforge/artifacts/validation/group-subcommand-aliases/repair-0/oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "error": null,
+      "exit_code": 0,
+      "f2p_collection_ok": true,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/group-subcommand-aliases/repair-0/oracle/2026-12-06__10-14-14",
+      "kind": "oracle",
+      "log_path": ".logs/harbor-group-subcommand-aliases-oracle-d4fffa5e.log",
+      "ok": true,
+      "p2p_ok": true,
+      "reward": 1.0
+    }
+  ],
+  "baseline": {
+    "error": null,
+    "failed": 0,
+    "finished_at": "2026-12-06T04:45:09.309015+00:00",
+    "log_path": ".logs/baseline-group-subcommand-aliases-f238a6c80c.log",
+    "passed": 2434,
+    "returncode": 0,
+    "skipped": 25,
+    "started_at": "2026-12-06T04:45:01.776985+00:00",
+    "status": "completed",
+    "total": 2459,
+    "xfailed": 1
+  },
+  "failure_summary": "",
+  "mutants": [
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-4c202258.log",
+      "name": "mutant-1-compare",
+      "reward": 0.2
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-5b66c5e3.log",
+      "name": "mutant-2-compare",
+      "reward": 0.2
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-3-compare-mutant-3-compare-2ef7064b.log",
+      "name": "mutant-3-compare",
+      "reward": 0.2667
+    }
+  ],
+  "ok": true,
+  "repairs": 0,
+  "slot": "command_routing",
+  "task_dir": "/home/chetan/harborforge/output_tasks/group-subcommand-aliases"
+}

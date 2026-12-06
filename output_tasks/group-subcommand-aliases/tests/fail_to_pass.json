@@ -1,0 +1,17 @@
+[
+  "tests/test_feature_group_subcommand_aliases.py::test_get_command_resolves_alias",
+  "tests/test_feature_group_subcommand_aliases.py::test_invoke_alias_runs_target_command",
+  "tests/test_feature_group_subcommand_aliases.py::test_alias_forwards_options_and_arguments",
+  "tests/test_feature_group_subcommand_aliases.py::test_alias_to_nested_group",
+  "tests/test_feature_group_subcommand_aliases.py::test_alias_used_as_info_name_after_normalization",
+  "tests/test_feature_group_subcommand_aliases.py::test_alias_not_listed_as_command_or_in_help",
+  "tests/test_feature_group_subcommand_aliases.py::test_alias_absent_from_completion_and_info_dict",
+  "tests/test_feature_group_subcommand_aliases.py::test_alias_on_source_group_through_collection",
+  "tests/test_feature_group_subcommand_aliases.py::test_aliases_are_local_to_their_group",
+  "tests/test_feature_group_subcommand_aliases.py::test_add_alias_requires_string_arguments",
+  "tests/test_feature_group_subcommand_aliases.py::test_add_alias_rejects_invalid_alias_tokens",
+  "tests/test_feature_group_subcommand_aliases.py::test_add_alias_requires_existing_target",
+  "tests/test_feature_group_subcommand_aliases.py::test_add_alias_rejects_command_name_collision",
+  "tests/test_feature_group_subcommand_aliases.py::test_add_alias_rejects_duplicate_alias",
+  "tests/test_feature_group_subcommand_aliases.py::test_add_alias_cannot_target_another_alias"
+]

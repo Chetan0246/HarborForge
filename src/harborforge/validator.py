@@ -6,18 +6,22 @@ import ast
 import json
 import shutil
 import subprocess
+import tempfile
 import uuid
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from . import cartographer, packager
+from . import cartographer, packager, sandbox
 from .generator import Worktree, _apply_patch
-from .ledger import Ledger
+from .ledger import Ledger, utcnow
 from .mutator import Mutant, build_mutants
 
 HARBOR = "harbor"
+EXPECTED_BASELINE_PASSED = 2434
+EXPECTED_BASELINE_TOTAL = 2459
 
 
 @dataclass
@@ -42,6 +46,7 @@ class ValidationReport:
     repairs: int
     attempts: list[AttemptReport] = field(default_factory=list)
     mutants: list[dict[str, object]] = field(default_factory=list)
+    baseline: dict[str, object] | None = None
     failure_summary: str = ""
 
     def as_dict(self) -> dict[str, object]:
@@ -52,6 +57,7 @@ class ValidationReport:
             "repairs": self.repairs,
             "attempts": [asdict(attempt) for attempt in self.attempts],
             "mutants": self.mutants,
+            "baseline": self.baseline,
             "failure_summary": self.failure_summary,
         }
 
@@ -254,6 +260,108 @@ def _run_gate_set(
     return nop, oracle, mutant_results
 
 
+def baseline_passed(result: dict[str, object]) -> bool:
+    return (
+        result.get("status") == "completed"
+        and result.get("failed") == 0
+        and int(result.get("passed", 0)) >= EXPECTED_BASELINE_PASSED
+        and int(result.get("total", 0)) >= EXPECTED_BASELINE_TOTAL
+    )
+
+
+def run_full_baseline(task_dir: Path, *, repo: Path = cartographer.CACHE_REPO) -> dict[str, object]:
+    """Run the entire upstream Click suite against the patched source."""
+    task_dir = task_dir.resolve()
+    started_at = utcnow()
+    run_id = uuid.uuid4().hex[:10]
+    log_path = Path(".logs") / f"baseline-{task_dir.name}-{run_id}.log"
+    scratch = Path(tempfile.mkdtemp(prefix="harborforge-baseline-"))
+    junit_path = scratch / "baseline.xml"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    result: dict[str, object] = {
+        "status": "error",
+        "returncode": None,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "total": 0,
+        "log_path": str(log_path),
+        "started_at": started_at,
+        "finished_at": utcnow(),
+        "error": None,
+    }
+    python = Path(".cache/click_venv312/bin/python").absolute()
+    if not python.exists():
+        result["error"] = "Python 3.12 Click baseline environment is required"
+        return result
+    try:
+        patch = (task_dir / "solution" / "patch.diff").read_text()
+        with Worktree(repo, cartographer.BASE_COMMIT) as worktree:
+            _apply_patch(worktree, patch)
+            completed = sandbox.run_pytest(
+                worktree,
+                python,
+                [
+                    "-q",
+                    "--tb=short",
+                    "-o",
+                    "junit_family=xunit2",
+                    f"--junitxml={junit_path}",
+                ],
+                timeout=600,
+                tmp_dir=scratch,
+            )
+        log_path.write_text(completed.stdout)
+        result["returncode"] = completed.returncode
+        if junit_path.exists():
+            root = ET.parse(junit_path).getroot()
+            cases = list(root.iter("testcase"))
+            failed = sum(
+                1
+                for case in cases
+                if case.find("failure") is not None or case.find("error") is not None
+            )
+            skipped = sum(1 for case in cases if case.find("skipped") is not None)
+            xfailed = sum(
+                1
+                for case in cases
+                if (case.find("skipped") is not None and case.find("skipped").get("type") == "pytest.xfail")
+            )
+            result.update(
+                {
+                    "passed": len(cases) - failed - skipped,
+                    "failed": failed,
+                    "skipped": skipped,
+                    "xfailed": xfailed,
+                    "total": len(cases),
+                }
+            )
+        else:
+            result["error"] = "baseline JUnit XML was not produced"
+        result["status"] = "completed"
+        if (
+            completed.returncode != 0
+            or result["failed"]
+            or result["passed"] < EXPECTED_BASELINE_PASSED
+            or result["total"] < EXPECTED_BASELINE_TOTAL
+        ):
+            result["status"] = "error"
+            result["error"] = (
+                f"baseline failed: return code {completed.returncode}, "
+                f"{result['passed']} passed, {result['failed']} failed, "
+                f"{result['total']} total"
+            )
+    except Exception as exc:  # noqa: BLE001
+        result["error"] = str(exc)
+        log_path.write_text(str(exc) + "\n")
+    finally:
+        junit_path.unlink(missing_ok=True)
+        shutil.rmtree(scratch, ignore_errors=True)
+        result["finished_at"] = utcnow()
+    return result
+
+
 def _failure_summary(report: AttemptReport) -> str:
     return (
         f"{report.kind}: ok={report.ok} reward={report.reward} "
@@ -294,6 +402,8 @@ def validate_task(
     task_dir = task_dir.resolve()
     report = ValidationReport(task_dir=task_dir, slot=slot, ok=False, repairs=0)
     attempt_numbers = {"nop": 0, "oracle": 0, "mutant": 0}
+    if ledger is not None and task_id is not None:
+        attempt_numbers = ledger.next_attempt_numbers(task_id)
 
     for repair_round in range(max_repairs + 1):
         static_errors = static_validate(task_dir, repo=repo)
@@ -418,9 +528,23 @@ def validate_task(
 
         report.mutants = mutant_records
         if mutant_ok and len(mutants) == 3:
-            report.ok = True
-            report.failure_summary = ""
-            return report
+            baseline = run_full_baseline(task_dir, repo=repo)
+            report.baseline = baseline
+            if ledger is not None and run_id is not None and task_id is not None:
+                ledger.record_baseline_check(run_id=run_id, task_id=task_id, result=baseline)
+            if baseline_passed(baseline):
+                report.ok = True
+                report.failure_summary = ""
+                return report
+            report.failure_summary = "full baseline regression failed: " + json.dumps(
+                baseline, sort_keys=True
+            )
+            if repair_callback is None or repair_round >= max_repairs:
+                return report
+            if not _invoke_repair(repair_callback, report.failure_summary, report):
+                return report
+            report.repairs += 1
+            continue
         report.failure_summary = "mutation kill rate below 100%: " + json.dumps(mutant_records, sort_keys=True)
         if repair_callback is None or repair_round >= max_repairs:
             return report

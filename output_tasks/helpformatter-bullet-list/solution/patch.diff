@@ -1,0 +1,48 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..569d970 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -226,6 +226,43 @@ class HelpFormatter:
+         )
+         self.write("\n")
+ 
++    def write_bullet_list(
++        self, items: cabc.Iterable[str], bullet: str = "-"
++    ) -> None:
++        """Writes a bulleted list into the buffer.
++
++        Whitespace-only items are skipped, whitespace inside an item is
++        collapsed, and wrapped lines align after the bullet.
++
++        :param items: the strings to render as list items.
++        :param bullet: the marker placed before each item.
++
++        .. versionadded:: 8.5.0
++        """
++        if not bullet or "\n" in bullet or "\r" in bullet:
++            raise ValueError("bullet must be a non-empty single-line string")
++
++        indent = " " * self.current_indent
++        initial_indent = f"{indent}{bullet} "
++        subsequent_indent = f"{indent}{' ' * (len(bullet) + 1)}"
++        width = self.width - self.current_indent
++
++        for item in items:
++            text = " ".join(item.split())
++
++            if not text:
++                continue
++
++            self.write(
++                wrap_text(
++                    text,
++                    width,
++                    initial_indent=initial_indent,
++                    subsequent_indent=subsequent_indent,
++                )
++            )
++            self.write("\n")
++
+     def write_dl(
+         self,
+         rows: cabc.Iterable[tuple[str, str]],

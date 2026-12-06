@@ -1,0 +1,98 @@
+{
+  "attempts": [
+    {
+      "argv": [
+        "harbor",
+        "run",
+        "-p",
+        "/home/chetan/harborforge/output_tasks/completion-class-registry-snapshot",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "/home/chetan/harborforge/artifacts/validation/completion-class-registry-snapshot/repair-0/nop",
+        "--no-delete",
+        "-y"
+      ],
+      "error": null,
+      "exit_code": 0,
+      "f2p_collection_ok": false,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/completion-class-registry-snapshot/repair-0/nop/2026-12-06__10-17-05",
+      "kind": "nop",
+      "log_path": ".logs/harbor-completion-class-registry-snapshot-nop-ed7237ea.log",
+      "ok": true,
+      "p2p_ok": true,
+      "reward": 0.0
+    },
+    {
+      "argv": [
+        "harbor",
+        "run",
+        "-p",
+        "/home/chetan/harborforge/output_tasks/completion-class-registry-snapshot",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/chetan/harborforge/artifacts/validation/completion-class-registry-snapshot/repair-0/oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "error": null,
+      "exit_code": 0,
+      "f2p_collection_ok": true,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/completion-class-registry-snapshot/repair-0/oracle/2026-12-06__10-17-05",
+      "kind": "oracle",
+      "log_path": ".logs/harbor-completion-class-registry-snapshot-oracle-9c8dc433.log",
+      "ok": true,
+      "p2p_ok": true,
+      "reward": 1.0
+    }
+  ],
+  "baseline": {
+    "error": null,
+    "failed": 0,
+    "finished_at": "2026-12-06T04:47:54.392416+00:00",
+    "log_path": ".logs/baseline-completion-class-registry-snapshot-e425141ffa.log",
+    "passed": 2434,
+    "returncode": 0,
+    "skipped": 25,
+    "started_at": "2026-12-06T04:47:49.104087+00:00",
+    "status": "completed",
+    "total": 2459,
+    "xfailed": 1
+  },
+  "failure_summary": "",
+  "mutants": [
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-ea8c7140.log",
+      "name": "mutant-1-compare",
+      "reward": 0.3636
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-2-branch-mutant-2-branch-d5ff9eec.log",
+      "name": "mutant-2-branch",
+      "reward": 0.3636
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-3-branch-mutant-3-branch-d1ab36d5.log",
+      "name": "mutant-3-branch",
+      "reward": 0.3636
+    }
+  ],
+  "ok": true,
+  "repairs": 0,
+  "slot": "shell_completion",
+  "task_dir": "/home/chetan/harborforge/output_tasks/completion-class-registry-snapshot"
+}

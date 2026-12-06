@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 
 from harborforge import generator
+from harborforge.validator import baseline_passed
 
 
 def _grade_module():
@@ -35,13 +36,14 @@ def test_grade_report_counts_failures_and_missing_cases(tmp_path: Path) -> None:
 
 
 def test_offline_builder_contract_has_supported_targets() -> None:
+    fixture = generator._reference_fixture()
     spec = generator._offline_spec("param_types")
     assert spec.slug == "duration-parameter-type"
     assert set(spec.target_files) == {"src/click/types.py", "src/click/__init__.py"}
     result = generator._builder_result(
-        {"patch_diff": "diff --git a/src/click/types.py b/src/click/types.py\n+x\n", "tests_code": generator.DURATION_TESTS}
+        {"patch_diff": "diff --git a/src/click/types.py b/src/click/types.py\n+x\n", "tests_code": fixture.DURATION_TESTS}
     )
-    assert result.tests_code == generator.DURATION_TESTS
+    assert result.tests_code == fixture.DURATION_TESTS
 
 
 def test_all_slots_have_distinct_offline_specs() -> None:
@@ -54,3 +56,14 @@ def test_all_slots_have_distinct_offline_specs() -> None:
     )]
     assert len({spec.slug for spec in specs}) == 5
     assert all(spec.target_files for spec in specs)
+
+
+def test_regression_pool_is_complete() -> None:
+    nodes = [f"tests/test_{index}.py::test_{index}" for index in range(2459)]
+    assert generator.compact_p2p("param_types", nodes) == nodes
+
+
+def test_baseline_requires_all_upstream_tests() -> None:
+    assert not baseline_passed({"status": "completed", "failed": 0, "passed": 0, "total": 0})
+    assert not baseline_passed({"status": "completed", "failed": 0, "passed": 2433, "total": 2459})
+    assert baseline_passed({"status": "completed", "failed": 0, "passed": 2434, "total": 2459})

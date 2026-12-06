@@ -76,6 +76,23 @@ CREATE TABLE IF NOT EXISTS mutation_results (
     UNIQUE (task_id, name)
 );
 
+CREATE TABLE IF NOT EXISTS baseline_checks (
+    id TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
+    task_id TEXT NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    status TEXT NOT NULL CHECK (status IN ('completed', 'error')),
+    returncode INTEGER,
+    passed INTEGER NOT NULL DEFAULT 0,
+    failed INTEGER NOT NULL DEFAULT 0,
+    skipped INTEGER NOT NULL DEFAULT 0,
+    xfailed INTEGER NOT NULL DEFAULT 0,
+    total INTEGER NOT NULL DEFAULT 0,
+    log_path TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT NOT NULL,
+    error TEXT
+);
+
 CREATE TABLE IF NOT EXISTS llm_calls (
     id TEXT PRIMARY KEY,
     run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
@@ -320,6 +337,49 @@ class Ledger:
         )
         self.conn.commit()
 
+    def next_attempt_numbers(self, task_id: str) -> dict[str, int]:
+        values = {"nop": 0, "oracle": 0, "mutant": 0}
+        for row in self.conn.execute(
+            "SELECT kind, MAX(attempt_no) AS n FROM validation_attempts WHERE task_id = ? GROUP BY kind",
+            (task_id,),
+        ):
+            if row["kind"] in values:
+                values[row["kind"]] = int(row["n"] or 0)
+        return values
+
+    def record_baseline_check(
+        self,
+        *,
+        run_id: str,
+        task_id: str,
+        result: dict[str, object],
+    ) -> None:
+        self.conn.execute(
+            """
+            INSERT INTO baseline_checks
+                (id, run_id, task_id, status, returncode, passed, failed,
+                 skipped, xfailed, total, log_path, started_at, finished_at, error)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                str(uuid.uuid4()),
+                run_id,
+                task_id,
+                result.get("status", "completed"),
+                result.get("returncode"),
+                int(result.get("passed", 0)),
+                int(result.get("failed", 0)),
+                int(result.get("skipped", 0)),
+                int(result.get("xfailed", 0)),
+                int(result.get("total", 0)),
+                str(result.get("log_path", "")),
+                str(result.get("started_at", utcnow())),
+                str(result.get("finished_at", utcnow())),
+                result.get("error"),
+            ),
+        )
+        self.conn.commit()
+
     def record_llm_call(
         self,
         *,
@@ -371,12 +431,30 @@ class Ledger:
             dict(row)
             for row in self.conn.execute("SELECT * FROM mutation_results ORDER BY created_at")
         ]
+        baselines = [
+            dict(row)
+            for row in self.conn.execute("SELECT * FROM baseline_checks ORDER BY finished_at")
+        ]
         usage = self.conn.execute(
             "SELECT COALESCE(SUM(prompt_tokens), 0) AS prompt, "
             "COALESCE(SUM(completion_tokens), 0) AS completion, "
             "COALESCE(SUM(total_tokens), 0) AS total, "
-            "COALESCE(SUM(cost_usd), 0) AS cost, COUNT(*) AS calls FROM llm_calls"
+            "COALESCE(SUM(cost_usd), 0) AS cost, "
+            "COALESCE(SUM(latency_ms), 0) AS latency, "
+            "COUNT(*) AS calls FROM llm_calls"
         ).fetchone()
+        by_model = [
+            dict(row)
+            for row in self.conn.execute(
+                "SELECT model, COUNT(*) AS calls, "
+                "COALESCE(SUM(prompt_tokens), 0) AS prompt_tokens, "
+                "COALESCE(SUM(completion_tokens), 0) AS completion_tokens, "
+                "COALESCE(SUM(total_tokens), 0) AS total_tokens, "
+                "COALESCE(SUM(cost_usd), 0) AS cost_usd, "
+                "COALESCE(SUM(latency_ms), 0) AS latency_ms "
+                "FROM llm_calls GROUP BY model ORDER BY model"
+            )
+        ]
         metrics = {
             "runs": len(runs),
             "tasks": len(task_rows),
@@ -385,6 +463,7 @@ class Ledger:
             "validation_attempts": len(attempts),
             "mutants": len(mutations),
             "mutants_killed": sum(row["killed"] for row in mutations),
+            "baseline_checks": len(baselines),
             "llm_calls": usage["calls"],
             "tokens": {
                 "prompt": usage["prompt"],
@@ -392,17 +471,20 @@ class Ledger:
                 "total": usage["total"],
             },
             "cost_usd": usage["cost"],
+            "latency_ms": usage["latency"],
+            "llm_by_model": by_model,
             "runs_detail": runs,
             "tasks_detail": task_rows,
             "mutations_detail": mutations,
+            "baseline_checks_detail": baselines,
         }
 
-        latest_by_slug: dict[str, dict[str, Any]] = {}
+        latest_by_subsystem: dict[str, dict[str, Any]] = {}
         for task in task_rows:
-            previous = latest_by_slug.get(task["slug"])
+            previous = latest_by_subsystem.get(task["subsystem"])
             if previous is None or task["created_at"] > previous["created_at"]:
-                latest_by_slug[task["slug"]] = task
-        latest_tasks = sorted(latest_by_slug.values(), key=lambda row: row["subsystem"])
+                latest_by_subsystem[task["subsystem"]] = task
+        latest_tasks = sorted(latest_by_subsystem.values(), key=lambda row: row["subsystem"])
         metrics["validated_tasks"] = sum(row["status"] == "validated" for row in latest_tasks)
         metrics["latest_tasks_detail"] = latest_tasks
         latest_task_ids = {row["id"] for row in latest_tasks}
@@ -420,12 +502,13 @@ class Ledger:
             f"- Validated tasks: {metrics['validated_tasks']}",
             f"- Latest mutants killed: {metrics['latest_mutants_killed']}/{metrics['latest_mutants']}",
             f"- LLM tokens: {metrics['tokens']['total']}",
+            f"- LLM latency: {metrics['latency_ms']} ms",
             f"- Estimated LLM cost (USD): {metrics['cost_usd']}",
             "",
             "## Latest task matrix",
             "",
-            "| Task | Subsystem | Status | Nop | Oracle | Mutants killed |",
-            "|---|---|---|---|---|---|",
+            "| Task | Subsystem | Status | Nop | Oracle | Mutants killed | Full baseline |",
+            "|---|---|---|---|---|---|---|",
         ]
         for task in latest_tasks:
             task_attempts = [row for row in attempts if row["task_id"] == task["id"]]
@@ -433,9 +516,16 @@ class Ledger:
             oracle = next((row["reward"] for row in task_attempts if row["kind"] == "oracle" and row["status"] == "completed"), None)
             task_mutants = [row for row in mutations if row["task_id"] == task["id"]]
             killed = sum(row["killed"] for row in task_mutants)
+            task_baselines = [row for row in baselines if row["task_id"] == task["id"]]
+            baseline = task_baselines[-1] if task_baselines else None
+            baseline_text = (
+                f"{baseline['passed']} passed / {baseline['failed']} failed"
+                if baseline is not None
+                else "not recorded"
+            )
             lines.append(
                 f"| {task['slug']} | {task['subsystem']} | {task['status']} | "
-                f"{nop} | {oracle} | {killed}/{len(task_mutants)} |"
+                f"{nop} | {oracle} | {killed}/{len(task_mutants)} | {baseline_text} |"
             )
 
         lines.extend(

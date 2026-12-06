@@ -20,6 +20,11 @@ EXPECTED_SUBSYSTEMS = {
     "shell_completion",
 }
 UPSTREAM_TOKENS = {
+    "duration-param-type": ["class Duration(ParamType"],
+    "group-subcommand-aliases": ["def add_alias("],
+    "helpformatter-bullet-list": ["def write_bullet_list("],
+    "key-value-option": ["def key_value_option("],
+    "completion-class-registry-snapshot": ["def get_completion_classes("],
     "duration-parameter-type": ["class DurationType", "DURATION: DurationType"],
     "case-insensitive-command-routing": ["Ambiguous command {name!r}; matches:"],
     "mutually-exclusive-option-groups": ["def option_group("],
@@ -204,8 +209,20 @@ def audit_ledger(expected_slugs: set[str] | None = None) -> dict[str, object]:
     failures = []
     for row in conn.execute("SELECT slug, status, run_id FROM tasks WHERE status != 'validated'"):
         failures.append(dict(row))
+    usage = conn.execute(
+        "SELECT COUNT(*) AS calls, COALESCE(SUM(prompt_tokens),0) AS prompt_tokens, "
+        "COALESCE(SUM(completion_tokens),0) AS completion_tokens, "
+        "COALESCE(SUM(total_tokens),0) AS total_tokens, "
+        "COALESCE(SUM(cost_usd),0) AS cost_usd, "
+        "COALESCE(SUM(latency_ms),0) AS latency_ms FROM llm_calls"
+    ).fetchone()
     conn.close()
-    return {"ok": ok, "tasks": output, "historical_failures": failures}
+    return {
+        "ok": ok,
+        "tasks": output,
+        "historical_failures": failures,
+        "llm": dict(usage),
+    }
 
 
 def main() -> int:
@@ -279,7 +296,21 @@ def render_markdown(result: dict[str, object]) -> str:
             lines.append(f"- `{failure['slug']}` in run `{failure['run_id']}`: {failure['status']}")
     else:
         lines.append("- None")
-    lines.append("")
+    llm = result["validation"].get("llm", {})
+    lines.extend(
+        [
+            "",
+            "## Live LLM telemetry",
+            "",
+            f"- Calls: {llm.get('calls', 0)}",
+            f"- Prompt tokens: {llm.get('prompt_tokens', 0)}",
+            f"- Completion tokens: {llm.get('completion_tokens', 0)}",
+            f"- Total tokens: {llm.get('total_tokens', 0)}",
+            f"- Cost USD: {llm.get('cost_usd', 0)}",
+            f"- Latency ms: {llm.get('latency_ms', 0)}",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 

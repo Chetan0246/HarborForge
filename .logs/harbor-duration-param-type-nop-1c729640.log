@@ -1,0 +1,25 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:37 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 37s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/nop/2
+026-12-06__10-13-14/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/nop`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/nop/2
+026-12-06__10-13-14`
+

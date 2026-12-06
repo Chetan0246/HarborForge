@@ -1,0 +1,14 @@
+[
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_basic",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_inside_indentation",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_skips_whitespace_items",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_empty_iterable",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_only_whitespace_items",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_collapses_whitespace",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_multichar_bullet",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_empty_bullet_raises",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_newline_bullet_raises",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_carriage_return_bullet_raises",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_appends_to_buffer",
+  "tests/test_feature_helpformatter_bullet_list.py::test_write_bullet_list_accepts_generator"
+]

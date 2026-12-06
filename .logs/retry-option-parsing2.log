@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/key-value-option",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/nop/2026-12-06__10-00-32",
+          "kind": "nop",
+          "log_path": ".logs/harbor-key-value-option-nop-9f8f8c64.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/key-value-option",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/oracle/2026-12-06__10-00-32",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-key-value-option-oracle-63f3b657.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "baseline": {
+        "error": null,
+        "failed": 0,
+        "finished_at": "2026-12-06T04:31:25.103599+00:00",
+        "log_path": ".logs/baseline-key-value-option-0212fd75dc.log",
+        "passed": 2434,
+        "returncode": 0,
+        "skipped": 25,
+        "started_at": "2026-12-06T04:31:19.591842+00:00",
+        "status": "completed",
+        "total": 2459,
+        "xfailed": 1
+      },
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-2598cda8.log",
+          "name": "mutant-1-compare",
+          "reward": 0.1538
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-boolop-mutant-2-boolop-96d7c3e7.log",
+          "name": "mutant-2-boolop",
+          "reward": 0.8462
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-branch-mutant-3-branch-1d465afa.log",
+          "name": "mutant-3-branch",
+          "reward": 0.0769
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "option_parsing",
+      "task": "output_tasks/key-value-option",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/key-value-option"
+    }
+  ],
+  "run_id": "05964bb1-5204-49e0-9bb5-c7ca38081ea8"
+}

@@ -1,0 +1,98 @@
+{
+  "attempts": [
+    {
+      "argv": [
+        "harbor",
+        "run",
+        "-p",
+        "/home/chetan/harborforge/output_tasks/key-value-option",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/nop",
+        "--no-delete",
+        "-y"
+      ],
+      "error": null,
+      "exit_code": 0,
+      "f2p_collection_ok": true,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/nop/2026-12-06__10-16-09",
+      "kind": "nop",
+      "log_path": ".logs/harbor-key-value-option-nop-c04b40ff.log",
+      "ok": true,
+      "p2p_ok": true,
+      "reward": 0.0
+    },
+    {
+      "argv": [
+        "harbor",
+        "run",
+        "-p",
+        "/home/chetan/harborforge/output_tasks/key-value-option",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "error": null,
+      "exit_code": 0,
+      "f2p_collection_ok": true,
+      "job_dir": "/home/chetan/harborforge/artifacts/validation/key-value-option/repair-0/oracle/2026-12-06__10-16-09",
+      "kind": "oracle",
+      "log_path": ".logs/harbor-key-value-option-oracle-94f361c7.log",
+      "ok": true,
+      "p2p_ok": true,
+      "reward": 1.0
+    }
+  ],
+  "baseline": {
+    "error": null,
+    "failed": 0,
+    "finished_at": "2026-12-06T04:47:01.966127+00:00",
+    "log_path": ".logs/baseline-key-value-option-8131cea9c5.log",
+    "passed": 2434,
+    "returncode": 0,
+    "skipped": 25,
+    "started_at": "2026-12-06T04:46:56.403165+00:00",
+    "status": "completed",
+    "total": 2459,
+    "xfailed": 1
+  },
+  "failure_summary": "",
+  "mutants": [
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-369284cd.log",
+      "name": "mutant-1-compare",
+      "reward": 0.1538
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-2-boolop-mutant-2-boolop-4e4634e1.log",
+      "name": "mutant-2-boolop",
+      "reward": 0.8462
+    },
+    {
+      "error": null,
+      "exit_code": 0,
+      "killed": true,
+      "log_path": ".logs/harbor-mutant-3-branch-mutant-3-branch-d4ff0b2d.log",
+      "name": "mutant-3-branch",
+      "reward": 0.0769
+    }
+  ],
+  "ok": true,
+  "repairs": 0,
+  "slot": "option_parsing",
+  "task_dir": "/home/chetan/harborforge/output_tasks/key-value-option"
+}

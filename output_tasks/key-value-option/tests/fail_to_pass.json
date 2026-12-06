@@ -1,0 +1,15 @@
+[
+  "tests/test_feature_key_value_option.py::test_single_occurrence",
+  "tests/test_feature_key_value_option.py::test_long_and_short_aliases",
+  "tests/test_feature_key_value_option.py::test_duplicate_key_keeps_last_value",
+  "tests/test_feature_key_value_option.py::test_omitted_option_is_empty_dict",
+  "tests/test_feature_key_value_option.py::test_empty_value_is_allowed",
+  "tests/test_feature_key_value_option.py::test_value_may_contain_equals_signs",
+  "tests/test_feature_key_value_option.py::test_keys_and_values_are_preserved_exactly",
+  "tests/test_feature_key_value_option.py::test_invalid_without_equals_is_bad_parameter",
+  "tests/test_feature_key_value_option.py::test_invalid_empty_key_is_bad_parameter",
+  "tests/test_feature_key_value_option.py::test_managed_keywords_raise_type_error",
+  "tests/test_feature_key_value_option.py::test_option_declaration_is_required",
+  "tests/test_feature_key_value_option.py::test_required_keyword_is_forwarded",
+  "tests/test_feature_key_value_option.py::test_forwarded_keywords_affect_option"
+]

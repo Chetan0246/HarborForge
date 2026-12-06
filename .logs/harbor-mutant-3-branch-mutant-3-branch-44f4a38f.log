@@ -1,0 +1,26 @@
+  1/1 Mean: 0.074 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.074 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0741 │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 38s
+Results written to 
+/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/mutan
+t-3-branch/2026-12-06__10-13-14/result.json
+Inspect results by running `harbor view 
+/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/mutan
+t-3-branch`
+Share results by running `harbor upload 
+/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/mutan
+t-3-branch/2026-12-06__10-13-14`
+

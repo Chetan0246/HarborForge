@@ -1,0 +1,203 @@
+{
+  "ok": true,
+  "structural_ok": true,
+  "task_count": 5,
+  "tasks": [
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/shell_completion.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 11,
+      "feature_tests": 11,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "shell_completion",
+      "task": "completion-class-registry-snapshot",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 27,
+      "feature_tests": 11,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "param_types",
+      "task": "duration-param-type",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/core.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 15,
+      "feature_tests": 15,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "command_routing",
+      "task": "group-subcommand-aliases",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/formatting.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 12,
+      "feature_tests": 12,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "help_formatting",
+      "task": "helpformatter-bullet-list",
+      "upstream_collisions": []
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "changed_files": [
+        "src/click/__init__.py",
+        "src/click/decorators.py"
+      ],
+      "errors": [],
+      "fail_to_pass": 13,
+      "feature_tests": 13,
+      "instruction_leaks": [],
+      "ok": true,
+      "pass_to_pass": 2459,
+      "security_hits": [],
+      "subsystem": "option_parsing",
+      "task": "key-value-option",
+      "upstream_collisions": []
+    }
+  ],
+  "unique_subsystems": [
+    "command_routing",
+    "help_formatting",
+    "option_parsing",
+    "param_types",
+    "shell_completion"
+  ],
+  "validation": {
+    "historical_failures": [
+      {
+        "run_id": "31e3dd0d-5c57-46fc-8ab5-21e9957e7254",
+        "slug": "duration-parameter-type",
+        "status": "rejected"
+      },
+      {
+        "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+        "slug": "case-insensitive-command-routing",
+        "status": "rejected"
+      },
+      {
+        "run_id": "e834e1e8-5c56-47da-b774-1cdfa4c4926c",
+        "slug": "ranked-shell-completions",
+        "status": "generated"
+      },
+      {
+        "run_id": "3ff56c8f-6157-4d3b-9263-807191560536",
+        "slug": "add-verbose-option-decorator",
+        "status": "rejected"
+      },
+      {
+        "run_id": "3ff56c8f-6157-4d3b-9263-807191560536",
+        "slug": "list-completion-shells",
+        "status": "rejected"
+      },
+      {
+        "run_id": "2463efb4-3a39-4b08-9e93-046dce5ee277",
+        "slug": "commandcollection-command-source",
+        "status": "rejected"
+      },
+      {
+        "run_id": "179b53b8-9feb-4e71-ab15-fd6b0f7ae386",
+        "slug": "long-option-abbreviation",
+        "status": "rejected"
+      },
+      {
+        "run_id": "ab267d5a-0153-427f-8b06-c524f2241240",
+        "slug": "duration-parameter-type",
+        "status": "rejected"
+      },
+      {
+        "run_id": "2143f157-a588-4021-b4ef-0b07b107ee13",
+        "slug": "duration-parameter-type",
+        "status": "rejected"
+      },
+      {
+        "run_id": "8acc71f6-fff1-413c-b026-283b15446472",
+        "slug": "duration-parameter-type",
+        "status": "rejected"
+      }
+    ],
+    "ok": true,
+    "tasks": [
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "command_routing",
+        "task": "group-subcommand-aliases"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "help_formatting",
+        "task": "helpformatter-bullet-list"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "option_parsing",
+        "task": "key-value-option"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "param_types",
+        "task": "duration-param-type"
+      },
+      {
+        "killed": 3,
+        "mutants": 3,
+        "nop": 0.0,
+        "ok": true,
+        "oracle": 1.0,
+        "status": "validated",
+        "subsystem": "shell_completion",
+        "task": "completion-class-registry-snapshot"
+      }
+    ]
+  }
+}

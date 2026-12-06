@@ -9,7 +9,7 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import cartographer
+from . import cartographer, sandbox
 from .generator import Worktree, _apply_patch, _run
 
 COMPARE_FLIPS: dict[type[ast.cmpop], type[ast.cmpop]] = {
@@ -240,6 +240,27 @@ def _source_patch(worktree: Path) -> str:
     return patch
 
 
+def _feature_tests_kill(worktree: Path, task_dir: Path) -> bool:
+    feature_files = list((task_dir / "tests").glob("test_feature_*.py"))
+    if len(feature_files) != 1:
+        return False
+    test_path = worktree / "tests" / feature_files[0].name
+    test_path.write_text(feature_files[0].read_text())
+    python = Path(".cache/click_venv312/bin/python").absolute()
+    if not python.exists():
+        python = Path(".cache/click_venv/bin/python").absolute()
+    try:
+        result = sandbox.run_pytest(
+            worktree,
+            python,
+            ["-q", "--tb=short", f"tests/{test_path.name}"],
+            timeout=120,
+        )
+        return result.returncode != 0
+    finally:
+        test_path.unlink(missing_ok=True)
+
+
 def build_mutants(
     task_dir: Path,
     output_root: Path,
@@ -273,6 +294,8 @@ def build_mutants(
             except RuntimeError:
                 continue
             (worktree / candidate.relative).write_text(mutated)
+            if not _feature_tests_kill(worktree, task_dir):
+                continue
             mutant_patch = _source_patch(worktree)
             name = f"mutant-{len(mutants) + 1}-{candidate.kind}"
             mutant_dir = output_root / task_dir.name / name

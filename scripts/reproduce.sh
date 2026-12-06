@@ -8,7 +8,8 @@ BASE_PYTHON="${BASE_PYTHON:-python3.12}"
 
 mkdir -p .cache .logs artifacts output_tasks docs
 
-if ! find .cache/wheelhouse -maxdepth 1 -name '*.whl' -print -quit 2>/dev/null | grep -q .; then
+if ! ls .cache/wheelhouse/pytest-*.whl .cache/wheelhouse/setuptools-*.whl \
+    .cache/wheelhouse/wheel-*.whl .cache/wheelhouse/flit_core-*.whl >/dev/null 2>&1; then
   "$PYTHON" -m pip download --disable-pip-version-check --only-binary=:all: \
     --dest .cache/wheelhouse pytest setuptools wheel flit_core > .logs/wheel-download.log 2>&1
 fi
@@ -38,7 +39,7 @@ Path(".cache/cartography.json").write_text(
 PY
 
 "$PYTHON" -m harborforge.cli generate --count 5 --output output_tasks/ \
-  > .logs/generate-five.log 2>&1
+  ${OFFLINE_FIXTURE:+--offline-fixture} > .logs/generate-five.log 2>&1
 "$PYTHON" -m harborforge.cli report > .logs/report.json
 "$PYTHON" scripts/audit_tasks.py > .logs/audit.json
 echo "HarborForge reproduction complete. See docs/VALIDATION.md and docs/AUDIT.md."

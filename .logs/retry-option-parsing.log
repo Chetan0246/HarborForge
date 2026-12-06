@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "results": [
+    {
+      "attempts": [],
+      "baseline": null,
+      "failure_summary": "static validation: solution patch does not apply cleanly: command failed (128): git apply --check /tmp/harborforge-bce3a26e52bf4e899a7d43b14de3fc71.diff\nerror: corrupt patch at /tmp/harborforge-bce3a26e52bf4e899a7d43b14de3fc71.diff:48",
+      "mutants": [],
+      "ok": false,
+      "repairs": 3,
+      "slot": "option_parsing",
+      "task": "artifacts/candidates/long-option-abbreviation",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/long-option-abbreviation"
+    }
+  ],
+  "run_id": "179b53b8-9feb-4e71-ab15-fd6b0f7ae386"
+}

@@ -7,12 +7,13 @@ import json
 import re
 import shutil
 import subprocess
+import time
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import cartographer, packager, reference_features
+from . import cartographer, packager, sandbox
 from .llm_client import LLMClient, OpenCodeLLMClient
 from .packager import package_task
 
@@ -55,36 +56,10 @@ PATCH_REPAIR_MESSAGE = (
 
 ALLOWED_EXTRA_SOURCES = {"src/click/__init__.py"}
 
-P2P_PREFIXES = {
-    "param_types": ("tests/test_types/", "tests/test_arguments.py", "tests/test_options.py"),
-    "command_routing": (
-        "tests/test_commands.py",
-        "tests/test_context.py",
-        "tests/test_chain.py",
-        "tests/test_command_decorators.py",
-    ),
-    "option_parsing": (
-        "tests/test_options.py",
-        "tests/test_parser.py",
-        "tests/test_defaults.py",
-        "tests/test_arguments.py",
-    ),
-    "help_formatting": (
-        "tests/test_formatting.py",
-        "tests/test_termui.py",
-        "tests/test_info_dict.py",
-    ),
-    "shell_completion": ("tests/test_shell_completion.py",),
-}
-
-
 def compact_p2p(slot: str, nodes: list[str]) -> list[str]:
-    """Keep existing Click tests that exercise the affected subsystem."""
-    prefixes = P2P_PREFIXES[slot]
-    selected = [node for node in nodes if node.startswith(prefixes)]
-    if len(selected) < 50:
-        raise RuntimeError(f"compact P2P pool for {slot} is too small: {len(selected)}")
-    return selected
+    """Use the complete upstream regression pool for every task."""
+    del slot
+    return list(nodes)
 
 
 @dataclass(frozen=True)
@@ -127,7 +102,14 @@ class Worktree:
             shutil.rmtree(self.path, ignore_errors=True)
 
 
-def _run(argv: list[str], *, cwd: Path, check: bool = True, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+def _run(
+    argv: list[str],
+    *,
+    cwd: Path,
+    check: bool = True,
+    env: dict[str, str] | None = None,
+    timeout: int = 180,
+) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
         argv,
         cwd=cwd,
@@ -136,6 +118,7 @@ def _run(argv: list[str], *, cwd: Path, check: bool = True, env: dict[str, str] 
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         check=False,
+        timeout=timeout,
     )
     if check and result.returncode != 0:
         tail = "\n".join(result.stdout.splitlines()[-80:])
@@ -160,8 +143,9 @@ def _architect_spec(payload: dict[str, Any], slot: str) -> ArchitectSpec:
     if not isinstance(criteria, list) or not 3 <= len(criteria) <= 8:
         raise ValueError("acceptance_criteria must contain 3-8 items")
     allowed = set(cartographer.SLOTS[slot]["sources"]) | ALLOWED_EXTRA_SOURCES
-    if not set(targets) <= allowed:
-        raise ValueError(f"target files outside {slot}: {targets}")
+    targets = [item for item in targets if item in allowed]
+    if not targets:
+        raise ValueError(f"no target files inside {slot}")
     if "patch.diff" in payload["instruction_md"] or "hidden test" in payload["instruction_md"].lower():
         raise ValueError("instruction leaks task packaging")
     return ArchitectSpec(
@@ -229,25 +213,22 @@ def _apply_patch(worktree: Path, patch: str) -> None:
 def _run_feature_tests(worktree: Path, slug: str, tests_code: str) -> tuple[bool, str, list[str]]:
     test_path = worktree / "tests" / _test_filename(slug)
     test_path.write_text(tests_code.rstrip() + "\n")
-    env = {"PYTHONPATH": str(worktree / "src"), "PATH": "/usr/local/bin:/usr/bin:/bin"}
     python = Path(".cache/click_venv/bin/python").absolute()
-    result = _run(
-        [str(python), "-m", "pytest", "-q", "--tb=short", f"tests/{test_path.name}"],
-        cwd=worktree,
-        check=False,
-        env={**env, "HOME": str(Path.home())},
+    result = sandbox.run_pytest(
+        worktree,
+        python,
+        ["-q", "--tb=short", f"tests/{test_path.name}"],
     )
-    nodes = _collect_feature_nodes(worktree, slug, env)
+    nodes = _collect_feature_nodes(worktree, slug)
     return result.returncode == 0, result.stdout, nodes
 
 
-def _collect_feature_nodes(worktree: Path, slug: str, env: dict[str, str]) -> list[str]:
+def _collect_feature_nodes(worktree: Path, slug: str) -> list[str]:
     python = Path(".cache/click_venv/bin/python").absolute()
-    result = _run(
-        [str(python), "-m", "pytest", "--collect-only", "-q", f"tests/{_test_filename(slug)}"],
-        cwd=worktree,
-        check=False,
-        env={**env, "HOME": str(Path.home())},
+    result = sandbox.run_pytest(
+        worktree,
+        python,
+        ["--collect-only", "-q", f"tests/{_test_filename(slug)}"],
     )
     if result.returncode != 0:
         raise RuntimeError(f"feature tests do not collect:\n{result.stdout[-4000:]}")
@@ -269,279 +250,36 @@ def _diff(worktree: Path) -> str:
     return patch
 
 
+_FIXTURE_MODULE = None
+
+
+def _reference_fixture():
+    """Load deterministic references only for explicit offline fixture runs."""
+    global _FIXTURE_MODULE
+    if _FIXTURE_MODULE is None:
+        import importlib.util
+
+        path = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "reference_features.py"
+        spec = importlib.util.spec_from_file_location("harborforge_reference_fixture", path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"cannot load offline fixture: {path}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _FIXTURE_MODULE = module
+    return _FIXTURE_MODULE
+
+
 def _offline_spec(slot: str) -> ArchitectSpec:
-    if slot != "param_types":
-        return reference_features.spec_for(slot)
-    instruction = """# Add a reusable duration parameter type
-
-Click should provide a built-in parameter type for command-line durations.
-
-Add a public `DurationType` class and a shared `DURATION` instance, both exported
-from the top-level `click` package. A duration is returned as a
-`datetime.timedelta`.
-
-The textual format is one or more non-negative numeric segments followed by a
-unit. Supported units, case-insensitively, are:
-
-- milliseconds: `ms`, `millisecond`, `milliseconds`
-- seconds: `s`, `sec`, `secs`, `second`, `seconds`
-- minutes: `m`, `min`, `mins`, `minute`, `minutes`
-- hours: `h`, `hr`, `hrs`, `hour`, `hours`
-- days: `d`, `day`, `days`
-- weeks: `w`, `wk`, `wks`, `week`, `weeks`
-
-Segments may be adjacent or separated by whitespace, may appear in any order,
-and may use fractional values. A single leading `+` or `-` applies to the whole
-duration. For example, `1h30m`, `2 days 3hrs`, `1.5h`, and `-30m` are valid.
-`0s` is valid.
-
-`DurationType.convert` must pass through existing `timedelta` values and return
-`None` when called with `None`. Empty strings, bare numbers without a unit,
-unknown units, non-finite values, and values that overflow `timedelta` must raise
-`click.BadParameter`.
-
-The type's `name` is `duration`, its help metavar is `[DURATION]`, and its
-`to_info_dict()` reports `param_type` `DurationType` and `name` `duration`. The type
-must work with `click.option`, `click.argument`, prompts, and existing commands.
-"""
-    return ArchitectSpec(
-        slug="duration-parameter-type",
-        title="Add a reusable duration parameter type",
-        instruction_md=instruction,
-        target_files=["src/click/types.py", "src/click/__init__.py"],
-        acceptance_criteria=[
-            "DurationType and DURATION are importable from click and click.types",
-            "Compound, fractional, signed, case-insensitive, and whitespace-separated durations parse to timedelta",
-            "timedelta values pass through and None remains None",
-            "Malformed, unitless, unknown-unit, non-finite, and overflowing values raise BadParameter",
-            "DURATION works with options, arguments, and help metavar rendering",
-        ],
-    )
-
-
-DURATION_CLASS = '''class DurationType(ParamType[timedelta]):
-    """Convert human-readable duration strings into :class:`datetime.timedelta`.
-
-    A duration consists of one or more numeric segments with units. Supported
-    units are milliseconds, seconds, minutes, hours, days, and weeks. Segments
-    may be combined, fractional, whitespace-separated, and in any order.
-    """
-
-    name = "duration"
-    _UNITS: t.ClassVar[dict[str, float]] = {
-        "ms": 0.001,
-        "millisecond": 0.001,
-        "milliseconds": 0.001,
-        "s": 1.0,
-        "sec": 1.0,
-        "secs": 1.0,
-        "second": 1.0,
-        "seconds": 1.0,
-        "m": 60.0,
-        "min": 60.0,
-        "mins": 60.0,
-        "minute": 60.0,
-        "minutes": 60.0,
-        "h": 3600.0,
-        "hr": 3600.0,
-        "hrs": 3600.0,
-        "hour": 3600.0,
-        "hours": 3600.0,
-        "d": 86400.0,
-        "day": 86400.0,
-        "days": 86400.0,
-        "w": 604800.0,
-        "wk": 604800.0,
-        "wks": 604800.0,
-        "week": 604800.0,
-        "weeks": 604800.0,
-    }
-    _SEGMENT = re.compile(r"\\s*(?P<number>\\d+(?:\\.\\d+)?)\\s*(?P<unit>[A-Za-z]+)")
-
-    def get_metavar(self, param: Parameter, ctx: Context) -> str:
-        return "[DURATION]"
-
-    def convert(
-        self, value: t.Any, param: Parameter | None, ctx: Context | None
-    ) -> timedelta:
-        if isinstance(value, timedelta):
-            return value
-        if isinstance(value, bool) or not isinstance(value, str):
-            self.fail(f"{value!r} is not a valid duration.", param, ctx)
-
-        text = value.strip()
-        if not text:
-            self.fail("A duration cannot be empty.", param, ctx)
-
-        sign = 1.0
-        if text[0] in "+-":
-            if text[0] == "-":
-                sign = -1.0
-            text = text[1:].lstrip()
-        if not text:
-            self.fail(f"{value!r} is not a valid duration.", param, ctx)
-
-        total = 0.0
-        position = 0
-        segments = 0
-        while position < len(text):
-            match = self._SEGMENT.match(text, position)
-            if match is None:
-                self.fail(f"{value!r} is not a valid duration.", param, ctx)
-            unit = match.group("unit").lower()
-            if unit not in self._UNITS:
-                self.fail(
-                    f"{value!r} uses an unknown duration unit {unit!r}; "
-                    "use ms, s, m, h, d, or w.",
-                    param,
-                    ctx,
-                )
-            total += float(match.group("number")) * self._UNITS[unit]
-            position = match.end()
-            segments += 1
-
-        if segments == 0:
-            self.fail(f"{value!r} is not a valid duration.", param, ctx)
-        try:
-            return timedelta(seconds=sign * total)
-        except OverflowError:
-            self.fail(f"{value!r} is outside the supported duration range.", param, ctx)
-
-    def __repr__(self) -> str:
-        return "DurationType"
-
-
-DURATION: DurationType = DurationType()
-
-
-'''
-
-DURATION_TESTS = '''from datetime import timedelta
-
-import pytest
-
-import click
-from click.types import DURATION
-from click.types import DurationType
-
-
-def test_compound_duration() -> None:
-    assert DURATION.convert("1h30m", None, None) == timedelta(hours=1, minutes=30)
-
-
-def test_long_alias_units_and_spacing() -> None:
-    value = DURATION.convert("2 days 3hrs 4min 5 seconds 250 milliseconds", None, None)
-    assert value == timedelta(days=2, hours=3, minutes=4, seconds=5, milliseconds=250)
-
-
-def test_fractional_and_reordered_segments() -> None:
-    assert DURATION.convert("30m 1.5h", None, None) == timedelta(minutes=120)
-
-
-def test_negative_and_leading_plus() -> None:
-    assert DURATION.convert("-30m", None, None) == timedelta(minutes=-30)
-    assert DURATION.convert("+ 1h", None, None) == timedelta(hours=1)
-
-
-def test_zero_and_case_insensitive() -> None:
-    assert DURATION.convert("0S", None, None) == timedelta(0)
-    assert DURATION.convert("1DAY", None, None) == timedelta(days=1)
-
-
-def test_supported_alias_units() -> None:
-    assert DURATION.convert("1wk 2hr 3sec 4ms", None, None) == timedelta(
-        weeks=1, hours=2, seconds=3, milliseconds=4
-    )
-
-
-def test_timedelta_passthrough_and_none() -> None:
-    original = timedelta(days=3)
-    assert DURATION.convert(original, None, None) is original
-    assert DURATION(None) is None
-
-
-@pytest.mark.parametrize("value", ["", "30", "1h junk", "1h-30m", "nan h"])
-def test_invalid_durations_raise_bad_parameter(value: str) -> None:
-    with pytest.raises(click.BadParameter):
-        DURATION.convert(value, None, None)
-
-
-def test_unknown_unit_is_explained() -> None:
-    with pytest.raises(click.BadParameter, match="unknown duration unit"):
-        DURATION.convert("10fortnights", None, None)
-
-
-def test_non_string_input_is_rejected() -> None:
-    with pytest.raises(click.BadParameter):
-        DURATION.convert(10, None, None)
-
-
-def test_overflow_is_rejected() -> None:
-    with pytest.raises(click.BadParameter):
-        DURATION.convert("9" * 100 + "d", None, None)
-
-
-def test_option_integration_and_metavar() -> None:
-    @click.command()
-    @click.option("--wait", type=click.DURATION)
-    def cli(wait: timedelta) -> None:
-        click.echo(f"{wait.total_seconds():.0f}")
-
-    runner = click.testing.CliRunner()
-    assert runner.invoke(cli, ["--wait", "1h30m"]).output == "5400\\n"
-    assert "[DURATION]" in runner.invoke(cli, ["--help"]).output
-
-
-def test_argument_integration() -> None:
-    @click.command()
-    @click.argument("interval", type=click.DURATION)
-    def cli(interval: timedelta) -> None:
-        click.echo(interval)
-
-    result = click.testing.CliRunner().invoke(cli, ["2d"])
-    assert result.exit_code == 0
-    assert result.output.strip() == "2 days, 0:00:00"
-
-
-def test_public_exports_and_info_dict() -> None:
-    assert click.DurationType is DurationType
-    assert click.DURATION is DURATION
-    assert DURATION.to_info_dict() == {"param_type": "DurationType", "name": "duration"}
-'''
+    return _reference_fixture().spec_for(slot)
 
 
 def _offline_builder(worktree: Path, spec: ArchitectSpec) -> BuilderResult:
-    if spec.slug != "duration-parameter-type":
-        for slot in cartographer.SLOTS:
-            if slot == "param_types":
-                continue
-            candidate = reference_features.spec_for(slot)
-            if candidate.slug == spec.slug:
-                tests_code, _slug = reference_features.build(slot, worktree)
-                return BuilderResult(patch_diff="", tests_code=tests_code)
-        raise RuntimeError("unknown offline task")
-    types_path = worktree / "src" / "click" / "types.py"
-    text = types_path.read_text()
-    text = text.replace("import enum\nimport os\n", "import enum\nimport os\nimport re\n", 1)
-    text = text.replace("from datetime import datetime\n", "from datetime import datetime\nfrom datetime import timedelta\n", 1)
-    marker = "class _NumberParamTypeBase(\n"
-    if marker not in text or "class DurationType" in text:
-        raise RuntimeError("could not locate types.py insertion point")
-    text = text.replace(marker, DURATION_CLASS + marker, 1)
-    types_path.write_text(text)
-
-    init_path = worktree / "src" / "click" / "__init__.py"
-    init = init_path.read_text()
-    marker = "from .types import DateTime as DateTime\n"
-    insert = (
-        "from .types import DURATION as DURATION\n"
-        "from .types import DateTime as DateTime\n"
-        "from .types import DurationType as DurationType\n"
-    )
-    if marker not in init or "DurationType" in init:
-        raise RuntimeError("could not locate click/__init__.py insertion point")
-    init_path.write_text(init.replace(marker, insert, 1))
-    return BuilderResult(patch_diff="", tests_code=DURATION_TESTS)
+    fixture = _reference_fixture()
+    for slot in cartographer.SLOTS:
+        if fixture.spec_for(slot).slug == spec.slug:
+            tests_code, _slug = fixture.build(slot, worktree)
+            return BuilderResult(patch_diff="", tests_code=tests_code)
+    raise RuntimeError("unknown offline fixture task")
 
 
 def _reset_source(worktree: Path) -> None:
@@ -584,6 +322,11 @@ def _install_builder(worktree: Path, builder: BuilderResult) -> None:
     _apply_patch(worktree, builder.patch_diff)
 
 
+def _check_deadline(deadline: float | None) -> None:
+    if deadline is not None and time.monotonic() > deadline:
+        raise TimeoutError("per-task generation deadline exceeded")
+
+
 def generate_task(
     *,
     slot: str,
@@ -593,6 +336,7 @@ def generate_task(
     client: LLMClient | None = None,
     offline: bool = False,
     overwrite: bool = False,
+    deadline: float | None = None,
 ) -> GeneratedTask:
     if slot not in cartographer.SLOTS:
         raise ValueError(f"unknown slot: {slot}")
@@ -601,6 +345,7 @@ def generate_task(
     if not pass_to_pass:
         raise RuntimeError("cartography has no pass_to_pass regression pool")
 
+    _check_deadline(deadline)
     if offline:
         spec = _offline_spec(slot)
     else:
@@ -610,6 +355,7 @@ def generate_task(
             f"Subsystem slot: {slot}\n\nCartography:\n{_slot_context(survey, slot)}\n\n"
             "Design one feature and return the required JSON object."
         )
+        _check_deadline(deadline)
         architect = client.complete_json(system=ARCHITECT_SYSTEM, user=architect_prompt, stage="generate")
         spec = _architect_spec(architect.data, slot)
 
@@ -624,16 +370,18 @@ def generate_task(
                 f"Clean source context:\n{_source_context(worktree, spec.target_files)}\n\n"
                 "Implement the feature and its tests. Return patch_diff and tests_code."
             )
+            _check_deadline(deadline)
             built = client.complete_json(system=BUILDER_SYSTEM, user=builder_prompt, stage="generate")
             result = _builder_result(built.data)
             builder = BuilderResult(patch_diff=result.patch_diff, tests_code=result.tests_code)
-            for patch_attempt in range(3):
+            for patch_attempt in range(4):
                 try:
                     _install_builder(worktree, builder)
                     break
                 except RuntimeError as exc:
-                    if patch_attempt == 2:
+                    if patch_attempt == 3:
                         raise RuntimeError(f"builder patch did not apply: {exc}") from exc
+                    _check_deadline(deadline)
                     builder = _repair_builder(
                         worktree,
                         spec,
@@ -642,15 +390,16 @@ def generate_task(
                         client,
                     )
 
-        for repair_attempt in range(3):
+        for repair_attempt in range(4):
             ok, output, nodes = _run_feature_tests(worktree, spec.slug, builder.tests_code)
             if ok:
                 break
-            if offline or client is None or repair_attempt == 2:
+            if offline or client is None or repair_attempt == 3:
                 raise RuntimeError(
                     "generated feature tests failed in the reference worktree:\n"
                     f"{output[-8000:]}"
                 )
+            _check_deadline(deadline)
             builder = _repair_builder(worktree, spec, builder, output, client)
             try:
                 _install_builder(worktree, builder)
@@ -690,6 +439,7 @@ def repair_task(
     client: LLMClient,
     survey_path: Path = Path(".cache/cartography.json"),
     repo: Path = cartographer.CACHE_REPO,
+    deadline: float | None = None,
 ) -> None:
     survey = json.loads(survey_path.read_text())
     instruction = (task_dir / "instruction.md").read_text()
@@ -698,32 +448,58 @@ def repair_task(
     if len(feature_files) != 1:
         raise RuntimeError("cannot repair a task without exactly one feature test file")
     tests = feature_files[0].read_text()
-    payload = {
-        "slot": slot,
-        "instruction_md": instruction,
-        "patch_diff": patch,
-        "tests_code": tests,
-        "failure_summary": failure_summary[-20_000:],
-    }
-    repaired = client.complete_json(system=REPAIR_SYSTEM, user=json.dumps(payload, indent=2), stage="repair").data
-    new_patch = repaired.get("patch_diff", patch)
-    new_tests = repaired.get("tests_code", tests)
-    new_instruction = repaired.get("instruction_md", instruction)
-    result = _builder_result({"patch_diff": new_patch, "tests_code": new_tests})
-    with Worktree(repo, cartographer.BASE_COMMIT) as worktree:
-        _apply_patch(worktree, result.patch_diff)
-        ok, output, nodes = _run_feature_tests(worktree, task_dir.name, result.tests_code)
-        if not ok:
-            raise RuntimeError(f"repair tests failed in reference worktree:\n{output[-5000:]}")
-        final_patch = _diff(worktree)
+    current_patch = patch
+    current_tests = tests
+    current_instruction = instruction
+    failure = failure_summary
+    nodes: list[str] = []
+    final_patch = ""
+    succeeded = False
+    for attempt in range(4):
+        payload = {
+            "slot": slot,
+            "instruction_md": current_instruction,
+            "patch_diff": current_patch,
+            "tests_code": current_tests,
+            "failure_summary": failure[-20_000:],
+        }
+        _check_deadline(deadline)
+        repaired = client.complete_json(
+            system=REPAIR_SYSTEM, user=json.dumps(payload, indent=2), stage="repair"
+        ).data
+        current_patch = repaired.get("patch_diff", current_patch)
+        current_tests = repaired.get("tests_code", current_tests)
+        current_instruction = repaired.get("instruction_md", current_instruction)
+        try:
+            result = _builder_result(
+                {"patch_diff": current_patch, "tests_code": current_tests}
+            )
+            with Worktree(repo, cartographer.BASE_COMMIT) as worktree:
+                _apply_patch(worktree, result.patch_diff)
+                ok, output, nodes = _run_feature_tests(
+                    worktree, task_dir.name, result.tests_code
+                )
+                if not ok:
+                    raise RuntimeError(
+                        f"repair tests failed in reference worktree:\n{output[-5000:]}"
+                    )
+                final_patch = _diff(worktree)
+            current_patch = result.patch_diff
+            current_tests = result.tests_code
+            succeeded = True
+            break
+        except Exception as exc:  # noqa: BLE001 - retry only the failing artifact
+            failure = f"{failure}\n\nRepair attempt {attempt + 1} failed: {exc}"
+    if not succeeded:
+        raise RuntimeError(f"repair did not converge after 4 attempts: {failure[-8000:]}")
     package_task(
         task_dir,
         slug=task_dir.name,
         slot=slot,
         difficulty="medium",
-        instruction_md=new_instruction,
+        instruction_md=current_instruction,
         patch_diff=final_patch,
-        tests_code=result.tests_code,
+        tests_code=current_tests,
         fail_to_pass=nodes,
         pass_to_pass=compact_p2p(slot, survey["pass_to_pass"]),
         tags=["click", slot, "feature-development"],

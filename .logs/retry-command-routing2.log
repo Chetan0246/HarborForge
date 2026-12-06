@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "results": [
+    {
+      "attempts": [],
+      "baseline": null,
+      "failure_summary": "static validation: solution patch does not apply cleanly: command failed (128): git apply --check /tmp/harborforge-951e34f5d2124219aafa271984c7d098.diff\nerror: corrupt patch at /tmp/harborforge-951e34f5d2124219aafa271984c7d098.diff:28",
+      "mutants": [],
+      "ok": false,
+      "repairs": 2,
+      "slot": "command_routing",
+      "task": "artifacts/candidates/commandcollection-command-source",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/commandcollection-command-source"
+    }
+  ],
+  "run_id": "2463efb4-3a39-4b08-9e93-046dce5ee277"
+}

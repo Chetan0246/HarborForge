@@ -1,0 +1,69 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9a6dc3f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1722,6 +1722,8 @@ class Group(Command):
+     # Literal[type] isn't valid, so use Type[type]
+ 
+     commands: cabc.MutableMapping[str, Command]
++    #: Alternative names for subcommands, mapping alias to command name.
++    aliases: dict[str, str]
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
+@@ -1749,6 +1751,7 @@ class Group(Command):
+ 
+         #: The registered subcommands by their exported names.
+         self.commands = commands
++        self.aliases = {}
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1810,6 +1813,30 @@ class Group(Command):
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 
++    def add_alias(self, alias: str, command_name: str) -> None:
++        """Register ``alias`` as another name for the command registered
++        under ``command_name`` on this group.
++        """
++        if not isinstance(alias, str) or not isinstance(command_name, str):
++            raise TypeError("'alias' and 'command_name' must be strings.")
++
++        if not alias or any(char.isspace() for char in alias):
++            raise ValueError("An alias must be non-empty and contain no whitespace.")
++
++        if alias.startswith("-"):
++            raise ValueError("An alias cannot start with '-'.")
++
++        if command_name not in self.commands:
++            raise ValueError(f"Unknown command {command_name!r}.")
++
++        if alias in self.commands:
++            raise ValueError(f"{alias!r} is already a command name.")
++
++        if alias in self.aliases:
++            raise ValueError(f"{alias!r} is already registered as an alias.")
++
++        self.aliases[alias] = command_name
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+@@ -1960,7 +1987,15 @@ class Group(Command):
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        command = self.commands.get(cmd_name)
++
++        if command is None:
++            alias_target = self.aliases.get(cmd_name)
++
++            if alias_target is not None:
++                command = self.commands.get(alias_target)
++
++        return command
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""

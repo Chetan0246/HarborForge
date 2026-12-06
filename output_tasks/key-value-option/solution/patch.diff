@@ -1,0 +1,70 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..e9e98ec 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -21,6 +21,7 @@ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+ from .decorators import help_option as help_option
++from .decorators import key_value_option as key_value_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..9430173 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -11,7 +11,9 @@ from .core import Context
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
++from .exceptions import BadParameter
+ from .globals import get_current_context
++from .types import STRING
+ from .utils import echo
+ 
+ if t.TYPE_CHECKING:
+@@ -377,6 +379,43 @@ def option(
+     return decorator
+ 
+ 
++def key_value_option(*param_decls: str, **attrs: t.Any) -> t.Callable[[FC], FC]:
++    """Attach a repeatable ``KEY=VALUE`` option.
++
++    The callback receives a dict of the parsed pairs. Values containing
++    ``=`` are kept intact, and the last value for a key wins.
++
++    :param param_decls: One or more option names.
++    :param attrs: Extra arguments passed to :func:`option`.
++    """
++    if not param_decls:
++        raise TypeError('key_value_option requires at least one option declaration.')
++
++    for name in ('multiple', 'callback', 'type', 'default'):
++        if name in attrs:
++            raise TypeError(f'key_value_option manages the {name!r} argument.')
++
++    def parse(
++        ctx: Context, param: Parameter, value: tuple[str, ...]
++    ) -> dict[str, str]:
++        result = {}
++
++        for item in value:
++            key, sep, val = item.partition('=')
++
++            if not sep or not key:
++                raise BadParameter(
++                    f'{item!r} is not in KEY=VALUE format.', ctx=ctx, param=param
++                )
++
++            result[key] = val
++
++        return result
++
++    attrs.update(multiple=True, type=STRING, default=(), callback=parse)
++    return option(*param_decls, **attrs)
++
++
+ def confirmation_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """Add a ``--yes`` option which shows a prompt before continuing if
+     not passed. If the prompt is declined, the program will exit.

@@ -1,0 +1,360 @@
+{
+  "ok": false,
+  "results": [
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-param-type",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/nop/2026-12-05__23-45-12",
+          "kind": "nop",
+          "log_path": ".logs/harbor-duration-param-type-nop-8d5dec34.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-param-type",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-param-type/repair-0/oracle/2026-12-05__23-45-12",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-duration-param-type-oracle-3772a332.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "baseline": {
+        "error": null,
+        "failed": 0,
+        "finished_at": "2026-12-05T18:15:49.244069+00:00",
+        "log_path": ".logs/baseline-duration-param-type-736e04d2c9.log",
+        "passed": 2434,
+        "returncode": 0,
+        "skipped": 25,
+        "started_at": "2026-12-05T18:15:43.157917+00:00",
+        "status": "completed",
+        "total": 2459,
+        "xfailed": 1
+      },
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-36a27f96.log",
+          "name": "mutant-1-compare",
+          "reward": 0.7037
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-boolop-mutant-2-boolop-062f7a7e.log",
+          "name": "mutant-2-boolop",
+          "reward": 0.6296
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-branch-mutant-3-branch-f89b307c.log",
+          "name": "mutant-3-branch",
+          "reward": 0.0741
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "param_types",
+      "task": "output_tasks/duration-param-type",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-param-type"
+    },
+    {
+      "errors": [
+        "opencode-go/deepseek-v4.1-flash: [Errno 7] Argument list too long: 'opencode'",
+        "opencode-go/glm-5.3: target files outside command_routing: ['src/click/core.py', 'tests/test_commands.py']"
+      ],
+      "ok": false,
+      "slot": "command_routing"
+    },
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/add-verbose-option-decorator",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-0/nop/2026-12-06__00-18-01",
+          "kind": "nop",
+          "log_path": ".logs/harbor-add-verbose-option-decorator-nop-873271cc.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/add-verbose-option-decorator",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-0/oracle/2026-12-06__00-18-01",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-add-verbose-option-decorator-oracle-191a537c.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/add-verbose-option-decorator",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-1/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-1/nop/2026-12-06__00-25-00",
+          "kind": "nop",
+          "log_path": ".logs/harbor-add-verbose-option-decorator-nop-fb287722.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/add-verbose-option-decorator",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-1/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/add-verbose-option-decorator/repair-1/oracle/2026-12-06__00-25-00",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-add-verbose-option-decorator-oracle-7067fc66.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "baseline": null,
+      "failure_summary": "mutation kill rate below 100%: [{\"error\": null, \"exit_code\": 0, \"killed\": true, \"log_path\": \".logs/harbor-mutant-1-branch-mutant-1-branch-4b4993fd.log\", \"name\": \"mutant-1-branch\", \"reward\": 0.0}, {\"error\": null, \"exit_code\": 0, \"killed\": true, \"log_path\": \".logs/harbor-mutant-2-return-mutant-2-return-fc8fccc5.log\", \"name\": \"mutant-2-return\", \"reward\": 0.0}, {\"error\": null, \"exit_code\": 0, \"killed\": false, \"log_path\": \".logs/harbor-mutant-3-constant-mutant-3-constant-6158d240.log\", \"name\": \"mutant-3-constant\", \"reward\": 1.0}] | repair failed: repair tests failed in reference worktree:\nF..............                                                          [100%]\n=================================== FAILURES ===================================\n________________________ test_verbose_option_is_public _________________________\ntests/test_feature_add_verbose_option_decorator.py:14: in test_verbose_option_is_public\n    assert click.verbose_option.__doc__ == (\nE   AssertionError: assert 'Add a ``-v``...ded:: 8.5.0\\n' == 'Add a ``-v``...ded:: 8.5.0\\n'\nE     \nE     Skipping 57 identical leading characters in diff, use -v to show\nE        times it\nE     -     was passed, so the user can increase verbosity.\nE     ? ----\nE     + was passed, so the user can increase verbosity.\nE       ...\nE     \nE     ...Full output truncated, use '-vv' to show\n=========================== short test summary info ============================\nFAILED tests/test_feature_add_verbose_option_decorator.py::test_verbose_option_is_public\n1 failed, 14 passed in 0.06s\n",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-branch-mutant-1-branch-4b4993fd.log",
+          "name": "mutant-1-branch",
+          "reward": 0.0
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-return-mutant-2-return-fc8fccc5.log",
+          "name": "mutant-2-return",
+          "reward": 0.0
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": false,
+          "log_path": ".logs/harbor-mutant-3-constant-mutant-3-constant-6158d240.log",
+          "name": "mutant-3-constant",
+          "reward": 1.0
+        }
+      ],
+      "ok": false,
+      "repairs": 1,
+      "slot": "option_parsing",
+      "task": "artifacts/candidates/add-verbose-option-decorator",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/add-verbose-option-decorator"
+    },
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/helpformatter-bullet-list",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0/nop/2026-12-06__00-35-31",
+          "kind": "nop",
+          "log_path": ".logs/harbor-helpformatter-bullet-list-nop-ab81f861.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/helpformatter-bullet-list",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/helpformatter-bullet-list/repair-0/oracle/2026-12-06__00-35-31",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-helpformatter-bullet-list-oracle-9782da7b.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "baseline": {
+        "error": null,
+        "failed": 0,
+        "finished_at": "2026-12-05T19:06:04.742853+00:00",
+        "log_path": ".logs/baseline-helpformatter-bullet-list-712a64e216.log",
+        "passed": 2434,
+        "returncode": 0,
+        "skipped": 25,
+        "started_at": "2026-12-05T19:05:59.548917+00:00",
+        "status": "completed",
+        "total": 2459,
+        "xfailed": 1
+      },
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-1f9e9b08.log",
+          "name": "mutant-1-compare",
+          "reward": 0.1667
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-6643a767.log",
+          "name": "mutant-2-compare",
+          "reward": 0.1667
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-boolop-mutant-3-boolop-201ca87d.log",
+          "name": "mutant-3-boolop",
+          "reward": 0.75
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "help_formatting",
+      "task": "output_tasks/helpformatter-bullet-list",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/helpformatter-bullet-list"
+    },
+    {
+      "attempts": [],
+      "baseline": null,
+      "failure_summary": "mutator: only found 2 AST mutation candidates, need 3",
+      "mutants": [],
+      "ok": false,
+      "repairs": 2,
+      "slot": "shell_completion",
+      "task": "artifacts/candidates/list-completion-shells",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/list-completion-shells"
+    }
+  ],
+  "run_id": "3ff56c8f-6157-4d3b-9263-807191560536"
+}

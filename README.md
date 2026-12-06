@@ -17,25 +17,25 @@ tested commit and ships a standalone offline environment.
 | Role | Declared tool/model |
 |---|---|
 | Factory authoring / orchestration | **OpenCode** with **DeepSeek V4.1 Flash 1017** |
-| Generation provider | **OpenCode Go API**, model `opencode-go/deepseek-v4.1-flash` |
+| Generation provider | **OpenCode Go API**, primary `opencode-go/deepseek-v4.1-flash`, fallback `opencode-go/glm-5.3` |
 | Harbor-compatible agent interface | **Pi** (Harbor agent; validation runs use Harbor `nop` and `oracle`) |
 | Task execution contract | **Harbor v0.25.x**, local Docker |
 | Alternate live LLM provider | Any OpenAI-compatible endpoint through `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `HARBORFORGE_MODEL` |
-| Reproducible fallback | HarborForge deterministic reference builders for all five subsystems |
+| CI-only fallback | `tests/fixtures/reference_features.py`, enabled only by `--offline-fixture` |
 
 HarborForge selects the authenticated OpenCode API when
 `HARBORFORGE_MODEL` starts with `opencode-go/`, or when
 `HARBORFORGE_PROVIDER=opencode` is set. The OpenCode transport invokes the
 system’s authenticated v2 API through `opencode run --format json`, parses the
-streamed events, and applies builder-level repair when generated tests or
-patches fail. The OpenAI-compatible HTTP transport remains available for other
-providers.
+streamed events, sends prompts over stdin, and repairs failing tests and patches
+inside an isolated worktree. The OpenAI-compatible HTTP transport remains
+available for other providers.
 
-The checked-in five-task matrix uses the deterministic reference builders so it
-can be reproduced in minutes without a model. A live OpenCode API smoke task was
-generated and tested successfully with `opencode-go/deepseek-v4.1-flash`; the
-full five-task live run was stopped after its first task because model latency
-made the requested compact runtime impossible.
+The checked-in five-task matrix was generated live through the OpenCode API.
+The recorded run made **39 model calls**, used **606,001 prompt tokens**,
+**42,831 completion tokens**, **1,257,942 total tokens**, **6,096,999 ms total
+latency**, and **$0.00** recorded provider cost. The deterministic fixtures are
+kept only for CI packager/validator smoke tests.
 
 ## Setup
 
@@ -45,10 +45,14 @@ cd harborforge
 python3.12 -m venv .venv
 . .venv/bin/activate
 pip install -e .
-# Needed once by the deterministic offline Docker environment:
+# Needed once by the self-contained task environments:
 pip download --only-binary=:all: --dest .cache/wheelhouse \
   pytest setuptools wheel flit_core
 ```
+
+Live generation also requires the authenticated `opencode` CLI. Set
+`HARBORFORGE_PROVIDER=openai` with `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and
+`HARBORFORGE_MODEL` to use the HTTP transport instead.
 
 The bootstrap also needs the pinned Click checkout and the baseline node pool.
 `scripts/reproduce.sh` creates both automatically with
@@ -59,6 +63,12 @@ The bootstrap also needs the pinned Click checkout and the baseline node pool.
 
 ```bash
 BASE_PYTHON=python3.12 ./scripts/reproduce.sh
+```
+
+For CI without a model endpoint:
+
+```bash
+OFFLINE_FIXTURE=1 BASE_PYTHON=python3.12 ./scripts/reproduce.sh
 ```
 
 The script performs the complete pipeline:
@@ -85,15 +95,16 @@ python scripts/audit_tasks.py
 
 | Subsystem | Task |
 |---|---|
-| `param_types` | `duration-parameter-type` |
-| `command_routing` | `case-insensitive-command-routing` |
-| `option_parsing` | `mutually-exclusive-option-groups` |
-| `help_formatting` | `plain-text-table-formatting` |
-| `shell_completion` | `ranked-shell-completions` |
+| `param_types` | `duration-param-type` |
+| `command_routing` | `group-subcommand-aliases` |
+| `option_parsing` | `key-value-option` |
+| `help_formatting` | `helpformatter-bullet-list` |
+| `shell_completion` | `completion-class-registry-snapshot` |
 
 All five have `nop = 0.0`, `oracle = 1.0`, and `3/3` AST mutants killed in real
-Harbor/Docker validation. The compact suite generates, packages, and validates
-all five in **171 seconds** (about 34 seconds per task). See
+Harbor/Docker validation. Every oracle patch also passed the full upstream
+baseline: **2,434 passed, 24 skipped, 1 xfailed**, with **2,459 total nodes**.
+All tasks carry the full 2,459-node `pass_to_pass` suite. See
 [`docs/VALIDATION.md`](docs/VALIDATION.md) and [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ## Task layout

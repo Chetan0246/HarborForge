@@ -1,0 +1,28 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..0b79123 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -595,6 +595,23 @@ def get_completion_class(shell: str) -> type[ShellComplete] | None:
+     return _available_shells.get(shell)
+ 
+ 
++def get_completion_classes() -> dict[str, type[ShellComplete]]:
++    """Get a snapshot of the registered shell completion classes.
++
++    Returns a new dict mapping registered shell names to their
++    :class:`ShellComplete` subclasses. Modifying the returned dict does
++    not affect the registry.
++
++    .. versionadded:: 8.5.0
++    """
++    classes: dict[str, type[ShellComplete]] = {}
++    for shell, cls in _available_shells.items():
++        if cls is not None:
++            if isinstance(cls, type):
++                classes[shell] = cls
++    return classes
++
++
+ def split_arg_string(string: str) -> list[str]:
+     """Split an argument string as with :func:`shlex.split`, but don't
+     fail if the string is incomplete. Ignores a missing closing quote or

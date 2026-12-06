@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "results": [
+    {
+      "errors": [
+        "opencode-go/deepseek-v4.1-flash: [Errno 7] Argument list too long: 'opencode'",
+        "opencode-go/glm-5.3: target files outside command_routing: ['src/click/core.py', 'tests/test_commands.py']"
+      ],
+      "ok": false,
+      "slot": "command_routing"
+    }
+  ],
+  "run_id": "9a4caada-f033-429d-a544-e05e110dafe2"
+}

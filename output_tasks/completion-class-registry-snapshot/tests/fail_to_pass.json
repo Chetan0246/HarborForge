@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_completion_class_registry_snapshot.py::test_builtin_completion_classes_are_present",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_each_call_returns_a_new_snapshot",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_register_with_explicit_name",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_register_uses_class_name_by_default",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_reregistering_name_replaces_existing_class",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_mutating_snapshot_does_not_affect_registry",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_snapshot_is_a_point_in_time_copy",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_call_has_no_side_effects_on_lookups",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_takes_no_arguments",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_registering_builtin_name_overrides_it",
+  "tests/test_feature_completion_class_registry_snapshot.py::test_values_are_shell_complete_subclasses"
+]

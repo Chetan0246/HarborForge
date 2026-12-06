@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "attempts": [
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+            "-a",
+            "nop",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": false,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/nop/2026-12-05__23-39-48",
+          "kind": "nop",
+          "log_path": ".logs/harbor-duration-parameter-type-nop-cf2f7f62.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 0.0
+        },
+        {
+          "argv": [
+            "harbor",
+            "run",
+            "-p",
+            "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type",
+            "-a",
+            "oracle",
+            "-k",
+            "1",
+            "-o",
+            "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle",
+            "--no-delete",
+            "-y"
+          ],
+          "error": null,
+          "exit_code": 0,
+          "f2p_collection_ok": true,
+          "job_dir": "/home/chetan/harborforge/artifacts/validation/duration-parameter-type/repair-0/oracle/2026-12-05__23-39-48",
+          "kind": "oracle",
+          "log_path": ".logs/harbor-duration-parameter-type-oracle-9bb571b6.log",
+          "ok": true,
+          "p2p_ok": true,
+          "reward": 1.0
+        }
+      ],
+      "baseline": {
+        "error": null,
+        "failed": 0,
+        "finished_at": "2026-12-05T18:10:25.144543+00:00",
+        "log_path": ".logs/baseline-duration-parameter-type-c4b92bb331.log",
+        "passed": 2434,
+        "returncode": 0,
+        "skipped": 25,
+        "started_at": "2026-12-05T18:10:18.892332+00:00",
+        "status": "completed",
+        "total": 2459,
+        "xfailed": 1
+      },
+      "failure_summary": "",
+      "mutants": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-1-compare-mutant-1-compare-9efee181.log",
+          "name": "mutant-1-compare",
+          "reward": 0.5556
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-2-compare-mutant-2-compare-913727b9.log",
+          "name": "mutant-2-compare",
+          "reward": 0.9444
+        },
+        {
+          "error": null,
+          "exit_code": 0,
+          "killed": true,
+          "log_path": ".logs/harbor-mutant-3-compare-mutant-3-compare-48bc7a01.log",
+          "name": "mutant-3-compare",
+          "reward": 0.5
+        }
+      ],
+      "ok": true,
+      "repairs": 0,
+      "slot": "param_types",
+      "task": "output_tasks/duration-parameter-type",
+      "task_dir": "/home/chetan/harborforge/artifacts/candidates/duration-parameter-type"
+    }
+  ],
+  "run_id": "aea70668-9f00-4464-bacd-2b229f55cff8"
+}
