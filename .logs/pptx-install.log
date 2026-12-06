@@ -1,0 +1,17 @@
+Collecting python-pptx
+  Downloading python_pptx-1.0.2-py3-none-any.whl.metadata (2.5 kB)
+Collecting Pillow>=3.3.2 (from python-pptx)
+  Using cached pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting XlsxWriter>=0.5.7 (from python-pptx)
+  Downloading xlsxwriter-3.3.5-py3-none-any.whl.metadata (3.2 kB)
+Collecting lxml>=3.1.0 (from python-pptx)
+  Downloading lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Requirement already satisfied: typing-extensions>=4.9.0 in ./.venv/lib64/python3.14/site-packages (from python-pptx) (4.16.0)
+Downloading python_pptx-1.0.2-py3-none-any.whl (472 kB)
+Downloading lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 609.1 kB/s  0:00:08
+Using cached pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Downloading xlsxwriter-3.3.5-py3-none-any.whl (192 kB)
+Installing collected packages: XlsxWriter, Pillow, lxml, python-pptx
+
+Successfully installed Pillow-13.0.0 XlsxWriter-3.3.5 lxml-6.2.1 python-pptx-1.0.2

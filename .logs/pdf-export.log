@@ -1,0 +1,1 @@
+convert /home/chetan/harborforge/docs/HarborForge_10_Slides.pptx as a Impress document -> /home/chetan/harborforge/docs/HarborForge_10_Slides.pdf using filter : impress_pdf_Export

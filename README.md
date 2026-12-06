@@ -107,6 +107,12 @@ baseline: **2,434 passed, 24 skipped, 1 xfailed**, with **2,459 total nodes**.
 All tasks carry the full 2,459-node `pass_to_pass` suite. See
 [`docs/VALIDATION.md`](docs/VALIDATION.md) and [`docs/AUDIT.md`](docs/AUDIT.md).
 
+## Presentation
+
+- [HarborForge 10-slide deck](docs/HarborForge_10_Slides.pptx)
+- [Exported PDF, 10 pages, 322 KB](docs/HarborForge_10_Slides.pdf)
+- Rebuild with `python scripts/build_deck.py` and LibreOffice.
+
 ## Task layout
 
 ```text
