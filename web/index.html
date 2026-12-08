@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HarborForge Live: coding-benchmark task factory</title>
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#0f1522;--line:#1f2a3d;--txt:#e6ebf5;--mut:#8a97ad;--acc:#4cc9f0;--ok:#3ddc97;--bad:#ff6b6b;--warn:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+h1{font-size:34px;margin:0;letter-spacing:-.5px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:720px;margin:6px 0 0}
+.links a{display:inline-block;margin:4px 0 4px 8px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--txt);background:var(--panel)}
+.links a:hover{border-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:26px}.stat small{color:var(--mut)}
+h2{font-size:20px;margin:34px 0 12px}
+.pipe{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.step{flex:1 1 150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--mut)}
+.step b{color:var(--txt);display:block;font-size:14px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.tasks{display:flex;flex-direction:column;gap:8px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.task:hover{border-color:#2d3d58}.task.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.task .t{font-weight:600}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#1b2840;color:#9fc6ff;margin-right:6px}
+.meta{color:var(--mut);font-size:12px;margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);cursor:pointer;font-size:13px}
+.tab.on{color:var(--txt);border-color:var(--acc)}
+.pane{max-height:430px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.pane pre{margin:0;white-space:pre;font-size:12.5px}
+.pane.md{white-space:normal}.pane.md code{background:#1b2333;padding:1px 5px;border-radius:5px}
+.add{color:var(--ok)}.del{color:var(--bad)}.hunk{color:#b48cff}
+.runbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1a2335;color:var(--txt);padding:9px 14px}
+button.pri{background:var(--acc);color:#04202b;border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+textarea{width:100%;min-height:140px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px ui-monospace,Menlo,monospace}
+.console{height:230px;overflow:auto;background:#05080d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12.5px ui-monospace,Menlo,monospace;color:#b9c4d6;white-space:pre-wrap}
+.result{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:12px}
+.reward{font-size:42px;font-weight:700;text-align:center;border-radius:14px;padding:12px;background:var(--panel2);border:1px solid var(--line)}
+.reward small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.bars div{margin:6px 0;font-size:13px}.bar{height:8px;background:#1b2333;border-radius:99px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--ok)}
+.hint{color:var(--mut);font-size:13px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Harbor<span>Forge</span> Live</h1>
+    <p class="sub">An automated, reproducible factory that turns <code>pallets/click 8.5.1</code> into verified Harbor coding-benchmark tasks. Browse the five generated tasks below, then grade any solution live against all 2,459 regression tests and the new feature tests.</p>
+  </div>
+  <div class="links">
+    <a href="https://github.com/Chetan0246/HarborForge" target="_blank" rel="noopener">GitHub repo</a>
+    <a href="https://drive.google.com/file/d/1SQ2jkl3YZI_p-Hx7SYyR8Q4X0uTE_PI5/view?usp=sharing" target="_blank" rel="noopener">Demo video</a>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<h2>How a task is forged</h2>
+<div class="pipe">
+  <div class="step"><b>1 · Pin + baseline</b>Click @ cf19179e, clean suite: 2,434 passed, 24 skipped, 1 xfailed.</div>
+  <div class="step"><b>2 · AST cartography</b>Maps 5 orthogonal subsystems: param types, routing, option parsing, help, completion.</div>
+  <div class="step"><b>3 · Feature Architect</b>The LLM designs an additive feature and a leak-free instruction.md.</div>
+  <div class="step"><b>4 · Reference Builder</b>Writes the patch and feature tests in an isolated git worktree + bwrap sandbox.</div>
+  <div class="step"><b>5 · Package</b>Offline Docker env, pinned wheelhouse, solve.sh, JUnit grader.</div>
+  <div class="step"><b>6 · Validate</b>Harbor nop = 0.0, oracle = 1.0, and AST mutants must be killed.</div>
+</div>
+
+<h2>Generated tasks</h2>
+<div class="grid">
+  <div class="tasks" id="tasks"></div>
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="pane" id="pane"><span class="hint">Loading…</span></div>
+
+    <h2 style="margin-top:22px">Live verifier</h2>
+    <p class="hint">Runs the task's exact grading contract on a fresh copy of Click: apply the solution, run pass_to_pass (2,459 nodes) and fail_to_pass, then compute the reward. 1.0 only if nothing regresses and every feature test passes. Takes about 10 seconds.</p>
+    <div class="runbar">
+      <button class="pri" id="bOracle">Run oracle solution</button>
+      <button id="bNop">Run nop agent (no changes)</button>
+      <button id="bCustom">Grade my own patch</button>
+    </div>
+    <div id="customBox" style="display:none">
+      <textarea id="patch" placeholder="Paste a unified diff against click 8.5.1 (git diff format). Tip: load the oracle and break one line to see the grader catch it."></textarea>
+      <div class="runbar"><button id="bLoadOracle">Load oracle patch to edit</button><button class="pri" id="bRunCustom">Grade this patch</button></div>
+    </div>
+    <div class="console" id="console">Pick a task and press run.</div>
+    <div class="result" id="result" style="display:none">
+      <div class="reward" id="reward"></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</div>
+
+<footer>Built by Moorthy Chetan (Team Nebula Knight) for the Innodata AI Hackathon 2026. Models: DeepSeek V4.1 Flash (primary) and GLM-5.3 (fallback) via the OpenCode Go API. Harbor 0.25.0 task format.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);let cur=null,detail=null,tab='instruction',busy=false;
+const fmt=n=>n.toLocaleString('en-IN');
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function diffHtml(p){return p.split('\n').map(l=>{const e=esc(l);if(l.startsWith('+++')||l.startsWith('---'))return '<b>'+e+'</b>';if(l.startsWith('@@'))return '<span class="hunk">'+e+'</span>';if(l.startsWith('+'))return '<span class="add">'+e+'</span>';if(l.startsWith('-'))return '<span class="del">'+e+'</span>';return e}).join('\n')}
+async function load(){
+  const o=await (await fetch('/api/overview')).json();const m=o.metrics;
+  const st=[[m.validated_tasks+' / 5','tasks validated (nop 0.0, oracle 1.0)'],[m.latest_mutants_killed+' / '+m.latest_mutants,'AST mutants killed (final run)'],['2,459','regression nodes per task'],[m.llm_calls,'live LLM calls'],[fmt(m.tokens.total),'tokens processed'],[m.validation_attempts,'Harbor validation attempts logged']];
+  $('#stats').innerHTML=st.map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
+  $('#tasks').innerHTML=o.tasks.map(t=>`<div class="task" data-s="${t.slug}"><div><span class="tag">${t.subsystem}</span><span class="tag">${t.difficulty}</span></div><div class="t">${esc(t.title.replace(/`/g,''))}</div><div class="meta">${t.f2p} feature tests · ${fmt(t.p2p)} regression tests · ${t.patch_lines}-line reference patch</div></div>`).join('');
+  document.querySelectorAll('.task').forEach(el=>el.onclick=()=>pick(el.dataset.s));
+  pick(o.tasks[0].slug);
+}
+async function pick(s){cur=s;document.querySelectorAll('.task').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
+  detail=await (await fetch('/api/tasks/'+s)).json();
+  const tabs=[['instruction','instruction.md'],...Object.keys(detail.tests).map(k=>['test:'+k,k]),['patch','solution/patch.diff'],['f2p','fail_to_pass.json'],['toml','task.toml'],['docker','Dockerfile']];
+  $('#tabs').innerHTML=tabs.map(([k,l])=>`<div class="tab" data-k="${k}">${l}</div>`).join('');
+  document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>show(e.dataset.k));show('instruction');
+  $('#result').style.display='none';$('#console').textContent='Ready: '+s;}
+function show(k){tab=k;document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.k===k));const p=$('#pane');p.className='pane';
+  if(k==='instruction'){p.classList.add('md');p.innerHTML=detail.instruction_html;return}
+  let txt='';if(k==='patch'){p.innerHTML='<pre>'+diffHtml(detail.patch)+'</pre>';return}
+  if(k.startsWith('test:'))txt=detail.tests[k.slice(5)];if(k==='f2p')txt=JSON.stringify(detail.fail_to_pass,null,2);if(k==='toml')txt=detail.task_toml;if(k==='docker')txt=detail.dockerfile;
+  p.innerHTML='<pre>'+esc(txt)+'</pre>';}
+async function go(mode,patch){if(busy||!cur)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const c=$('#console');c.textContent='';$('#result').style.display='none';
+  const add=t=>{c.textContent+=t+'\n';c.scrollTop=c.scrollHeight};
+  try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:cur,mode,patch})});
+    if(!r.ok){add('Error: '+(await r.text()));return}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    while(true){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(!line.trim())continue;const ev=JSON.parse(line);
+        if(ev.type==='log')add(ev.msg);else if(ev.type==='error')add('ERROR '+ev.msg);else if(ev.type==='result')showResult(ev)}}
+  }catch(e){add('Error: '+e)}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+function showResult(r){const R=$('#reward');R.innerHTML=r.reward.toFixed(2)+'<small>reward · '+r.mode+' · '+r.seconds+'s</small>';
+  R.style.color=r.reward===1?'var(--ok)':r.reward===0?'var(--bad)':'var(--warn)';
+  const pp=r.p2p,ff=r.f2p,pc=pp.expected?(pp.passed+pp.skipped)/pp.expected*100:0,fc=ff.expected?ff.passed/ff.expected*100:0;
+  $('#bars').innerHTML=`<div>Regression (pass_to_pass): ${fmt(pp.passed)} passed, ${pp.failed} failed, ${pp.skipped} skipped of ${fmt(pp.expected)} ${pp.ok?'✅':'❌'}<div class="bar"><i style="width:${pc}%;background:${pp.ok?'var(--ok)':'var(--bad)'}"></i></div></div>
+  <div>Feature (fail_to_pass): ${ff.passed} / ${ff.expected} passed ${ff.ok?'✅':'❌'}<div class="bar"><i style="width:${fc}%;background:${ff.ok?'var(--ok)':'var(--warn)'}"></i></div></div>
+  <div class="hint">${r.reward===1?'Solved: no regressions and every new feature test passes.':r.mode==='nop'?'As designed: an agent that changes nothing cannot score, so the tests are not trivially passable.':'Partial or failing solution: the grader caught it.'}</div>`;
+  $('#result').style.display='grid';}
+$('#bOracle').onclick=()=>go('oracle');$('#bNop').onclick=()=>go('nop');
+$('#bCustom').onclick=()=>{const b=$('#customBox');b.style.display=b.style.display==='none'?'block':'none'};
+$('#bLoadOracle').onclick=()=>{$('#patch').value=detail.patch};
+$('#bRunCustom').onclick=()=>go('custom',$('#patch').value);
+load();
+</script>
+</body>
+</html>
